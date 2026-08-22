@@ -16,8 +16,9 @@ const EXTENSIONS = /\.(ts|tsx|js|jsx|mjs)$/;
 
 const RULES = [
   { name: 'rupee literal', re: /₹\s*\d/ },
-  { name: 'price literal', re: /\b(price|compareAtPrice|subtotal|total)\s*:\s*\d+/ },
-  { name: 'size literal', re: /\bsize\s*:\s*\{\s*value\s*:\s*\d+/ },
+  // A zero is never a price, so zero-initialisers pass.
+  { name: 'price literal', re: /\b(price|compareAtPrice|subtotal|total)\s*:\s*\d*[1-9]\d*/ },
+  { name: 'size literal', re: /\bsize\s*:\s*\{\s*value\s*:\s*\d*[1-9]\d*/ },
 ];
 
 const LINE_COMMENT = /\/\/.*$/;
