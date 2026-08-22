@@ -2,6 +2,17 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Inter } from 'next/font/google';
 import './globals.css';
 
+import { repo } from '@/lib/commerce/local';
+import { CartProvider } from '@/lib/cart/context';
+import { Header } from '@/components/layout/Header';
+import { MobileNav } from '@/components/layout/MobileNav';
+import { Footer } from '@/components/layout/Footer';
+import { SkipLink } from '@/components/layout/SkipLink';
+import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
+import { CartDrawer } from '@/components/cart/CartDrawer';
+import { CartAnnouncer } from '@/components/cart/CartAnnouncer';
+import { business, siteUrl } from '@/content/business';
+
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['300', '500'],
@@ -17,8 +28,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'AL-JOOZ',
-  description: 'Naturally Premium. From the pristine fields of Kashmir.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${business.name} — ${business.tagline}`,
+    template: `%s · ${business.name}`,
+  },
+  description:
+    'Dry fruits, saffron, honey, kahwa and traditional preparations from Kashmir. Sourced at origin, packed with care, delivered across India.',
 };
 
 export const viewport: Viewport = {
@@ -26,9 +42,26 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Read once on the server; the client bundle never imports the catalogue.
+  const categories = repo.getCategories();
+  const products = repo.getProducts();
+
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-screen flex-col">
+        <CartProvider products={products}>
+          <SkipLink />
+          <AnnouncementBar />
+          <Header categories={categories} />
+          <main id="main" className="flex-1 pb-14 lg:pb-0">
+            {children}
+          </main>
+          <Footer categories={categories} />
+          <MobileNav />
+          <CartDrawer />
+          <CartAnnouncer />
+        </CartProvider>
+      </body>
     </html>
   );
 }
