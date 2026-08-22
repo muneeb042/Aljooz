@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Category } from '@/lib/commerce/types';
-import { business } from '@/content/business';
+import { business, IS_DEMO_BUSINESS_DETAILS } from '@/content/business';
 import { Container } from '@/components/ui/Container';
 import { Newsletter } from '@/components/sections/Newsletter';
 
@@ -64,30 +64,44 @@ export function Footer({ categories }: { categories: Category[] }) {
               brought from the valley to your kitchen.
             </p>
 
+            {/* No contact details have been supplied, and a placeholder address
+                that bounces is worse on every page than an honest line. */}
             <div className="mt-6 space-y-1 text-sm text-paper/60">
-              <p>
-                <a href={`mailto:${business.email}`} className="underline-offset-4 hover:text-paper hover:underline">
-                  {business.email}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={`tel:${business.phone.replace(/\s/g, '')}`}
-                  className="underline-offset-4 hover:text-paper hover:underline"
-                >
-                  {business.phone}
-                </a>
-              </p>
+              {IS_DEMO_BUSINESS_DETAILS ? (
+                <p>
+                  <Link href="/contact" className="underline-offset-4 hover:text-paper hover:underline">
+                    Contact details are not yet published
+                  </Link>
+                </p>
+              ) : (
+                <>
+                  <p>
+                    <a href={`mailto:${business.email}`} className="underline-offset-4 hover:text-paper hover:underline">
+                      {business.email}
+                    </a>
+                  </p>
+                  <p>
+                    <a
+                      href={`tel:${business.phone.replace(/\s/g, '')}`}
+                      className="underline-offset-4 hover:text-paper hover:underline"
+                    >
+                      {business.phone}
+                    </a>
+                  </p>
+                </>
+              )}
             </div>
 
-            <div className="mt-5 flex gap-4 text-sm text-paper/60">
-              <a href={business.social.instagram} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
-                Instagram
-              </a>
-              <a href={business.social.facebook} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
-                Facebook
-              </a>
-            </div>
+            {!IS_DEMO_BUSINESS_DETAILS ? (
+              <div className="mt-5 flex gap-4 text-sm text-paper/60">
+                <a href={business.social.instagram} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
+                  Instagram
+                </a>
+                <a href={business.social.facebook} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
+                  Facebook
+                </a>
+              </div>
+            ) : null}
           </div>
 
           <Column title="Shop" links={shopLinks} />

@@ -29,18 +29,24 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 13 — Product detail page
 - [x] Task 14 — Cart page, checkout and demo payment
 - [x] Task 15 — Search
-- [ ] Task 16 — Editorial and support pages  ← **resume here**
-- [ ] Task 17 — SEO and structured data
+- [x] Task 16 — Editorial and support pages
+- [ ] Task 17 — SEO and structured data  ← **resume here**
 - [ ] Task 18 — Accessibility, error and loading states
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
-State after task 15: 268 tests passing, lint and typecheck clean, production build green,
+State after task 16: 287 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
 mobile filter sheet, the back button, the gallery, the size selector, add-to-cart and the
 whole cart → checkout → confirmation flow and the search dialog were all driven through a
 real browser, and the checkout route's guards were probed directly. All 18 product pages
-prerender.
+and all 5 journal articles prerender.
+
+**One broken internal link remains, and it is a product decision, not an oversight.**
+A crawl of all 48 distinct internal links found exactly one 404: `/account`, linked from
+the global header and the mobile nav since task 9. There is no account route in the spec
+and no auth in scope. Either remove both links or add a page saying accounts are not yet
+available — the user's call.
 
 Two deviations from the original brief, both deliberate and agreed with the user: the
 palette follows the physical packaging (black/gold on cream) rather than the brief's
@@ -1170,13 +1176,41 @@ Five journal articles, written factually with no invented statistics or sources:
 
 Policy pages are drafted as reasonable defaults and carry a comment marking them as requiring legal review before launch.
 
-- [ ] **Step 1: Write the failing test** — five articles, unique slugs, every article has an image and a read time above zero, FAQ has at least eight entries across at least three groups.
+- [x] **Step 1: Write the failing test** — five articles, unique slugs, every article has an image and a read time above zero, FAQ has at least eight entries across at least three groups.
 
-- [ ] **Step 2: Implement, verify green, commit**
+- [x] **Step 2: Implement, verify green, commit**
 
 ```bash
 npx vitest run && git add -A && git commit -m "feat: Kashmir editorial, journal, About, Sourcing and policy pages"
 ```
+
+Notes from the build:
+
+- **"The People" on /kashmir carries no photograph and names nobody.** No grower names,
+  portraits or family histories were supplied, so the section says that plainly instead of
+  inventing a farmer. It is the one chapter with no image, deliberately.
+- Two tests enforce the honesty rules mechanically rather than by good intentions: the
+  journal may contain no percentage, no "N times more" claim and no three-digit figure;
+  the FAQ may name no delivery window and no rupee amount, because rates live on
+  /shipping and an FAQ that repeats them is the copy nobody updates.
+- Articles have no photography of their own and borrow a frame from the product shoot by
+  slug (`lib/journal.ts`), so alt text stays accurate and the image manifest stays the one
+  source of every picture on the site.
+- `PageHero` anchors its image to the **top** of the frame. Every shot puts the pack in
+  the middle with the landscape above it, so a centred crop of a wide, short hero landed
+  on the label and read as brown mush.
+- Policy pages carry a visible "Draft policy" notice, not just a code comment. A visitor
+  reading a returns policy deserves to know it is provisional. Delete `provisional` after
+  legal review.
+- **`IS_DEMO_BUSINESS_DETAILS` was declared in task 4 and never used**, so the footer had
+  been printing `hello@aljooz.example` and `+91 00000 00000` on every page. Both are now
+  behind the flag, along with the social links, which pointed at bare instagram.com and
+  facebook.com.
+- **Contact details recovered from the packaging.** The back label in
+  `KASHMIRI SAFFRON/SAVE_20260118_101118.jpg` photographs clearly enough to read
+  `aljoozkashmir@gmail.com` and `www.aljooz.com`. Both are recorded in
+  `content/business.ts` as `readOffPackaging` and **published nowhere** pending
+  confirmation. The two cell numbers are still not legible enough to use.
 
 ---
 
