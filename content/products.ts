@@ -677,7 +677,10 @@ const PLACEHOLDER_IMAGE: Omit<ProductImage, 'alt'> = {
 function viewLabel(index: number, total: number): string {
   if (index === 0) return 'front of pack';
   if (index === total - 1 && total > 2) return 'back of pack';
-  return 'detail view';
+  // Number the details where there is more than one, so no two photographs of
+  // the same pack are announced identically.
+  const details = total > 2 ? total - 2 : total - 1;
+  return details > 1 ? `detail view ${index}` : 'detail view';
 }
 
 function imagesFor(seed: ProductSeed): ProductImage[] {

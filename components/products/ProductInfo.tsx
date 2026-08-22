@@ -1,0 +1,99 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import type { Product, Variant } from '@/lib/commerce/types';
+import { formatINR, discountPercent } from '@/lib/utils/format';
+import { VariantSelector } from './VariantSelector';
+import { QuantitySelector } from './QuantitySelector';
+import { TrustRow } from './TrustRow';
+import { AddToCartButton } from '@/components/cart/AddToCartButton';
+import { Badge } from '@/components/ui/Badge';
+import { cn } from '@/lib/utils/cn';
+
+/**
+ * Everything to the right of the gallery: name, price, size, quantity and the
+ * add-to-cart. The selected variant lives here because price, availability and
+ * the button all have to agree on it.
+ *
+ * No rating is rendered — the review set is empty, and an invented average
+ * would be the most damaging placeholder on a store built on provenance.
+ */
+export function ProductInfo({ product, className }: { product: Product; className?: string }) {
+  const [variant, setVariant] = useState<Variant>(product.variants[0]);
+  const [quantity, setQuantity] = useState(1);
+
+  const saving = discountPercent(variant.price, variant.compareAtPrice);
+  const soldOut = variant.inventory <= 0;
+  const single = product.variants.length < 2;
+
+  return (
+    <div className={cn('flex flex-col', className)}>
+      <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl">{product.name}</h1>
+      <p className="mt-2 text-[0.95rem] text-muted">{product.subtitle}</p>
+
+      <div data-testid="product-price" className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-2">
+        <span className="font-display text-3xl tabular-nums text-ink">
+          {formatINR(variant.price)}
+        </span>
+        {variant.compareAtPrice ? (
+          <span className="text-base tabular-nums text-muted line-through">
+            {formatINR(variant.compareAtPrice)}
+          </span>
+        ) : null}
+        {saving !== null && !soldOut ? <Badge tone="chinar">{saving}% off</Badge> : null}
+        {single ? (
+          <span className="text-xs uppercase tracking-[0.12em] text-muted">{variant.label}</span>
+        ) : null}
+      </div>
+
+      <p className="mt-1 text-xs text-muted">Inclusive of all taxes.</p>
+
+      <VariantSelector
+        variants={product.variants}
+        selectedId={variant.id}
+        onSelect={(next) => setVariant(next)}
+        className="mt-7"
+      />
+
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <QuantitySelector value={quantity} onChange={setQuantity} max={Math.max(1, variant.inventory)} />
+        <AddToCartButton
+          product={product}
+          variant={variant}
+          quantity={quantity}
+          size="lg"
+          // Back to one after each add, so a second add is not silently doubled.
+          onAdded={() => setQuantity(1)}
+          className="flex-1"
+        />
+      </div>
+
+      {soldOut ? (
+        <p className="mt-3 text-xs text-muted">
+          This size is out of stock. {single ? null : 'Another size may still be available.'}
+        </p>
+      ) : null}
+
+      <TrustRow className="mt-8" />
+
+      {product.highlights.length > 0 ? (
+        <ul className="mt-7 space-y-2.5">
+          {product.highlights.map((highlight) => (
+            <li key={highlight} className="flex gap-3 text-[0.92rem] leading-relaxed text-muted">
+              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <p className="mt-7 text-xs leading-relaxed text-muted">
+        Packed and marketed by AL-JOOZ, Chadoora, Budgam, Kashmir.{' '}
+        <Link href="/shipping" className="underline underline-offset-4 hover:text-ink">
+          Shipping and returns
+        </Link>
+      </p>
+    </div>
+  );
+}

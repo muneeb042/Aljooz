@@ -26,8 +26,8 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 10 — Product card and grid
 - [x] Task 11 — Homepage *(user review checkpoint passed)*
 - [x] Task 12 — Shop, category pages, filters and sort
-- [ ] Task 13 — Product detail page  ← **resume here**
-- [ ] Task 14 — Cart page, checkout and demo payment
+- [x] Task 13 — Product detail page
+- [ ] Task 14 — Cart page, checkout and demo payment  ← **resume here**
 - [ ] Task 15 — Search
 - [ ] Task 16 — Editorial and support pages
 - [ ] Task 17 — SEO and structured data
@@ -35,9 +35,10 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
-State after task 12: 184 tests passing, lint and typecheck clean, production build green,
+State after task 13: 213 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
-mobile sheet and the back button were all driven through a real browser.
+mobile filter sheet, the back button, the gallery, the size selector and add-to-cart were
+all driven through a real browser. All 18 product pages prerender.
 
 Two deviations from the original brief, both deliberate and agreed with the user: the
 palette follows the physical packaging (black/gold on cream) rather than the brief's
@@ -988,13 +989,31 @@ Layout: sticky gallery left (thumbnail rail on desktop, swipe + dots on mobile),
 
 Review section renders the empty state: "No reviews yet" and a short honest line. No average, no distribution bars, no `aggregateRating` in JSON-LD.
 
-- [ ] **Step 1: Write the failing tests** — variant switching updates the displayed price and size; quantity selector floors at 1; Add to Cart adds the selected variant; the tab list is keyboard navigable; the review empty state renders and no rating appears.
+- [x] **Step 1: Write the failing tests** — variant switching updates the displayed price and size; quantity selector floors at 1; Add to Cart adds the selected variant; the tab list is keyboard navigable; the review empty state renders and no rating appears.
 
-- [ ] **Step 2: Implement, verify green, commit**
+- [x] **Step 2: Implement, verify green, commit**
 
 ```bash
 npx vitest run && git add -A && git commit -m "feat: product detail page with gallery, variants, tabs and honest review state"
 ```
+
+Notes from the build:
+
+- The gallery is **one** scroll-snap stage, not a desktop copy plus a mobile copy — a
+  hidden second copy of every full-size photograph is bandwidth nobody sees. Thumbnails
+  and dots both scroll that stage.
+- The stage takes its aspect ratio from the first photograph. Two products were shot
+  landscape (masala-tikki, black-forest-honey-1kg at 1440×960); forcing them into the 4:5
+  portrait frame cropped away nearly half the picture.
+- `viewLabel` in `content/products.ts` now numbers the detail views. Products with four
+  photographs were giving two of them the identical alt text "detail view".
+- `AddToCartButton` gained an optional `onAdded`, so the PDP can reset its quantity to 1
+  after an add without duplicating the add logic.
+- Filter and size controls carry an explicit `aria-label`. Composed from their child
+  elements the accessible names came out as "Honey2" and "250 g₹899".
+- **Nutrition tab never renders**: the kahwa tin has a nutrition panel printed on the back
+  of the pack, but no `nutrition` data exists in the catalogue for any product. The tab is
+  implemented and appears as soon as data is added. Worth raising with the user.
 
 ---
 

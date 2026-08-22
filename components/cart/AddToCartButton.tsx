@@ -12,6 +12,7 @@ export function AddToCartButton({
   buttonVariant = 'primary',
   fullWidth,
   label = 'Add to Cart',
+  onAdded,
   className,
 }: {
   product: Product;
@@ -21,6 +22,8 @@ export function AddToCartButton({
   buttonVariant?: ButtonVariant;
   fullWidth?: boolean;
   label?: string;
+  /** Called after a successful add, for callers holding their own quantity. */
+  onAdded?: () => void;
   className?: string;
 }) {
   const { add } = useCart();
@@ -33,7 +36,10 @@ export function AddToCartButton({
       fullWidth={fullWidth}
       className={className}
       disabled={soldOut}
-      onClick={() => add(product.id, variant.id, quantity)}
+      onClick={() => {
+        add(product.id, variant.id, quantity);
+        onAdded?.();
+      }}
     >
       {soldOut ? 'Sold out' : label}
       <span className="sr-only">
