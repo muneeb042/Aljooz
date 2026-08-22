@@ -28,18 +28,19 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 12 — Shop, category pages, filters and sort
 - [x] Task 13 — Product detail page
 - [x] Task 14 — Cart page, checkout and demo payment
-- [ ] Task 15 — Search  ← **resume here**
-- [ ] Task 16 — Editorial and support pages
+- [x] Task 15 — Search
+- [ ] Task 16 — Editorial and support pages  ← **resume here**
 - [ ] Task 17 — SEO and structured data
 - [ ] Task 18 — Accessibility, error and loading states
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
-State after task 14: 243 tests passing, lint and typecheck clean, production build green,
+State after task 15: 268 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
 mobile filter sheet, the back button, the gallery, the size selector, add-to-cart and the
-whole cart → checkout → confirmation flow were all driven through a real browser, and the
-checkout route's guards were probed directly. All 18 product pages prerender.
+whole cart → checkout → confirmation flow and the search dialog were all driven through a
+real browser, and the checkout route's guards were probed directly. All 18 product pages
+prerender.
 
 Two deviations from the original brief, both deliberate and agreed with the user: the
 palette follows the physical packaging (black/gold on cream) rather than the brief's
@@ -1116,13 +1117,44 @@ Notes from the build:
 
 Header search opens a dialog (Cmd/Ctrl-K and click), showing results as you type against the static index. `/search?q=` renders the same results server-side for shareability and SEO. Empty state suggests the six kitchen categories rather than showing a bare "no results".
 
-- [ ] **Step 1: Write the failing test** — typing "walnut" lists both walnut products; a nonsense query shows the empty state with category suggestions; the dialog closes on Escape and restores focus to the trigger.
+- [x] **Step 1: Write the failing test** — typing "walnut" lists both walnut products; a nonsense query shows the empty state with category suggestions; the dialog closes on Escape and restores focus to the trigger.
 
-- [ ] **Step 2: Implement, verify green, commit**
+- [x] **Step 2: Implement, verify green, commit**
 
 ```bash
 npx vitest run && git add -A && git commit -m "feat: instant search dialog and search results page"
 ```
+
+Notes from the build:
+
+- **`scripts/build-search-index.mjs` was not written.** A `.mjs` script cannot import the
+  TypeScript content modules, so it would need its own copy of the catalogue — a second
+  source of truth for the thing most likely to drift. `app/search-index.json/route.ts` with
+  `dynamic = 'force-static'` prerenders the identical artifact from the same modules every
+  page reads. 22 KB, 6.6 KB gzipped, fetched once on the first keystroke.
+- Scoring was refactored around a `SearchDocument`, so the browser ranks the static index
+  with the very code the server ranks the catalogue with. A test asserts the two orders are
+  identical for a spread of queries.
+- **Ranking changed, and this is a product decision worth reviewing.** A bare ingredient
+  query answered with the wrong shelf: "walnut" led with Walnut Oil over the walnut
+  kernels, "almond" with Almond Oil over the Mamra almonds — both purely on a partial
+  subtitle match. `KITCHEN_FIRST_BONUS` now encodes the food-first taxonomy decision in
+  scoring. A genuine name match still wins, so "walnut oil" still leads with Walnut Oil.
+- `components/ui/Modal.tsx` was added (it was already in the planned file structure) and
+  the focus trap, Escape handling, scroll lock and focus restore were extracted to
+  `lib/hooks/use-modal-behaviour.ts`, shared with the cart drawer. A focus trap is exactly
+  the thing that rots when copied.
+- **`autoFocus` broke focus restore.** It fires in the commit phase, before the modal
+  records what to restore, so the dialog remembered its own input rather than the trigger
+  and Escape dropped focus to the body. The modal does the focusing now.
+- Reopening the dialog kept the previous query with the cursor at its end, so the next
+  thing typed silently appended ("zzzqqq" + "saffron"). Found only by driving a browser;
+  the query is cleared on close, with a test.
+- `SearchDialog` owns its own trigger, so the header renders one component rather than
+  wiring a button to a dialog through shared state. It is a `<button>`: the trigger needs
+  JavaScript, but `/search` is a normal page reachable from the mobile nav and by URL.
+- `?q=` result pages are `noindex, follow`. Thin content that would compete with the
+  category pages; the bare `/search` page stays indexable.
 
 ---
 

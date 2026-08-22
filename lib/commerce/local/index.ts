@@ -15,8 +15,8 @@ import { scoreProduct, rank } from '@/lib/search/match';
 const bySlug = new Map(products.map((product) => [product.slug, product]));
 const categoryBySlug = new Map(categories.map((category) => [category.slug, category]));
 
-function categoryNameFor(product: Product): string {
-  return getCategoryById(product.categoryId)?.name ?? '';
+function categoryFor(product: Product): Category | undefined {
+  return getCategoryById(product.categoryId);
 }
 
 function reviewsFor(productId: string): Review[] {
@@ -85,7 +85,7 @@ export const localRepository: CommerceRepository = {
     const results: SearchResult[] = [];
     for (const product of products) {
       const { score, matchedOn } = scoreProduct(
-        { product, categoryName: categoryNameFor(product) },
+        { product, category: categoryFor(product) },
         query,
       );
       if (score > 0) results.push({ product, score, matchedOn });

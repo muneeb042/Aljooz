@@ -6,6 +6,7 @@ import { useState, useSyncExternalStore } from 'react';
 import type { Category } from '@/lib/commerce/types';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { useCart } from '@/lib/cart/context';
+import { SearchDialog } from '@/components/search/SearchDialog';
 import { cn } from '@/lib/utils/cn';
 
 const NAV = [
@@ -171,16 +172,10 @@ export function Header({ categories }: { categories: Category[] }) {
         </nav>
 
         <div className={cn('flex items-center gap-1', solid ? 'text-ink' : 'text-paper')}>
-          <Link
-            href="/search"
-            aria-label="Search"
-            className="flex h-11 w-11 items-center justify-center transition-colors hover:text-gold"
-          >
-            <svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true" fill="none">
-              <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.4" />
-              <path d="M11.5 11.5L16 16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-            </svg>
-          </Link>
+          <SearchDialog
+            categories={kitchen}
+            triggerClassName="transition-colors hover:text-gold"
+          />
 
           <Link
             href="/account"
