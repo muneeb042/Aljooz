@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import type { Category } from '@/lib/commerce/types';
 import { Wordmark } from '@/components/brand/Wordmark';
 import { useCart } from '@/lib/cart/context';
@@ -15,29 +15,40 @@ const NAV = [
   { href: '/journal', label: 'Journal' },
 ] as const;
 
+const SCROLL_THRESHOLD = 80;
+
+function subscribeToScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  return () => window.removeEventListener('scroll', onChange);
+}
+
+function isScrolled() {
+  return window.scrollY > SCROLL_THRESHOLD;
+}
+
 export function Header({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
   const { totals, hydrated, open } = useCart();
-  const [scrolled, setScrolled] = useState(false);
   const [collectionsOpen, setCollectionsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Read straight from the scroll position rather than mirroring it into state,
+  // so the header is already correct on a page restored mid-scroll.
+  const scrolled = useSyncExternalStore(subscribeToScroll, isScrolled, () => false);
 
   // Only the homepage has a dark hero for the header to sit over.
   const overHero = pathname === '/';
   const solid = scrolled || !overHero || mobileOpen;
 
-  useEffect(() => {
-    if (!overHero) return;
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [overHero]);
-
-  useEffect(() => {
+  // Close both menus whenever the route changes, including on back/forward.
+  // Adjusting during render is React's documented pattern for this and avoids
+  // the extra commit an effect would cost.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setMobileOpen(false);
     setCollectionsOpen(false);
-  }, [pathname]);
+  }
 
   const kitchen = categories.filter((c) => c.group === 'kitchen');
   const more = categories.filter((c) => c.group === 'more');

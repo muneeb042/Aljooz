@@ -9,6 +9,7 @@ import {
   useReducer,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import type { CartLine, CartLineView, CartTotals, Coupon, Product } from '@/lib/commerce/types';
 import { cartReducer, lineKey } from './reducer';
@@ -36,6 +37,15 @@ interface CartContextValue {
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+/**
+ * `hydrated` is false on the server and true after the client mounts, which is
+ * what keeps the cart badge from flashing a count during hydration. Derived
+ * from the store rather than mirrored into state so it costs no extra render.
+ */
+const noopSubscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+
 export function CartProvider({
   children,
   products,
@@ -45,7 +55,7 @@ export function CartProvider({
   products: Product[];
 }) {
   const [lines, dispatch] = useReducer(cartReducer, []);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useSyncExternalStore(noopSubscribe, clientSnapshot, serverSnapshot);
   const [isOpen, setIsOpen] = useState(false);
   const [coupon, setCoupon] = useState<Coupon | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -53,7 +63,6 @@ export function CartProvider({
 
   useEffect(() => {
     dispatch({ type: 'hydrate', lines: loadCart() });
-    setHydrated(true);
   }, []);
 
   useEffect(() => {
