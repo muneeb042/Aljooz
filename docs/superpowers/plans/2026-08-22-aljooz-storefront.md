@@ -10,6 +10,39 @@
 
 **Spec:** `docs/superpowers/specs/2026-08-22-aljooz-storefront-design.md`
 
+## Progress
+
+Last updated 2026-08-22. Branch `feat/storefront`.
+
+- [x] Task 1 — Project foundation
+- [x] Task 2 — Image pipeline
+- [x] Task 3 — Commerce types and repository interface
+- [x] Task 4 — Content: categories, pricing, business
+- [x] Task 5 — Content: the 18 products
+- [x] Task 6 — Local repository adapter
+- [x] Task 7 — Cart state
+- [x] Task 8 — UI primitives and brand marks
+- [x] Task 9 — Global layout
+- [x] Task 10 — Product card and grid
+- [x] Task 11 — Homepage *(user review checkpoint passed)*
+- [ ] Task 12 — Shop, category pages, filters and sort  ← **resume here**
+- [ ] Task 13 — Product detail page
+- [ ] Task 14 — Cart page, checkout and demo payment
+- [ ] Task 15 — Search
+- [ ] Task 16 — Editorial and support pages
+- [ ] Task 17 — SEO and structured data
+- [ ] Task 18 — Accessibility, error and loading states
+- [ ] Task 19 — Performance pass
+- [ ] Task 20 — E2E, docs and final review
+
+State at the checkpoint: 122 tests passing, lint and typecheck clean, production build
+green, no console errors, no horizontal overflow at 390px or 1440px.
+
+Two deviations from the original brief, both deliberate and agreed with the user: the
+palette follows the physical packaging (black/gold on cream) rather than the brief's
+proposal, and the homepage hero is a split composition rather than full-bleed, because the
+source photography is portrait and ~1024px wide.
+
 ## Global Constraints
 
 - Repo root is `E:\Aljooz\aljooz-store`. The source asset folder `E:\Aljooz\Website` is **read-only** — never write to it, never commit its PNGs.
