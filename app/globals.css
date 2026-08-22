@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   AL-JOOZ design tokens.
+   Read off the physical packaging: a near-black label, warm gold foil and
+   cream panels. The page stays quiet so the photography carries the colour.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #12100e;
+  --color-ink-soft: #1e1a16;
+  --color-gold: #c08a2e;
+  --color-gold-light: #e3b75a;
+  --color-paper: #f7f4ee;
+  --color-paper-deep: #efeae0;
+  --color-chinar: #3e4a3a;
+  --color-text: #171717;
+  --color-muted: #5c554c;
+  --color-line: #dfd8cb;
+
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Editorial display type. Cormorant runs small, so it is set a touch larger
+   than its sans counterpart at every step. */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+/* Focus: always visible, never removed. Gold on cream fails AA for text but
+   is fine as a 2px ring against a dark offset. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+/* Hairline used to separate editorial blocks. */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-gold) 20%,
+    var(--color-gold) 80%,
+    transparent
+  );
+}
+
+@keyframes aljooz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aljooz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: aljooz-fade-up 0.6s var(--ease-out-soft) both;
+}
+
+.animate-fade-in {
+  animation: aljooz-fade-in 0.4s var(--ease-out-soft) both;
+}
+
+/* Hide scrollbars on horizontal rails without losing scrollability. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
