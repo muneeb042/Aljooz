@@ -27,18 +27,19 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 11 — Homepage *(user review checkpoint passed)*
 - [x] Task 12 — Shop, category pages, filters and sort
 - [x] Task 13 — Product detail page
-- [ ] Task 14 — Cart page, checkout and demo payment  ← **resume here**
-- [ ] Task 15 — Search
+- [x] Task 14 — Cart page, checkout and demo payment
+- [ ] Task 15 — Search  ← **resume here**
 - [ ] Task 16 — Editorial and support pages
 - [ ] Task 17 — SEO and structured data
 - [ ] Task 18 — Accessibility, error and loading states
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
-State after task 13: 213 tests passing, lint and typecheck clean, production build green,
+State after task 14: 243 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
-mobile filter sheet, the back button, the gallery, the size selector and add-to-cart were
-all driven through a real browser. All 18 product pages prerender.
+mobile filter sheet, the back button, the gallery, the size selector, add-to-cart and the
+whole cart → checkout → confirmation flow were all driven through a real browser, and the
+checkout route's guards were probed directly. All 18 product pages prerender.
 
 Two deviations from the original brief, both deliberate and agreed with the user: the
 palette follows the physical packaging (black/gold on cream) rather than the brief's
@@ -1038,7 +1039,7 @@ Validation rules: name 2–60 chars; Indian phone `/^[6-9]\d{9}$/`; email RFC-is
 
 Demo mode renders a persistent, unmistakable notice — "Demo mode: no payment will be taken and no order will be dispatched" — on the checkout and confirmation pages.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 ```ts
 // tests/checkout-validation.test.ts
@@ -1072,11 +1073,38 @@ describe('checkoutSchema', () => {
 });
 ```
 
-- [ ] **Step 2: Implement, verify green, commit**
+- [x] **Step 2: Implement, verify green, commit**
 
 ```bash
 npx vitest run && git add -A && git commit -m "feat: cart page, validated checkout and demo-mode payment provider"
 ```
+
+Notes from the build:
+
+- **The browser never sends an amount.** It sends product ids, variant ids and quantities;
+  the route resolves every price from the catalogue itself. Verified by posting a
+  `total: 1` alongside a real line — the response priced it at the real figure and ignored
+  the smuggled one.
+- `lib/cart/resolve.ts` is new and holds the one copy of "raw lines → priced lines",
+  shared by the cart context and the checkout route, so the cart a customer sees and the
+  order the server prices cannot drift apart.
+- `lib/checkout/last-order.ts` is new. There is no order database, so the confirmation page
+  reads the placed order from **sessionStorage**. The consequence is deliberate: a fresh
+  tab says it cannot find the order rather than inventing one. Its snapshot getter caches
+  against the raw string because `useSyncExternalStore` re-renders for ever otherwise.
+- Server-side field errors are returned keyed to the form's own input names
+  (`fieldErrors(parsed, { strip: 'customer.' })`). Without that a server-only rejection
+  would key to `customer.phone`, which no input carries, and the message would go unseen.
+- Three client components beyond the plan's file list — `CartView`, `CheckoutForm`,
+  `OrderConfirmation` — so each page stays a server shell that can still export `metadata`.
+  `DemoModeNotice` is shared between checkout and confirmation.
+- `/checkout` is `force-dynamic`: whether a payment provider is configured is a fact about
+  the deployment, not about the build.
+- **No coupon UI**, though the cart state supports one. No real coupon codes exist, and a
+  box that can only ever answer "invalid code" is worse than no box. Add it with the codes.
+- **No card details are collected anywhere.** In live mode Razorpay's hosted checkout takes
+  them; in demo mode there is nothing to take. `lib/payments/razorpay.ts` is written to the
+  documented REST contract but is untested against the live API — no credentials exist.
 
 ---
 

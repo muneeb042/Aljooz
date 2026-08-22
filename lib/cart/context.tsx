@@ -15,6 +15,7 @@ import type { CartLine, CartLineView, CartTotals, Coupon, Product } from '@/lib/
 import { cartReducer, lineKey } from './reducer';
 import { computeTotals, couponDiscount } from './totals';
 import { loadCart, saveCart } from './storage';
+import { resolveCartLines } from './resolve';
 
 interface CartContextValue {
   lines: CartLine[];
@@ -77,18 +78,9 @@ export function CartProvider({
 
   const catalogue = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
-  const view = useMemo<CartLineView[]>(() => {
-    const resolved: CartLineView[] = [];
-    for (const line of lines) {
-      const product = catalogue.get(line.productId);
-      const variant = product?.variants.find((v) => v.id === line.variantId);
-      // A product or size removed from the catalogue silently drops out of the
-      // cart rather than rendering a broken row.
-      if (!product || !variant) continue;
-      resolved.push({ ...line, product, variant, lineTotal: variant.price * line.quantity });
-    }
-    return resolved;
-  }, [lines, catalogue]);
+  // Shared with the checkout route, so the cart the customer sees and the order
+  // the server prices are computed by exactly the same code.
+  const view = useMemo<CartLineView[]>(() => resolveCartLines(products, lines), [products, lines]);
 
   const totals = useMemo(() => {
     const subtotal = view.reduce((sum, line) => sum + line.lineTotal, 0);
