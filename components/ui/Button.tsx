@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'onDark';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'onDark' | 'light';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
@@ -15,6 +15,8 @@ const variants: Record<ButtonVariant, string> = {
   secondary: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink/5',
   ghost: 'text-ink underline-offset-4 hover:underline',
   onDark: 'border border-paper/40 text-paper hover:bg-paper hover:text-ink',
+  // The inverse of `primary`, for the filled call to action on a dark ground.
+  light: 'bg-paper text-ink hover:bg-gold-light',
 };
 
 // Minimum 44px tall at md and lg so mobile targets stay comfortable.

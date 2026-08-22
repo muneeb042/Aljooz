@@ -1,7 +1,39 @@
+import type { Metadata } from 'next';
+import { repo } from '@/lib/commerce/local';
+import { Hero } from '@/components/sections/Hero';
+import { TrustStrip } from '@/components/sections/TrustStrip';
+import { FeaturedCategories } from '@/components/sections/FeaturedCategories';
+import { Bestsellers } from '@/components/sections/Bestsellers';
+import { ValleyStory } from '@/components/sections/ValleyStory';
+import { KashmirStory } from '@/components/sections/KashmirStory';
+
+export const metadata: Metadata = {
+  title: 'AL-JOOZ — Naturally Premium',
+  description:
+    'Kashmiri walnut kernels, Mamra almonds, hand-harvested saffron, raw honey and Shahi Kahwa. Sourced at origin in Kashmir and delivered across India.',
+  alternates: { canonical: '/' },
+};
+
+/** Pulls a named product's photograph for use in an editorial section. */
+function photoOf(slug: string, index = 0) {
+  const product = repo.getProduct(slug);
+  if (!product) throw new Error(`Homepage expected product "${slug}" to exist`);
+  return product.images[Math.min(index, product.images.length - 1)];
+}
+
 export default function HomePage() {
+  const categories = repo.getCategories();
+  const products = repo.getProducts();
+  const bestsellers = repo.getBestsellers();
+
   return (
-    <main>
-      <h1 className="font-display">AL-JOOZ</h1>
-    </main>
+    <>
+      <Hero image={photoOf('kashmiri-shahi-kahwa')} />
+      <TrustStrip />
+      <FeaturedCategories categories={categories} products={products} />
+      <Bestsellers products={bestsellers} />
+      <ValleyStory image={photoOf('kashmiri-walnut-kernels')} />
+      <KashmirStory image={photoOf('kashmiri-saffron')} />
+    </>
   );
 }

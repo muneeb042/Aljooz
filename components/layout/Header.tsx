@@ -57,7 +57,11 @@ export function Header({ categories }: { categories: Category[] }) {
     <header
       className={cn(
         'sticky top-0 z-40 transition-colors duration-300',
-        solid ? 'border-b border-line bg-paper' : 'bg-transparent',
+        solid
+          ? 'border-b border-line bg-paper'
+          : // Scrim rather than a flat fill: the nav keeps its transparency but
+            // white icons stay legible where the hero photograph is bright.
+            'bg-gradient-to-b from-ink/80 via-ink/40 to-transparent',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-18 sm:px-8">

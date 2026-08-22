@@ -17,10 +17,12 @@ export const business = {
   phone: '+91 00000 00000',
   whatsapp: '+91 00000 00000',
   address: {
-    line1: 'Address line 1',
-    line2: 'Srinagar',
+    // Read off the pack: "Packed & Marketed By AL-JOOZ, Briar Gund Chadoora
+    // Budgam Kashmir". The PIN code is not printed legibly — confirm before launch.
+    line1: 'Briar Gund, Chadoora',
+    line2: 'Budgam',
     state: 'Jammu and Kashmir',
-    pincode: '190001',
+    pincode: '',
     country: 'India',
   },
   social: {
