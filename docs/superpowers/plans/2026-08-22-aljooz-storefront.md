@@ -25,8 +25,8 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 9 — Global layout
 - [x] Task 10 — Product card and grid
 - [x] Task 11 — Homepage *(user review checkpoint passed)*
-- [ ] Task 12 — Shop, category pages, filters and sort  ← **resume here**
-- [ ] Task 13 — Product detail page
+- [x] Task 12 — Shop, category pages, filters and sort
+- [ ] Task 13 — Product detail page  ← **resume here**
 - [ ] Task 14 — Cart page, checkout and demo payment
 - [ ] Task 15 — Search
 - [ ] Task 16 — Editorial and support pages
@@ -35,13 +35,22 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
-State at the checkpoint: 122 tests passing, lint and typecheck clean, production build
-green, no console errors, no horizontal overflow at 390px or 1440px.
+State after task 12: 184 tests passing, lint and typecheck clean, production build green,
+no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
+mobile sheet and the back button were all driven through a real browser.
 
 Two deviations from the original brief, both deliberate and agreed with the user: the
 palette follows the physical packaging (black/gold on cream) rather than the brief's
 proposal, and the homepage hero is a split composition rather than full-bleed, because the
 source photography is portrait and ~1024px wide.
+
+Two additions made during task 12, beyond the files the plan listed:
+`components/shop/ShopLayout.tsx` owns the one piece of client state (the filter selection)
+and composes the rail, toolbar and server-rendered grid, so the panel, chips and sort all
+share a single optimistic state; `components/shop/CategoryRail.tsx` switches between
+category landing pages with plain links. `/shop` and `/shop/[category]` render on demand
+rather than statically, because the filter state lives in `searchParams` — revisit under
+task 19 if it matters.
 
 ## Global Constraints
 
@@ -951,15 +960,21 @@ export function serializeFilters(state: FilterState): URLSearchParams;
 
 Filter state lives in the URL so results are shareable and the back button works. Rating filter is omitted while reviews are empty — an empty filter control would be dishonest UI.
 
-- [ ] **Step 1: Write the failing test** covering: category filter, price range (uses the cheapest variant), in-stock filter, each sort order, round-tripping through `serializeFilters`/`parseFilters`, and an empty result for impossible filters.
+- [x] **Step 1: Write the failing test** covering: category filter, price range (uses the cheapest variant), in-stock filter, each sort order, round-tripping through `serializeFilters`/`parseFilters`, and an empty result for impossible filters.
 
-- [ ] **Step 2: Implement. Desktop shows a sticky left filter rail; mobile shows a "Filter" button opening a bottom-sheet `Drawer`.**
+- [x] **Step 2: Implement. Desktop shows a sticky left filter rail; mobile shows a "Filter" button opening a bottom-sheet `Drawer`.**
 
-- [ ] **Step 3: Verify green and commit**
+- [x] **Step 3: Verify green and commit**
 
 ```bash
 npx vitest run && git add -A && git commit -m "feat: shop and category pages with URL-driven filters and sort"
 ```
+
+Notes from the build: facet counts exclude their own dimension, so ticking a second
+category widens the grid by exactly the number shown beside it. The pack-size facet
+collapses after six options — across the whole catalogue it runs to fifteen, most with a
+count of one. Filter checkboxes carry an explicit `aria-label` ("Honey (2 products)");
+composed from the label and count, the accessible name came out as "Honey2".
 
 ---
 
