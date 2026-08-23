@@ -33,7 +33,7 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 17 — SEO and structured data
 - [x] Task 18 — Accessibility, error and loading states
 - [x] Task 19 — Performance pass
-- [ ] Task 20 — E2E, docs and final review  ← **resume here**
+- [x] Task 20 — E2E, docs and final review
 
 State after task 16: 287 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
@@ -149,6 +149,31 @@ moment the demo flags do. The homepage's remaining LCP cost is 240 kB of
 photography contending on Lighthouse's simulated slow 4G; observed, the hero
 downloads in 320 ms. Cutting it further would mean cutting the photography the
 brand is built on.
+
+**Task 20 closes the build.** `playwright.config.ts` runs the suite against a
+production build at two viewports (Desktop Chrome and Pixel 7) — never the dev
+server, which compiles on demand and does not exercise the prerendering the
+site depends on. `e2e/shop.spec.ts` walks the real purchase path and five
+guards around it: checkout validation, search ranking (walnut must lead with
+the kernels, not the oil), cart persistence across a reload, the 404, and the
+demo banner. 12 tests, all green.
+
+Two selector traps are documented in the spec itself: the size radios are
+`sr-only` so the styled label must be clicked, and the checkout labels carry a
+required asterisk in their text ("Full name*"), so the form is filled by input
+`name` — the same contract the route handler validates — rather than by label.
+
+`README.md` covers install, scripts, environment, the image pipeline, the
+architecture decisions worth knowing before changing them, demo mode, the four
+honesty guardrails that are enforced by tests, the accessibility and Lighthouse
+numbers, deployment, and spec §15's launch list plus six further open decisions.
+
+Final state: 331 unit tests, 12 e2e tests, lint, typecheck, the price guard and
+the production build all green; 81 pages prerender; axe reports zero violations
+across 15 pages at two viewports; 16/16 keyboard checks pass; a crawl of all 48
+internal links finds no 404s; and a walk of 17 pages at 390px and 1440px shows
+no horizontal overflow, no broken images, exactly one h1 per page and no
+console errors.
 
 ## Global Constraints
 
