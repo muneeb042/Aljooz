@@ -11,6 +11,9 @@ import { SkipLink } from '@/components/layout/SkipLink';
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { CartAnnouncer } from '@/components/cart/CartAnnouncer';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { organizationSchema, websiteSchema } from '@/lib/seo/schema';
+import { IS_DEMO_STORE } from '@/lib/seo/site';
 import { business, siteUrl } from '@/content/business';
 
 const cormorant = Cormorant_Garamond({
@@ -35,6 +38,10 @@ export const metadata: Metadata = {
   },
   description:
     'Dry fruits, saffron, honey, kahwa and traditional preparations from Kashmir. Sourced at origin, packed with care, delivered across India.',
+  // Every page builds its own robots directive through `buildMetadata`. This is
+  // the backstop for anything that forgets to — while prices and contact
+  // details are placeholders, nothing here belongs in a search index.
+  robots: IS_DEMO_STORE ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = {
@@ -49,6 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col">
+        {/* Who AL-JOOZ is and what this site is, on every page — the two nodes
+            every other page's structured data references by @id. */}
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <CartProvider products={products}>
           <SkipLink />
           <AnnouncementBar />

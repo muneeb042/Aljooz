@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/editorial/PolicyPage';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Privacy',
   description: 'What AL-JOOZ collects, why, and what it does not do with it.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (

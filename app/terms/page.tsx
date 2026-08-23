@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/editorial/PolicyPage';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Terms',
   description: 'The terms on which AL-JOOZ sells through this site.',
-  alternates: { canonical: '/terms' },
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (

@@ -9,6 +9,9 @@ import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { ArticleCard } from '@/components/journal/ArticleCard';
 import { formatDate } from '@/lib/utils/format';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildMetadata } from '@/lib/seo/metadata';
+import { articleSchema, breadcrumbSchema } from '@/lib/seo/schema';
 
 type Params = Promise<{ slug: string }>;
 
@@ -21,20 +24,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const article = getArticle(slug);
   if (!article) return {};
 
-  const image = articleImage(article);
-
-  return {
+  return buildMetadata({
     title: article.title,
     description: article.description,
-    alternates: { canonical: `/journal/${article.slug}` },
-    openGraph: {
-      title: `${article.title} · AL-JOOZ`,
-      description: article.description,
-      type: 'article',
-      publishedTime: article.publishedAt,
-      images: [{ url: image.src, alt: image.alt }],
-    },
-  };
+    path: `/journal/${article.slug}`,
+    type: 'article',
+    publishedTime: article.publishedAt,
+    // No `image`: the sibling opengraph-image.tsx draws the card. The borrowed
+    // photograph is portrait, and a social platform would crop it badly.
+  });
 }
 
 export default async function ArticlePage({ params }: { params: Params }) {
@@ -48,6 +46,16 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   return (
     <article>
+      <JsonLd
+        data={[
+          articleSchema(article),
+          breadcrumbSchema([
+            { name: 'Journal', path: '/journal' },
+            { name: article.title, path: `/journal/${article.slug}` },
+          ]),
+        ]}
+      />
+
       <Container size="narrow" className="py-10 sm:py-14">
         <nav aria-label="Breadcrumb">
           <Link

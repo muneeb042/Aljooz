@@ -1,21 +1,26 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { faqGroups } from '@/content/faq';
+import { faqGroups, faqEntries } from '@/content/faq';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GoldRule } from '@/components/brand/GoldRule';
 import { Accordion } from '@/components/ui/Accordion';
+import { buildMetadata } from '@/lib/seo/metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { faqSchema } from '@/lib/seo/schema';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'FAQ',
   description:
     'Answers about AL-JOOZ products, delivery across India, payments and returns — including why the review sections are empty.',
-  alternates: { canonical: '/faq' },
-};
+  path: '/faq',
+});
 
 export default function FaqPage() {
   return (
     <Container size="narrow" className="py-12 sm:py-16">
+      <JsonLd data={faqSchema(faqEntries)} />
+
       <SectionHeading
         as="h1"
         eyebrow="Support"

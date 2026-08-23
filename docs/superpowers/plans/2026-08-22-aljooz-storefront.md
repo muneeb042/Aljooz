@@ -30,8 +30,8 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 14 — Cart page, checkout and demo payment
 - [x] Task 15 — Search
 - [x] Task 16 — Editorial and support pages
-- [ ] Task 17 — SEO and structured data  ← **resume here**
-- [ ] Task 18 — Accessibility, error and loading states
+- [x] Task 17 — SEO and structured data
+- [ ] Task 18 — Accessibility, error and loading states  ← **resume here**
 - [ ] Task 19 — Performance pass
 - [ ] Task 20 — E2E, docs and final review
 
@@ -60,6 +60,26 @@ share a single optimistic state; `components/shop/CategoryRail.tsx` switches bet
 category landing pages with plain links. `/shop` and `/shop/[category]` render on demand
 rather than statically, because the filter state lives in `searchParams` — revisit under
 task 19 if it matters.
+
+**Task 17 made one decision the user should know about: while the store is in demo mode it
+refuses to be indexed at all.** `robots.txt` returns a blanket `Disallow: /` and every page
+carries `noindex`, driven by `IS_DEMO_STORE` in `lib/seo/site.ts` — the OR of the existing
+`IS_DEMO_PRICING` and `IS_DEMO_BUSINESS_DETAILS` flags. The announcement bar tells a human
+the prices are placeholders; a crawler does not read it, and an invented price reaching a
+Google shopping result is the failure the whole build is organised against. Clearing the
+two content flags turns indexing on with no code change.
+
+Four additions during task 17, beyond the files the plan listed: `lib/seo/site.ts` holds
+`absoluteUrl` and the demo-store flag that both `schema.ts` and `robots.ts` need;
+`components/seo/JsonLd.tsx` emits the script tag; `lib/seo/social-crop.ts` reads the
+square JPEG crops; and `app/product/[slug]/opengraph-image.tsx` plus
+`app/journal/[slug]/opengraph-image.tsx` draw per-item social cards. Those two exist
+because pointing `og:image` at the photography hands every social platform a 1024×1536
+portrait to crop into a 1.91:1 card, and the crop lands in the middle of the pack label —
+the same constraint that produced the split hero, so the cards are split too. Feeding them
+meant `scripts/prepare-images.mjs` now also emits `og-<index>.jpg` per frame (satori
+decodes JPEG, not WebP, and cannot fetch from a server that is not running yet). The image
+manifest is unchanged; the crops are found by path.
 
 ## Global Constraints
 

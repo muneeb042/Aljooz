@@ -12,6 +12,9 @@ import { ReviewSection } from '@/components/products/ReviewSection';
 import { RelatedProducts } from '@/components/products/RelatedProducts';
 import { FREE_SHIPPING_THRESHOLD, FLAT_SHIPPING_RATE, IS_DEMO_PRICING } from '@/content/pricing';
 import { formatINR } from '@/lib/utils/format';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildMetadata } from '@/lib/seo/metadata';
+import { breadcrumbSchema, productSchema } from '@/lib/seo/schema';
 
 type Params = Promise<{ slug: string }>;
 
@@ -25,17 +28,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const product = repo.getProduct(slug);
   if (!product) return {};
 
-  return {
+  return buildMetadata({
     title: product.name,
     description: product.shortDescription,
-    alternates: { canonical: `/product/${product.slug}` },
-    openGraph: {
-      title: `${product.name} · AL-JOOZ`,
-      description: product.shortDescription,
-      type: 'website',
-      images: [{ url: product.images[0].src, alt: product.images[0].alt }],
-    },
-  };
+    path: `/product/${product.slug}`,
+    // No `image`: the sibling opengraph-image.tsx draws a 1200×630 card and
+    // Next wires it up. Pointing og:image at the photograph itself would hand
+    // every social platform a 1024×1536 portrait to crop, and the crop lands
+    // in the middle of the pack label.
+  });
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
@@ -46,8 +47,21 @@ export default async function ProductPage({ params }: { params: Params }) {
   const category = repo.getCategories().find((entry) => entry.id === product.categoryId);
   const related = repo.getRelated(product.slug, 4);
 
+  // Null for every product today, which is what keeps a rating out of the
+  // structured data. Drop real reviews into content/reviews.ts and stars appear.
+  const reviewSummary = repo.getReviewSummary(product.id);
+
+  // Mirrors the visible breadcrumb below, including the category step.
+  const trail = [
+    { name: 'Shop', path: '/shop' },
+    ...(category ? [{ name: category.name, path: `/shop/${category.slug}` }] : []),
+    { name: product.name, path: `/product/${product.slug}` },
+  ];
+
   return (
     <>
+      <JsonLd data={[productSchema(product, reviewSummary), breadcrumbSchema(trail)]} />
+
       <Container className="py-6 sm:py-10">
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">

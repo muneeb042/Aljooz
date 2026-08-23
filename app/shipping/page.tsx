@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/editorial/PolicyPage';
 import { FREE_SHIPPING_THRESHOLD, FLAT_SHIPPING_RATE, IS_DEMO_PRICING } from '@/content/pricing';
 import { formatINR } from '@/lib/utils/format';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Shipping',
   description: 'How AL-JOOZ ships across India, what it costs, and how long it takes.',
-  alternates: { canonical: '/shipping' },
-};
+  path: '/shipping',
+});
 
 export default function ShippingPage() {
   return (

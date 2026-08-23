@@ -13,6 +13,9 @@ import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { ShopLayout } from '@/components/shop/ShopLayout';
 import { CategoryRail } from '@/components/shop/CategoryRail';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { buildMetadata } from '@/lib/seo/metadata';
+import { breadcrumbSchema, categorySchema } from '@/lib/seo/schema';
 
 type Params = Promise<{ category: string }>;
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -26,11 +29,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const category = repo.getCategory(slug);
   if (!category) return {};
 
-  return {
+  return buildMetadata({
     title: category.name,
     description: category.description,
-    alternates: { canonical: `/shop/${category.slug}` },
-  };
+    // Canonical to the bare category: a filtered or sorted view is the same
+    // page of the same products, and each URL permutation would compete.
+    path: `/shop/${category.slug}`,
+  });
 }
 
 export default async function CategoryPage({
@@ -53,6 +58,18 @@ export default async function CategoryPage({
 
   return (
     <Container className="py-12 sm:py-16">
+      {/* The full category, not the filtered view — the canonical URL points at
+          the unfiltered page, so the item list has to match it. */}
+      <JsonLd
+        data={[
+          categorySchema(category, products),
+          breadcrumbSchema([
+            { name: 'Shop', path: '/shop' },
+            { name: category.name, path: `/shop/${category.slug}` },
+          ]),
+        ]}
+      />
+
       <CategoryRail categories={categories} activeSlug={category.slug} className="mb-10" />
 
       <header className="max-w-2xl">

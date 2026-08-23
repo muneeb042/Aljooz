@@ -3,13 +3,16 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GoldRule } from '@/components/brand/GoldRule';
 import { CartView } from '@/components/cart/CartView';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Cart',
   description: 'Review the items in your AL-JOOZ basket before checkout.',
-  // A cart is per-visitor and never a landing page.
-  robots: { index: false, follow: true },
-};
+  path: '/cart',
+  // A cart is per-visitor and never a landing page, but its links are worth
+  // following back into the catalogue.
+  noIndex: true,
+});
 
 export default function CartPage() {
   return (

@@ -5,13 +5,14 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PageHero } from '@/components/editorial/PageHero';
 import { SplitSection } from '@/components/editorial/SplitSection';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Our Story',
   description:
     'AL-JOOZ packs and markets Kashmiri dry fruits, saffron, honey and kahwa from Chadoora in Budgam. What we promise, and what we deliberately do not.',
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 function photoOf(slug: string, index = 0) {
   const product = repo.getProduct(slug);

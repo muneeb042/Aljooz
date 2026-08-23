@@ -4,12 +4,15 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GoldRule } from '@/components/brand/GoldRule';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
 import { getPaymentProvider } from '@/lib/payments/provider';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Checkout',
   description: 'Complete your AL-JOOZ order.',
-  robots: { index: false, follow: false },
-};
+  path: '/checkout',
+  noIndex: true,
+  follow: false,
+});
 
 // Whether a payment provider is configured is a fact about the running
 // deployment, not about the build, so this page is never prerendered.

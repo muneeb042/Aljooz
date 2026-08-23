@@ -11,13 +11,14 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { ShopLayout } from '@/components/shop/ShopLayout';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Shop the range',
   description:
     'Every AL-JOOZ product in one place — Kashmiri walnut kernels and Mamra almonds, hand-harvested saffron, raw honey, Shahi Kahwa, spices, oils and more.',
-  alternates: { canonical: '/shop' },
-};
+  path: '/shop',
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

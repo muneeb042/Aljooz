@@ -81,6 +81,32 @@ async function buildBlur(pipeline) {
   return `data:image/webp;base64,${buf.toString('base64')}`;
 }
 
+/** Height of a social card, and so of the photo column inside it. */
+const OG_SIZE = 630;
+
+/**
+ * One square JPEG per product, for the social card at
+ * app/product/[slug]/opengraph-image.tsx.
+ *
+ * JPEG rather than WebP because satori — what renders the card — decodes PNG
+ * and JPEG reliably and WebP not at all. Square rather than 1200×630 because
+ * the card puts the photograph in its own column beside the type: every source
+ * shot is portrait, and letting a 1.91:1 crop loose on one cuts straight
+ * through the pack label. Same reasoning as the split hero on the homepage.
+ *
+ * Written by convention to public/products/<slug>/og-<index>.jpg and not
+ * recorded in the manifest — routes read it by path and fall back to the
+ * site-wide card if it is missing. Every frame gets one, because the journal
+ * borrows product photography by index and one article does not take the first.
+ */
+async function buildSocialCrop(pipeline, outDir, index) {
+  await pipeline
+    .clone()
+    .resize({ width: OG_SIZE, height: OG_SIZE, fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(path.join(outDir, `og-${index}.jpg`));
+}
+
 async function processProduct(folder, slug) {
   const sources = await collectSources(folder);
   const outDir = path.join(OUT_DIR, slug);
@@ -104,6 +130,8 @@ async function processProduct(folder, slug) {
       await resized.clone().webp({ quality: 72 }).toFile(`${base}.webp`);
       bytes += (await stat(`${base}.avif`)).size + (await stat(`${base}.webp`)).size;
     }
+
+    await buildSocialCrop(input, outDir, index);
 
     images.push({
       src: `/products/${slug}/${index}-${largest}.webp`,

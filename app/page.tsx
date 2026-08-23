@@ -6,13 +6,15 @@ import { FeaturedCategories } from '@/components/sections/FeaturedCategories';
 import { Bestsellers } from '@/components/sections/Bestsellers';
 import { ValleyStory } from '@/components/sections/ValleyStory';
 import { KashmirStory } from '@/components/sections/KashmirStory';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  title: 'AL-JOOZ — Naturally Premium',
+export const metadata: Metadata = buildMetadata({
+  // No `title`: the homepage keeps the root layout's default, which already
+  // reads "AL-JOOZ — Naturally Premium" rather than naming the brand twice.
   description:
     'Kashmiri walnut kernels, Mamra almonds, hand-harvested saffron, raw honey and Shahi Kahwa. Sourced at origin in Kashmir and delivered across India.',
-  alternates: { canonical: '/' },
-};
+  path: '/',
+});
 
 /** Pulls a named product's photograph for use in an editorial section. */
 function photoOf(slug: string, index = 0) {

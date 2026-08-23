@@ -7,6 +7,7 @@ import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { SearchPageForm } from '@/components/search/SearchPageForm';
 import { SearchEmptyState } from '@/components/search/SearchEmptyState';
+import { buildMetadata } from '@/lib/seo/metadata';
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -22,14 +23,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const query = queryFrom(await searchParams);
 
-  return {
+  return buildMetadata({
     title: query ? `Search: ${query}` : 'Search',
     description: 'Search the AL-JOOZ range of Kashmiri dry fruits, saffron, honey and more.',
-    alternates: { canonical: '/search' },
+    path: '/search',
     // The bare page is worth indexing; a result page for an arbitrary query is
     // thin content that would compete with the category pages.
-    robots: query ? { index: false, follow: true } : undefined,
-  };
+    noIndex: Boolean(query),
+  });
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {

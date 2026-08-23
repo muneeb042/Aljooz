@@ -4,13 +4,14 @@ import { articleImage } from '@/lib/journal';
 import { Container } from '@/components/ui/Container';
 import { PageHero } from '@/components/editorial/PageHero';
 import { ArticleCard } from '@/components/journal/ArticleCard';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Journal',
   description:
     'Notes on Kashmiri produce — what altitude does to a walnut, how to read saffron quality, and why kahwa is the first thing offered in a Kashmiri house.',
-  alternates: { canonical: '/journal' },
-};
+  path: '/journal',
+});
 
 export default function JournalPage() {
   return (

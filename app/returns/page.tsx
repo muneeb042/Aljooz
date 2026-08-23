@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/editorial/PolicyPage';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Returns',
   description: 'What can and cannot be returned to AL-JOOZ, and how to raise a problem.',
-  alternates: { canonical: '/returns' },
-};
+  path: '/returns',
+});
 
 export default function ReturnsPage() {
   return (

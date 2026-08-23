@@ -4,13 +4,14 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { PageHero } from '@/components/editorial/PageHero';
 import { SplitSection } from '@/components/editorial/SplitSection';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'Sourcing',
   description:
     'How AL-JOOZ buys, sorts and packs — season by season, by hand, and which cosmetic steps are deliberately skipped.',
-  alternates: { canonical: '/sourcing' },
-};
+  path: '/sourcing',
+});
 
 function photoOf(slug: string, index = 0) {
   const product = repo.getProduct(slug);

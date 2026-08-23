@@ -5,13 +5,14 @@ import { Button } from '@/components/ui/Button';
 import { PageHero } from '@/components/editorial/PageHero';
 import { SplitSection } from '@/components/editorial/SplitSection';
 import { ProductGrid } from '@/components/products/ProductGrid';
+import { buildMetadata } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: 'From Kashmir',
   description:
     'The land, the orchards, the craft and the people behind AL-JOOZ — what the valley does to what grows in it, written without embellishment.',
-  alternates: { canonical: '/kashmir' },
-};
+  path: '/kashmir',
+});
 
 /** Pulls a named product's photograph for use in an editorial chapter. */
 function photoOf(slug: string, index = 0) {
