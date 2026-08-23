@@ -32,8 +32,8 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 16 — Editorial and support pages
 - [x] Task 17 — SEO and structured data
 - [x] Task 18 — Accessibility, error and loading states
-- [ ] Task 19 — Performance pass  ← **resume here**
-- [ ] Task 20 — E2E, docs and final review
+- [x] Task 19 — Performance pass
+- [ ] Task 20 — E2E, docs and final review  ← **resume here**
 
 State after task 16: 287 tests passing, lint and typecheck clean, production build green,
 no console errors, no horizontal overflow at 390px or 1440px. Filtering, sorting, the
@@ -109,6 +109,46 @@ skip link, nav, gallery, drawer, filter sheet and checkout errors with the
 keyboard only (16 checks). Both need a server on :3040 — start it with
 `./serve.sh 3040` — so neither is in `npm run verify`. Fold them into the
 Playwright suite in task 20.
+
+**Task 19.** Next 16 no longer prints per-route sizes and its build manifest no
+longer maps routes to chunks, so `perf-check.mjs` (`npm run check:perf`) loads
+each route in a cold browser context and adds up what crosses the wire. Three
+findings, all fixed:
+
+- **`/checkout` shipped 68 kB of zod.** It was the only reason the browser
+  downloaded a validation library at all, on the page where a slow load costs
+  most. `lib/validation/checkout.ts` now builds on `zod/mini` with the
+  `.check()` form — every message and every rule unchanged, all 21 validation
+  tests still green — and the route went 221 kB → 168 kB, only 15 kB above the
+  152 kB baseline every page pays for React, the router and the cart.
+- **Three routes preloaded three or four images each.** `priorityCount` was 3
+  on the shop, 4 on search, and the journal marked its first three cards
+  priority on top of the hero. Every route now preloads exactly one image, the
+  LCP element. (Next signals `priority` with `<link rel="preload" as="image">`,
+  not `fetchpriority` — count the preloads, not the attribute.)
+- **The blur placeholders were the main-thread cost.** Next renders each one as
+  an inline SVG Gaussian blur; cheap for one hero, ~800 ms of style and layout
+  across a grid of twenty on a throttled phone. `ProductCard` and `ArticleCard`
+  dropped theirs and now rest on `bg-paper-deep`; the hero, page heroes and the
+  product gallery keep theirs. Main-thread work went 3.0 s → 1.7 s.
+
+Two console errors also went, taking Best Practices from 96 to 100: there was
+no favicon (`app/icon.svg` now draws the roundel), and **`/account` finally
+exists**. That link had been the site's one broken internal link since task 9.
+It now resolves to a page saying plainly that there are no accounts and
+checkout is a guest checkout — the same graceful-placeholder treatment every
+other gap gets. Delete the page and both links together if accounts are not
+coming. A crawl of all 48 internal links now finds no 404s.
+
+Lighthouse (mobile preset, production build, `npm run check:perf` numbers
+alongside): home 85 / 100 / 100 / 69, product 97 / 100 / 100 / 69, shop
+87 / 100 / 100 / 66 for performance / accessibility / best practices / SEO.
+CLS is 0 everywhere. **The SEO score is entirely the deliberate `noindex`** —
+"Page is blocked from indexing" is the single failing audit, and it clears the
+moment the demo flags do. The homepage's remaining LCP cost is 240 kB of
+photography contending on Lighthouse's simulated slow 4G; observed, the hero
+downloads in 320 ms. Cutting it further would mean cutting the photography the
+brand is built on.
 
 ## Global Constraints
 

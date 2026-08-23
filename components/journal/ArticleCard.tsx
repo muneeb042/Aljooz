@@ -30,8 +30,7 @@ export function ArticleCard({
           fill
           priority={priority}
           sizes="(min-width: 1024px) 30vw, 90vw"
-          placeholder="blur"
-          blurDataURL={image.blurDataURL}
+          // See the note in ProductCard: no blur placeholder in a grid.
           className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04] motion-reduce:transform-none"
         />
       </Link>

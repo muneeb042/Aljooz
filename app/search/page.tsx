@@ -67,7 +67,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           <ProductGrid
             products={results.map((result) => result.product)}
             columns={4}
-            priorityCount={4}
+            priorityCount={1}
             headingLevel={2}
           />
         </>

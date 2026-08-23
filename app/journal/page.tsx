@@ -26,12 +26,14 @@ export default function JournalPage() {
       <Container className="py-16 sm:py-20">
         <h2 className="sr-only">All articles</h2>
         <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article, index) => (
+          {articles.map((article) => (
             <ArticleCard
               key={article.slug}
               article={article}
               image={articleImage(article)}
-              priority={index < 3}
+              // The hero above is this page's LCP element. A card that
+              // preloads alongside it only competes for the same connection.
+              priority={false}
             />
           ))}
         </div>

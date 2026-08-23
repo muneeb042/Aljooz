@@ -51,8 +51,12 @@ export function ProductCard({
             alt=""
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 45vw"
-            placeholder="blur"
-            blurDataURL={image.blurDataURL}
+          // No blur placeholder. Next renders one as an inline SVG Gaussian
+          // blur behind the image, which is cheap for one hero and expensive
+          // across a grid — twenty of them cost ~800ms of style and layout on
+          // a throttled phone, and that lands squarely on the LCP. The card
+          // already sits on `bg-paper-deep`, which is a calmer placeholder
+          // than a blurred thumbnail anyway.
             priority={priority}
             className={cn(
               'object-cover transition-transform duration-700 ease-[var(--ease-out-soft)]',

@@ -17,6 +17,7 @@
     "check:prices": "node scripts/check-price-literals.mjs",
     "check:a11y": "node axe-check.mjs",
     "check:keyboard": "node keyboard-check.mjs",
+    "check:perf": "node perf-check.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run check:prices"
   },
   "description": "AL-JOOZ — premium Kashmir-origin products storefront",

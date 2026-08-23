@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { MAX_QUANTITY_PER_LINE } from '@/lib/cart/reducer';
 
 /**
@@ -7,6 +7,12 @@ import { MAX_QUANTITY_PER_LINE } from '@/lib/cart/reducer';
  * The same schema runs in the browser, for field-level messages as the form is
  * filled, and again in the route handler — the client copy is a courtesy, the
  * server copy is the one that decides.
+ *
+ * Built on `zod/mini` rather than `zod`, because this file is the only reason
+ * the browser downloads a validation library at all and the full build cost
+ * about 68 kB over the wire on `/checkout` — the page where a slow load is
+ * most expensive. The `.check()` form is the same validator with a smaller
+ * surface; every message below is unchanged.
  */
 
 /** Indian mobile numbers are ten digits opening 6–9. */
@@ -65,26 +71,34 @@ export const INDIAN_STATES = [
   'West Bengal',
 ] as const;
 
-const required = (label: string) => z.string().trim().min(1, `${label} is required.`);
+const required = (label: string) =>
+  z.string().check(z.trim(), z.minLength(1, `${label} is required.`));
 
 export const checkoutSchema = z.object({
   fullName: z
     .string()
-    .trim()
-    .min(2, 'Enter your full name.')
-    .max(60, 'Name must be 60 characters or fewer.'),
+    .check(
+      z.trim(),
+      z.minLength(2, 'Enter your full name.'),
+      z.maxLength(60, 'Name must be 60 characters or fewer.'),
+    ),
   phone: z
     .string()
-    .trim()
-    .regex(INDIAN_PHONE, 'Enter a 10-digit Indian mobile number.'),
-  email: z.string().trim().pipe(z.email('Enter a valid email address.')),
+    .check(z.trim(), z.regex(INDIAN_PHONE, 'Enter a 10-digit Indian mobile number.')),
+  email: z.pipe(z.string().check(z.trim()), z.email('Enter a valid email address.')),
   address1: required('Address'),
-  address2: z.string().trim().max(120, 'Keep this line to 120 characters.').optional(),
+  address2: z.optional(
+    z.string().check(z.trim(), z.maxLength(120, 'Keep this line to 120 characters.')),
+  ),
   city: required('City'),
   state: required('State'),
-  pincode: z.string().trim().regex(INDIAN_PINCODE, 'Enter a valid 6-digit PIN code.'),
+  pincode: z
+    .string()
+    .check(z.trim(), z.regex(INDIAN_PINCODE, 'Enter a valid 6-digit PIN code.')),
   paymentMethod: z.enum(PAYMENT_METHODS),
-  notes: z.string().trim().max(500, 'Keep delivery notes to 500 characters.').optional(),
+  notes: z.optional(
+    z.string().check(z.trim(), z.maxLength(500, 'Keep delivery notes to 500 characters.')),
+  ),
 });
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
@@ -98,16 +112,21 @@ export const checkoutRequestSchema = z.object({
   lines: z
     .array(
       z.object({
-        productId: z.string().min(1),
-        variantId: z.string().min(1),
+        productId: z.string().check(z.minLength(1)),
+        variantId: z.string().check(z.minLength(1)),
         quantity: z
           .number()
-          .int('Quantity must be a whole number.')
-          .positive('Quantity must be at least one.')
-          .max(MAX_QUANTITY_PER_LINE, `A single line may hold at most ${MAX_QUANTITY_PER_LINE}.`),
+          .check(
+            z.int('Quantity must be a whole number.'),
+            z.positive('Quantity must be at least one.'),
+            z.maximum(
+              MAX_QUANTITY_PER_LINE,
+              `A single line may hold at most ${MAX_QUANTITY_PER_LINE}.`,
+            ),
+          ),
       }),
     )
-    .min(1, 'Your cart is empty.'),
+    .check(z.minLength(1, 'Your cart is empty.')),
 });
 
 export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>;
@@ -119,11 +138,21 @@ export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>;
  * but the form's inputs are named `fullName`, not `customer.fullName`, and a
  * message keyed to a name no input carries is a message nobody sees.
  */
+/**
+ * All this function reads out of a parse result, spelled out rather than
+ * imported. `zod/mini` does not re-export a safe-parse result type, and the
+ * structural version says plainly what the contract is.
+ */
+export interface ParseFailure {
+  success: boolean;
+  error?: { issues: readonly { path: readonly PropertyKey[]; message: string }[] };
+}
+
 export function fieldErrors(
-  result: z.ZodSafeParseResult<unknown>,
+  result: ParseFailure,
   options: { strip?: string } = {},
 ): Record<string, string> {
-  if (result.success) return {};
+  if (result.success || !result.error) return {};
 
   const errors: Record<string, string> = {};
   for (const issue of result.error.issues) {
