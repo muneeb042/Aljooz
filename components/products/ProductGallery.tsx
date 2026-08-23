@@ -80,11 +80,19 @@ export function ProductGallery({
       ) : null}
 
       <div className="min-w-0 flex-1">
+        {/* A scrollable box with nothing focusable inside can be reached with
+            a mouse or a finger and not with a keyboard. Making the stage itself
+            focusable gives arrow-key scrolling; the thumbnails and dots remain
+            the primary way to move between frames. */}
         <div
           ref={stage}
           onScroll={onScroll}
+          tabIndex={many ? 0 : undefined}
+          role={many ? 'group' : undefined}
+          aria-label={many ? `Product photographs, ${images.length} in total` : undefined}
           className={cn(
             'no-scrollbar relative flex overflow-x-auto bg-paper-deep',
+            'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
             many && 'snap-x snap-mandatory',
           )}
         >

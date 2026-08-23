@@ -8,8 +8,14 @@ export function AnnouncementBar() {
   if (!IS_DEMO_PRICING) return null;
 
   return (
-    <div className="bg-ink px-5 py-2 text-center text-[0.7rem] tracking-[0.08em] text-paper/80">
+    // A landmark, not a bare div: it sits above the header and outside every
+    // other region, so without one its text is unreachable by landmark
+    // navigation and axe reports the content as orphaned.
+    <aside
+      aria-label="Store notice"
+      className="bg-ink px-5 py-2 text-center text-[0.7rem] tracking-[0.08em] text-paper/80"
+    >
       Demo store — prices shown are placeholders, not AL-JOOZ&apos;s real price list.
-    </div>
+    </aside>
   );
 }

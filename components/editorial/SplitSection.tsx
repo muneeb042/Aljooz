@@ -32,7 +32,7 @@ export function SplitSection({
 }) {
   const prose = (
     <div className={cn(!image && 'mx-auto max-w-2xl text-center')}>
-      <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">{eyebrow}</p>
+      <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">{eyebrow}</p>
       <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl">{title}</h2>
       <GoldRule className={cn('my-7 max-w-24', !image && 'mx-auto')} />
 

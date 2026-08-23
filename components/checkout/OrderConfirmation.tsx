@@ -34,7 +34,7 @@ export function OrderConfirmation({ products }: { products: Product[] }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gold">Order placed</p>
+      <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">Order placed</p>
       <h1 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">
         Thank you{firstName(order) ? `, ${firstName(order)}` : ''}.
       </h1>

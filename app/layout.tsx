@@ -63,7 +63,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SkipLink />
           <AnnouncementBar />
           <Header categories={categories} />
-          <main id="main" className="flex-1 pb-14 lg:pb-0">
+          {/* `tabIndex={-1}` is what makes the skip link work. Without it the
+              browser scrolls to #main but leaves focus on the link, so the
+              next Tab goes back into the header the user just skipped. */}
+          <main id="main" tabIndex={-1} className="flex-1 pb-14 outline-none lg:pb-0">
             {children}
           </main>
           <Footer categories={categories} />

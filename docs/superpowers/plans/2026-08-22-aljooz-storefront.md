@@ -31,8 +31,8 @@ Last updated 2026-08-22. Branch `feat/storefront`.
 - [x] Task 15 — Search
 - [x] Task 16 — Editorial and support pages
 - [x] Task 17 — SEO and structured data
-- [ ] Task 18 — Accessibility, error and loading states  ← **resume here**
-- [ ] Task 19 — Performance pass
+- [x] Task 18 — Accessibility, error and loading states
+- [ ] Task 19 — Performance pass  ← **resume here**
 - [ ] Task 20 — E2E, docs and final review
 
 State after task 16: 287 tests passing, lint and typecheck clean, production build green,
@@ -80,6 +80,35 @@ the same constraint that produced the split hero, so the cards are split too. Fe
 meant `scripts/prepare-images.mjs` now also emits `og-<index>.jpg` per frame (satori
 decodes JPEG, not WebP, and cannot fetch from a server that is not running yet). The image
 manifest is unchanged; the crops are found by path.
+
+**Task 18 found five real defects, not just missing files.** axe in jsdom
+(`tests/a11y.test.tsx`) and axe in a real browser (`axe-check.mjs`, 15 pages ×
+2 viewports) between them turned up: the homepage had no `<title>` at all,
+because `buildMetadata` returned `title: undefined` and that overrides the root
+layout's default rather than falling through to it (a task 17 regression, now
+covered by `tests/metadata.test.ts`); the skip link did not work, because
+`<main>` had no `tabindex="-1"` and focus stayed on the link; Escape did nothing
+to the header's Collections menu, which opens on hover and so trapped a keyboard
+user with no way out; the product grids were `h3` directly under the page `h1`
+on the shop, categories and search; and the gallery's scroll-snap stage was
+reachable with a finger and not a keyboard.
+
+**Contrast was the systematic one.** `--color-gold #c08a2e` is 2.77:1 on
+`--color-paper` — it fails WCAG AA at *every* size, and the eyebrow labels used
+it throughout. The brief already said gold must not carry body text on cream;
+the code had drifted. A third gold, `--color-gold-ink #8c6119` (4.98:1 on
+cream), now carries every piece of gold text on a light ground, and the brand
+gold is left to hairlines, borders, tints and marks — `.gold-rule` is unchanged.
+The footer's `text-paper/45` went to `/50` for the same reason (4.23 → 4.96 on
+ink). `tests/metadata.test.ts` asserts the ratios against the tokens, so a
+palette edit fails `npm run verify` rather than waiting for a browser pass.
+
+Two verification harnesses are committed alongside `shot.mjs`: `npm run
+check:a11y` runs axe over the real pages, `npm run check:keyboard` walks the
+skip link, nav, gallery, drawer, filter sheet and checkout errors with the
+keyboard only (16 checks). Both need a server on :3040 — start it with
+`./serve.sh 3040` — so neither is in `npm run verify`. Fold them into the
+Playwright suite in task 20.
 
 ## Global Constraints
 

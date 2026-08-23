@@ -48,7 +48,7 @@ export function FeaturedCategories({
                     />
                   ) : null}
                 </div>
-                <h3 className="mt-4 font-display text-2xl text-ink transition-colors group-hover:text-gold">
+                <h3 className="mt-4 font-display text-2xl text-ink transition-colors group-hover:text-gold-ink">
                   {category.name}
                 </h3>
                 <p className="mt-1 text-[0.85rem] leading-relaxed text-muted">{category.tagline}</p>
@@ -81,7 +81,7 @@ export function FeaturedCategories({
                       />
                     ) : null}
                   </div>
-                  <h3 className="mt-3 font-display text-lg text-ink transition-colors group-hover:text-gold">
+                  <h3 className="mt-3 font-display text-lg text-ink transition-colors group-hover:text-gold-ink">
                     {category.name}
                   </h3>
                 </Link>

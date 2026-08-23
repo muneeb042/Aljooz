@@ -44,7 +44,7 @@ export function CartItem({
           <div className="min-w-0">
             <Link
               href={`/product/${line.product.slug}`}
-              className="font-display text-lg leading-snug text-ink hover:text-gold"
+              className="font-display text-lg leading-snug text-ink hover:text-gold-ink"
             >
               {line.product.name}
             </Link>

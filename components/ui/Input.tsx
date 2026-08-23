@@ -28,7 +28,7 @@ function FieldShell({ label, error, hint, required, children, className }: Field
     <div className={cn('space-y-1.5', className)}>
       <label htmlFor={id} className="block text-xs uppercase tracking-[0.14em] text-muted">
         {label}
-        {required ? <span className="ml-1 text-gold" aria-hidden="true">*</span> : null}
+        {required ? <span className="ml-1 text-gold-ink" aria-hidden="true">*</span> : null}
       </label>
       {children({ id, describedBy, invalid: Boolean(error) })}
       {hint && !error ? (

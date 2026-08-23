@@ -110,7 +110,7 @@ export function Footer({ categories }: { categories: Category[] }) {
           <Column title="Legal" links={LEGAL_LINKS} />
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs text-paper/45 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {business.name}. Product of Kashmir, India.
           </p>

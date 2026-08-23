@@ -16,12 +16,21 @@ import { repo } from '@/lib/commerce/local';
 export function ProductCard({
   product,
   priority = false,
+  headingLevel = 3,
   className,
 }: {
   product: Product;
   priority?: boolean;
+  /**
+   * The card sits under a section heading on the homepage (h2 "Most ordered",
+   * so the card is h3) but directly under the page h1 on the shop, a category
+   * and search. A fixed h3 skips a level there, which is what a screen-reader
+   * user hears when they navigate by heading.
+   */
+  headingLevel?: 2 | 3;
   className?: string;
 }) {
+  const Heading = `h${headingLevel}` as const;
   const image = product.images[0];
   const variant = product.variants[0];
   const saving = discountPercent(variant.price, variant.compareAtPrice);
@@ -67,11 +76,11 @@ export function ProductCard({
       </Link>
 
       <div className="flex flex-1 flex-col pt-4">
-        <h3 className="font-display text-lg leading-snug text-ink sm:text-xl">
-          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-gold">
+        <Heading className="font-display text-lg leading-snug text-ink sm:text-xl">
+          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-gold-ink">
             {product.name}
           </Link>
-        </h3>
+        </Heading>
 
         <p className="mt-1 line-clamp-2 text-[0.8rem] leading-relaxed text-muted">
           {product.subtitle}

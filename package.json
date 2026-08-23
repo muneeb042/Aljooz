@@ -15,6 +15,8 @@
     "test:e2e": "playwright test",
     "images": "node scripts/prepare-images.mjs",
     "check:prices": "node scripts/check-price-literals.mjs",
+    "check:a11y": "node axe-check.mjs",
+    "check:keyboard": "node keyboard-check.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run check:prices"
   },
   "description": "AL-JOOZ — premium Kashmir-origin products storefront",
@@ -34,6 +36,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
+    "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.2",
     "jsdom": "^27.0.1",
@@ -41,7 +44,8 @@
     "sharp": "^0.35.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "vitest-axe": "^0.1.0"
   },
   "private": true
 }

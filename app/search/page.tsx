@@ -68,6 +68,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             products={results.map((result) => result.product)}
             columns={4}
             priorityCount={4}
+            headingLevel={2}
           />
         </>
       )}

@@ -57,7 +57,7 @@ export default function SourcingPage() {
       <section className="border-t border-line py-16 sm:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">The year</p>
+            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">The year</p>
             <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl">
               Four seasons, and no way around them
             </h2>
@@ -66,7 +66,7 @@ export default function SourcingPage() {
           <dl className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {SEASONS.map((entry) => (
               <div key={entry.season} className="border-t border-line pt-5">
-                <dt className="text-xs uppercase tracking-[0.18em] text-gold">{entry.season}</dt>
+                <dt className="text-xs uppercase tracking-[0.18em] text-gold-ink">{entry.season}</dt>
                 <dd className="mt-3 text-[0.95rem] leading-relaxed text-muted">{entry.happens}</dd>
               </div>
             ))}
@@ -89,7 +89,7 @@ export default function SourcingPage() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
             <div>
-              <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">
+              <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">
                 What we leave out
               </p>
               <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl">

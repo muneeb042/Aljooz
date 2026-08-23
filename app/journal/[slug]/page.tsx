@@ -67,7 +67,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         </nav>
 
         <header className="mt-8">
-          <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gold">{article.category}</p>
+          <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">{article.category}</p>
           <h1 className="mt-4 font-display text-4xl leading-[1.12] text-ink sm:text-5xl">
             {article.title}
           </h1>

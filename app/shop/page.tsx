@@ -51,7 +51,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
         resultCount={results.length}
         totalCount={products.length}
       >
-        <ProductGrid products={results} columns={3} priorityCount={3} />
+        <ProductGrid products={results} columns={3} priorityCount={3} headingLevel={2} />
       </ShopLayout>
     </Container>
   );

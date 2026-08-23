@@ -10,11 +10,14 @@ export function ProductGrid({
   products,
   columns = 4,
   priorityCount = 0,
+  headingLevel = 3,
   className,
 }: {
   products: Product[];
   columns?: 2 | 3 | 4;
   priorityCount?: number;
+  /** Passed to every card — see the note on `ProductCard`. */
+  headingLevel?: 2 | 3;
   className?: string;
 }) {
   const columnClasses = {
@@ -26,7 +29,12 @@ export function ProductGrid({
   return (
     <div className={cn('grid gap-x-5 gap-y-10 sm:gap-x-7 sm:gap-y-12', columnClasses[columns], className)}>
       {products.map((product, index) => (
-        <ProductCard key={product.id} product={product} priority={index < priorityCount} />
+        <ProductCard
+          key={product.id}
+          product={product}
+          priority={index < priorityCount}
+          headingLevel={headingLevel}
+        />
       ))}
     </div>
   );

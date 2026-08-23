@@ -27,7 +27,7 @@ export function SearchEmptyState({
       {query ? (
         <>
           <p className="font-display text-xl text-ink">
-            Nothing matches <span className="text-gold">{query}</span>
+            Nothing matches <span className="text-gold-ink">{query}</span>
           </p>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
             The AL-JOOZ range is small and deliberately so. It may be here under another name.

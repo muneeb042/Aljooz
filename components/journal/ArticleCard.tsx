@@ -37,10 +37,10 @@ export function ArticleCard({
       </Link>
 
       <div className="flex flex-1 flex-col pt-5">
-        <p className="text-[0.65rem] uppercase tracking-[0.18em] text-gold">{article.category}</p>
+        <p className="text-[0.65rem] uppercase tracking-[0.18em] text-gold-ink">{article.category}</p>
 
         <h3 className="mt-2.5 font-display text-xl leading-snug text-ink sm:text-2xl">
-          <Link href={`/journal/${article.slug}`} className="transition-colors hover:text-gold">
+          <Link href={`/journal/${article.slug}`} className="transition-colors hover:text-gold-ink">
             {article.title}
           </Link>
         </h3>

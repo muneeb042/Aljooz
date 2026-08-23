@@ -25,7 +25,7 @@ export function TrustRow({ className }: { className?: string }) {
     >
       {CLAIMS.map((claim) => (
         <li key={claim} className="flex items-center gap-2">
-          <svg width="11" height="9" viewBox="0 0 11 9" aria-hidden="true" className="shrink-0 text-gold">
+          <svg width="11" height="9" viewBox="0 0 11 9" aria-hidden="true" className="shrink-0 text-gold-ink">
             <path d="M1 4.6L4 7.6 10 1" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
           </svg>
           {claim}

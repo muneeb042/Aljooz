@@ -63,7 +63,7 @@ export default function AboutPage() {
       <section className="border-t border-line py-16 sm:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">
+            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">
               What we promise
             </p>
             <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl">
@@ -78,7 +78,7 @@ export default function AboutPage() {
           <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
             {PRINCIPLES.map((principle, index) => (
               <li key={principle.title} className="border-t border-line pt-6">
-                <p className="text-xs tabular-nums text-gold">
+                <p className="text-xs tabular-nums text-gold-ink">
                   {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 className="mt-3 font-display text-xl text-ink">{principle.title}</h3>

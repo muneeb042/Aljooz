@@ -35,7 +35,7 @@ export default function FaqPage() {
           <section key={group.id} aria-labelledby={`faq-${group.id}`}>
             <h2
               id={`faq-${group.id}`}
-              className="mb-5 text-xs uppercase tracking-[0.18em] text-gold"
+              className="mb-5 text-xs uppercase tracking-[0.18em] text-gold-ink"
             >
               {group.title}
             </h2>
@@ -57,11 +57,11 @@ export default function FaqPage() {
 
       <p className="mt-14 text-[0.95rem] leading-relaxed text-muted">
         Still stuck?{' '}
-        <Link href="/contact" className="text-ink underline underline-offset-4 hover:text-gold">
+        <Link href="/contact" className="text-ink underline underline-offset-4 hover:text-gold-ink">
           Get in touch
         </Link>
         , or read how we{' '}
-        <Link href="/sourcing" className="text-ink underline underline-offset-4 hover:text-gold">
+        <Link href="/sourcing" className="text-ink underline underline-offset-4 hover:text-gold-ink">
           source and pack
         </Link>
         .

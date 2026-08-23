@@ -93,7 +93,17 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
     if (!parsed.success) {
       const found = fieldErrors(parsed);
+      const count = Object.keys(found).length;
       setErrors(found);
+      // Moving focus to the first bad field is not an announcement: it says
+      // what is wrong there and nothing about the rest of the form. The live
+      // region carries the count, so a screen-reader user knows how much is
+      // left before they start working through it.
+      setFormError(
+        count === 1
+          ? 'One field needs attention before we can place the order.'
+          : `${count} fields need attention before we can place the order.`,
+      );
       focusFirstError(formRef.current, Object.keys(found));
       return;
     }
@@ -331,11 +341,17 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
           </div>
         </fieldset>
 
-        {formError ? (
-          <p role="alert" className="border-l-2 border-red-700 bg-red-700/5 px-4 py-3 text-sm text-red-800">
-            {formError}
-          </p>
-        ) : null}
+        {/* The live region stays mounted and empty. A `role="alert"` element
+            that appears at the same moment as its text is unreliably announced
+            — several screen readers only read content that changes inside a
+            region already in the accessibility tree. */}
+        <div role="alert">
+          {formError ? (
+            <p className="border-l-2 border-red-700 bg-red-700/5 px-4 py-3 text-sm text-red-800">
+              {formError}
+            </p>
+          ) : null}
+        </div>
 
         <Button type="submit" size="lg" fullWidth disabled={submitting} className="lg:hidden">
           {submitting ? 'Placing order…' : `Place order · ${formatINR(totals.total)}`}

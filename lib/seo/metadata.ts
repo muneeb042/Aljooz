@@ -68,7 +68,10 @@ export function buildMetadata({
   };
 
   return {
-    title,
+    // The key has to be absent, not undefined: an explicit `title: undefined`
+    // overrides the root layout's default rather than falling through to it,
+    // and the homepage shipped with no <title> at all.
+    ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
     robots: { index, follow: index ? true : follow },

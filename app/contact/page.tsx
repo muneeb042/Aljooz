@@ -43,7 +43,7 @@ export default function ContactPage() {
 
       <div className="grid gap-10 sm:grid-cols-2">
         <section aria-labelledby="contact-address">
-          <h2 id="contact-address" className="text-xs uppercase tracking-[0.18em] text-gold">
+          <h2 id="contact-address" className="text-xs uppercase tracking-[0.18em] text-gold-ink">
             Packed and marketed by
           </h2>
           <address className="mt-4 text-[1rem] not-italic leading-[1.8] text-muted">
@@ -62,7 +62,7 @@ export default function ContactPage() {
         </section>
 
         <section aria-labelledby="contact-reach">
-          <h2 id="contact-reach" className="text-xs uppercase tracking-[0.18em] text-gold">
+          <h2 id="contact-reach" className="text-xs uppercase tracking-[0.18em] text-gold-ink">
             Reaching us
           </h2>
 
@@ -70,7 +70,7 @@ export default function ContactPage() {
             <p className="mt-4 text-[1rem] leading-[1.8] text-muted">
               A phone number and email address will appear here as soon as AL-JOOZ confirms
               them. In the meantime the{' '}
-              <Link href="/faq" className="text-ink underline underline-offset-4 hover:text-gold">
+              <Link href="/faq" className="text-ink underline underline-offset-4 hover:text-gold-ink">
                 FAQ
               </Link>{' '}
               answers most of what people write in about.
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 <dd>
                   <a
                     href={`mailto:${business.email}`}
-                    className="text-ink underline underline-offset-4 hover:text-gold"
+                    className="text-ink underline underline-offset-4 hover:text-gold-ink"
                   >
                     {business.email}
                   </a>
@@ -93,7 +93,7 @@ export default function ContactPage() {
                 <dd>
                   <a
                     href={`tel:${business.phone.replace(/\s/g, '')}`}
-                    className="text-ink underline underline-offset-4 hover:text-gold"
+                    className="text-ink underline underline-offset-4 hover:text-gold-ink"
                   >
                     {business.phone}
                   </a>
@@ -102,7 +102,7 @@ export default function ContactPage() {
             </dl>
           )}
 
-          <h3 className="mt-8 text-xs uppercase tracking-[0.18em] text-gold">Hours</h3>
+          <h3 className="mt-8 text-xs uppercase tracking-[0.18em] text-gold-ink">Hours</h3>
           <p className="mt-3 text-[1rem] leading-[1.8] text-muted">{business.hours}</p>
         </section>
       </div>

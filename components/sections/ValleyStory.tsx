@@ -27,7 +27,7 @@ export function ValleyStory({ image }: { image: ProductImage }) {
           </div>
 
           <div>
-            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">
+            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">
               From the valley
             </p>
             <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl lg:text-[2.9rem]">

@@ -33,7 +33,11 @@ export function TrustStrip() {
               key={claim.title}
               className={index > 0 ? 'lg:border-l lg:border-line lg:pl-8' : undefined}
             >
-              <h3 className="font-display text-lg text-ink">{claim.title}</h3>
+              {/* Not a heading. These are four labels in a list, and marking
+                  them h3 under the hero's h1 skips a level — a screen-reader
+                  user navigating by heading lands in the middle of an outline
+                  that does not exist. The section's aria-label names the group. */}
+              <p className="font-display text-lg text-ink">{claim.title}</p>
               <p className="mt-1.5 text-[0.82rem] leading-relaxed text-muted">{claim.body}</p>
             </li>
           ))}

@@ -30,7 +30,7 @@ export function Wordmark({
         <span
           className={cn(
             'mt-1 font-display text-[0.7rem] italic tracking-[0.08em]',
-            onDark ? 'text-gold-light' : 'text-gold',
+            onDark ? 'text-gold-light' : 'text-gold-ink',
           )}
         >
           {business.tagline}

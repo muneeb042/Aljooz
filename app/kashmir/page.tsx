@@ -85,7 +85,7 @@ export default function KashmirPage() {
       <section className="border-t border-line py-16 sm:py-20">
         <Container>
           <div className="max-w-2xl">
-            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold">
+            <p className="mb-4 text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">
               The products
             </p>
             <h2 className="font-display text-3xl leading-[1.15] text-ink sm:text-4xl">
