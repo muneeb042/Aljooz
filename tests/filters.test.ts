@@ -44,16 +44,19 @@ describe('price and stock helpers', () => {
   });
 });
 
+/** Counts read from the catalogue, so a range change is not a test failure. */
+const inCategory = (id: string) => products.filter((p) => p.categoryId === id).length;
+
 describe('applyFilters — categories', () => {
   it('keeps only products in the selected category', () => {
     const result = applyFilters(products, state({ categories: ['honey'] }));
-    expect(result).toHaveLength(2);
+    expect(result).toHaveLength(inCategory('honey'));
     expect(result.every((p) => p.categoryId === 'honey')).toBe(true);
   });
 
   it('unions multiple selected categories', () => {
     const result = applyFilters(products, state({ categories: ['honey', 'dry-fruits'] }));
-    expect(result).toHaveLength(4);
+    expect(result).toHaveLength(inCategory('honey') + inCategory('dry-fruits'));
   });
 
   it('returns everything when no category is selected', () => {
@@ -257,7 +260,7 @@ describe('facets', () => {
   it('counts every category in scope', () => {
     const facets = buildFacets(products, defaultFilterState(), categories);
     const honey = facets.categories.find((option) => option.value === 'honey');
-    expect(honey?.count).toBe(2);
+    expect(honey?.count).toBe(inCategory('honey'));
     expect(honey?.label).toBe('Honey');
   });
 

@@ -75,6 +75,13 @@ test.describe('storefront', () => {
     await sizes.locator('label').filter({ hasText: '500 g' }).click();
     await expect(sizes.getByRole('radio', { name: /^500 g,/ })).toBeChecked();
 
+    // ---- clear the order minimum ------------------------------------------
+    // One 500 g pack sits under the minimum order value, so checkout would be
+    // withheld. Three clears it.
+    const increase = page.getByRole('button', { name: /increase quantity/i }).first();
+    await increase.click();
+    await increase.click();
+
     // ---- add to cart ------------------------------------------------------
     await page.getByRole('button', { name: /add to cart/i }).first().click();
 
@@ -111,8 +118,13 @@ test.describe('storefront', () => {
   });
 
   test('rejects a checkout with an empty form and says which fields', async ({ page }) => {
-    // Put something in the cart first, or checkout has nothing to submit.
+    // Put enough in the cart first: below the order minimum the checkout page
+    // renders the minimum notice instead of the form, and there is nothing to
+    // submit.
     await page.goto('/product/kashmiri-walnut-kernels');
+    const bump = page.getByRole('button', { name: /increase quantity/i }).first();
+    await bump.click();
+    await bump.click();
     await page.getByRole('button', { name: /add to cart/i }).first().click();
     await closeCartDrawer(page);
 
@@ -125,6 +137,25 @@ test.describe('storefront', () => {
       /fields? need attention/i,
     );
     await expect(page).toHaveURL(/\/checkout$/);
+  });
+
+  test('withholds checkout below the minimum order value', async ({ page }) => {
+    await page.goto('/product/kashmiri-walnut-kernels');
+    await page.getByRole('button', { name: /add to cart/i }).first().click();
+    await closeCartDrawer(page);
+
+    await page.goto('/cart');
+    await expect(page.getByText(/minimum order value/i).first()).toBeVisible();
+
+    // The control stays present and announceable, but disabled — and there is
+    // no link a determined click could still follow.
+    await expect(page.getByRole('button', { name: /proceed to checkout/i })).toBeDisabled();
+    await expect(page.getByRole('link', { name: /proceed to checkout/i })).toHaveCount(0);
+
+    // Reaching /checkout directly gets the notice, not the address form.
+    await page.goto('/checkout');
+    await expect(page.getByRole('heading', { name: /minimum order value/i })).toBeVisible();
+    await expect(page.locator('[name="fullName"]')).toHaveCount(0);
   });
 
   test('search finds a product and ranks food first', async ({ page }) => {
@@ -151,10 +182,21 @@ test.describe('storefront', () => {
     await expect(page.getByRole('link', { name: /shop the range/i })).toBeVisible();
   });
 
-  test('every page states that prices are placeholders', async ({ page }) => {
+  test('every page states the order minimum and the delivery charge', async ({ page }) => {
     await page.goto('/');
-    // The demo banner is the only thing standing between a visitor and
-    // mistaking the demo price list for a real one.
-    await expect(page.getByText(/prices shown are placeholders/i)).toBeVisible();
+    // Both terms decide whether a cart can be checked out at all, so they are
+    // stated before anyone starts filling one rather than sprung at checkout.
+    const notice = page.getByRole('complementary', { name: /store notice/i });
+    await expect(notice).toContainText(/minimum order/i);
+    await expect(notice).toContainText(/delivery across india/i);
+  });
+
+  test('says plainly that the contact details are still placeholders', async ({ page }) => {
+    await page.goto('/');
+    // Prices are real now; the business details are not, and the store must
+    // not read as a trading shop while that is true.
+    await expect(page.getByRole('complementary', { name: /store notice/i })).toContainText(
+      /demo store/i,
+    );
   });
 });

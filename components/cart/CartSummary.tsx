@@ -1,7 +1,6 @@
 import type { CartTotals } from '@/lib/commerce/types';
 import { formatINR } from '@/lib/utils/format';
-import { amountToFreeShipping, FREE_SHIPPING_THRESHOLD } from '@/lib/cart/totals';
-import { IS_DEMO_PRICING } from '@/content/pricing';
+import { amountToMinimumOrder, meetsMinimumOrder, MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -10,15 +9,19 @@ import { cn } from '@/lib/utils/cn';
  */
 export function CartSummary({
   totals,
+  provisionalPricing = false,
   children,
   className,
 }: {
   totals: CartTotals;
+  /** True when a line in this cart carries a price AL-JOOZ has not confirmed. */
+  provisionalPricing?: boolean;
   /** The call to action, which differs between the cart and checkout. */
   children?: React.ReactNode;
   className?: string;
 }) {
-  const gap = amountToFreeShipping(totals.subtotal);
+  const shortfall = amountToMinimumOrder(totals.subtotal - totals.discount);
+  const belowMinimum = totals.itemCount > 0 && !meetsMinimumOrder(totals);
 
   return (
     <div className={cn('border border-line bg-paper-deep/40 p-6', className)}>
@@ -43,10 +46,8 @@ export function CartSummary({
         ) : null}
 
         <div className="flex justify-between gap-4">
-          <dt className="text-muted">Shipping</dt>
-          <dd className="tabular-nums text-ink">
-            {totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}
-          </dd>
+          <dt className="text-muted">Delivery</dt>
+          <dd className="tabular-nums text-ink">{formatINR(totals.shipping)}</dd>
         </div>
 
         <div className="flex justify-between gap-4 border-t border-line pt-3 text-base">
@@ -59,16 +60,21 @@ export function CartSummary({
 
       <p className="mt-2 text-xs text-muted">Inclusive of all taxes.</p>
 
-      {gap !== null ? (
-        <p className="mt-4 bg-paper px-3 py-2 text-xs text-muted">
-          Add {formatINR(gap)} more to reach free shipping at{' '}
-          {formatINR(FREE_SHIPPING_THRESHOLD)}.
+      {belowMinimum && shortfall !== null ? (
+        // role="status" so the message is announced as the cart changes, not
+        // only found by a customer who happens to look here.
+        <p
+          role="status"
+          className="mt-4 border border-gold/40 bg-gold/5 px-3 py-2 text-xs leading-relaxed text-ink"
+        >
+          Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}. Add{' '}
+          {formatINR(shortfall)} more to check out.
         </p>
       ) : null}
 
-      {IS_DEMO_PRICING ? (
+      {provisionalPricing ? (
         <p className="mt-4 border border-gold/40 bg-gold/5 px-3 py-2 text-xs leading-relaxed text-muted">
-          Demo pricing — these are placeholder prices, not AL-JOOZ&apos;s real price list.
+          One item in your cart carries a provisional price that AL-JOOZ has not yet confirmed.
         </p>
       ) : null}
 

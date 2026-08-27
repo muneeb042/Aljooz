@@ -6,6 +6,7 @@ import { CartItem } from './CartItem';
 import { CartSummary } from './CartSummary';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { meetsMinimumOrder } from '@/lib/cart/totals';
 
 /**
  * The full cart page.
@@ -17,6 +18,8 @@ import { Skeleton } from '@/components/ui/Skeleton';
  */
 export function CartView() {
   const { view, totals, setQuantity, remove, hydrated } = useCart();
+  const canCheckout = meetsMinimumOrder(totals);
+  const provisionalPricing = view.some((line) => line.variant.isDemoPricing);
 
   if (!hydrated) {
     return (
@@ -78,10 +81,23 @@ export function CartView() {
         </Link>
       </div>
 
-      <CartSummary totals={totals} className="lg:sticky lg:top-24">
-        <Button href="/checkout" size="lg" fullWidth>
-          Proceed to Checkout
-        </Button>
+      <CartSummary
+        totals={totals}
+        provisionalPricing={provisionalPricing}
+        className="lg:sticky lg:top-24"
+      >
+        {canCheckout ? (
+          <Button href="/checkout" size="lg" fullWidth>
+            Proceed to Checkout
+          </Button>
+        ) : (
+          // A disabled <button>, not a styled-dead <Link> — an anchor with no
+          // href is unreachable by keyboard and announces as plain text, so a
+          // screen-reader user would never learn the control exists.
+          <Button type="button" size="lg" fullWidth disabled>
+            Proceed to Checkout
+          </Button>
+        )}
       </CartSummary>
     </div>
   );

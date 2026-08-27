@@ -10,7 +10,7 @@ import { ProductInfo } from '@/components/products/ProductInfo';
 import { ProductTabs, type ProductTab } from '@/components/products/ProductTabs';
 import { ReviewSection } from '@/components/products/ReviewSection';
 import { RelatedProducts } from '@/components/products/RelatedProducts';
-import { FREE_SHIPPING_THRESHOLD, FLAT_SHIPPING_RATE, IS_DEMO_PRICING } from '@/content/pricing';
+import { MINIMUM_ORDER_VALUE, DELIVERY_CHARGE } from '@/content/pricing';
 import { formatINR } from '@/lib/utils/format';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -200,9 +200,9 @@ function tabsFor(product: Product): ProductTab[] {
       content: (
         <Prose>
           <p>
-            Dispatched from Chadoora, Budgam, in Kashmir, and delivered across India. Orders of{' '}
-            {formatINR(FREE_SHIPPING_THRESHOLD)} and above ship free; below that a flat{' '}
-            {formatINR(FLAT_SHIPPING_RATE)} applies.
+            Dispatched from Chadoora, Budgam, in Kashmir, and delivered across India. A flat{' '}
+            {formatINR(DELIVERY_CHARGE)} delivery charge applies to every order, and the minimum
+            order value is {formatINR(MINIMUM_ORDER_VALUE)}.
           </p>
           <p>
             Delivery times vary with the destination.{' '}
@@ -211,12 +211,7 @@ function tabsFor(product: Product): ProductTab[] {
             </Link>{' '}
             has the current schedule and the returns policy.
           </p>
-          {IS_DEMO_PRICING ? (
-            <p className="text-sm">
-              Note: this store is running on placeholder pricing, and the shipping rates above are
-              placeholders too.
-            </p>
-          ) : null}
+
         </Prose>
       ),
     },

@@ -10,8 +10,12 @@ import manifest from './image-manifest.json';
  * claims are preserved as AL-JOOZ wrote them — nothing is embellished, and no
  * certification, partnership or statistic is added.
  *
- * Two exceptions, both flagged with `copyNeedsApproval`:
+ * The exceptions, all flagged with `copyNeedsApproval`:
  *   - the two Black Forest Honey SKUs, which arrived without a description
+ *   - Acacia Honey, Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli,
+ *     Kashmiri Chilli Powder and Kashmiri Rajma, added from the 2026-08-27
+ *     price list with no description supplied. Drafted in the brand's voice,
+ *     carrying no claim AL-JOOZ has not already made in writing elsewhere.
  * ------------------------------------------------------------------------- */
 
 interface ProductSeed {
@@ -211,6 +215,73 @@ const seeds: ProductSeed[] = [
     packNoun: 'Black Forest Honey 1 kg jar',
   },
 
+  {
+    slug: 'acacia-honey',
+    name: 'Acacia Honey',
+    subtitle: 'Pale, mild and slow to set',
+    categoryId: 'honey',
+    shortDescription:
+      'A light, delicate honey gathered from acacia blossom, mild enough for anything you do not want to taste of honey.',
+    description: [
+      'AL-JOOZ Acacia Honey is gathered from acacia blossom and left as it came from the comb. It pours pale gold, almost clear, and carries a gentle floral sweetness rather than the deep resinous note of a forest honey.',
+      'Acacia honey is slow to crystallise, so it stays liquid and spoonable far longer than most. That, and its mildness, make it the honey to reach for when you want sweetness without the flavour taking over — in tea, over yoghurt, or stirred into a dressing.',
+      'Filtered only enough to clear it, never heated into anonymity.',
+    ],
+    highlights: [
+      'Gathered from acacia blossom',
+      'Pale, clear and mild in flavour',
+      'Slow to crystallise, stays pourable',
+      'Raw and unheated',
+      'Nothing added, nothing blended in',
+    ],
+    origin: 'Gathered from acacia blossom in Kashmir.',
+    howToUse: [
+      'Stir into tea or warm water — it will not overpower the cup',
+      'Spoon over yoghurt, porridge or fruit',
+      'Use in dressings and marinades where a strong honey would dominate',
+    ],
+    storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
+    tags: ['honey', 'raw'],
+    keywords: ['acacia honey', 'raw honey', 'kashmiri honey', 'mild honey', 'natural sweetener'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Acacia Honey — product photography coming soon',
+    packNoun: 'Acacia Honey jar',
+  },
+
+  {
+    slug: 'saffron-honey',
+    name: 'Saffron Honey',
+    subtitle: 'Raw honey infused with Kashmiri saffron',
+    categoryId: 'honey',
+    shortDescription:
+      'Raw Kashmiri honey infused with saffron threads, so both the colour and the aroma come from the flower.',
+    description: [
+      'AL-JOOZ Saffron Honey brings together the two things Kashmir is best known for. Raw honey is infused with Kashmiri saffron threads and left to take on their colour and aroma over time, rather than being coloured or flavoured after the fact.',
+      'The result is a honey with a warm amber cast and the unmistakable floral, faintly earthy note of saffron behind the sweetness. It is a small luxury — most often taken by the spoon, stirred into warm milk, or served to a guest.',
+      'Both ingredients are exactly what they say. Nothing is added to deepen the colour.',
+    ],
+    highlights: [
+      'Raw honey infused with Kashmiri saffron',
+      'Colour and aroma come from the saffron itself',
+      'No added colour or artificial flavour',
+      'A traditional way to take saffron',
+      'An elegant choice for gifting',
+    ],
+    origin: 'Kashmiri honey infused with saffron from the fields of Pampore.',
+    howToUse: [
+      'Take a spoonful on its own',
+      'Stir into warm milk at night, the traditional way',
+      'Add to kahwa in place of sugar',
+      'Spoon over desserts, kheer or fruit',
+    ],
+    storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
+    tags: ['honey', 'saffron', 'gifting'],
+    keywords: ['saffron honey', 'kesar honey', 'raw honey', 'kashmiri saffron', 'infused honey'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Saffron Honey — product photography coming soon',
+    packNoun: 'Saffron Honey jar',
+  },
+
   // ===== Tea & Kahwa =======================================================
   {
     slug: 'kashmiri-shahi-kahwa',
@@ -247,6 +318,40 @@ const seeds: ProductSeed[] = [
     heroAlt:
       'An AL-JOOZ Kashmiri Shahi Kahwa tin beside a copper samovar and a cup of saffron kahwa',
     packNoun: 'Kashmiri Shahi Kahwa tin',
+  },
+
+  {
+    slug: 'kashmiri-shahi-kahwa-sugar-free',
+    name: 'Kashmiri Shahi Kahwa — Sugar Free',
+    subtitle: 'The same blend, nothing sweet added',
+    categoryId: 'tea-kahwa',
+    shortDescription:
+      'The Shahi Kahwa blend without added sugar — green tea, whole spices, almond and saffron, and nothing else.',
+    description: [
+      'AL-JOOZ Kashmiri Shahi Kahwa Sugar Free is the blend we make for anyone who would rather sweeten their own cup, or not sweeten it at all. Green tea leaf, whole spices, slivered almond and saffron — the same components as the original, with no sugar added to the mix.',
+      'Without sugar the spice and the saffron come forward more plainly, and the tea reads drier and cleaner. Sweeten it yourself with honey if you like, or drink it as it is.',
+      'Blended to be made in a cup rather than a samovar, so a single spoon in hot water is enough.',
+    ],
+    highlights: [
+      'No sugar added',
+      'Green tea with whole spices, almond and saffron',
+      'Sweeten to your own taste, or not at all',
+      'Made in a cup — no samovar needed',
+      'Nothing artificial',
+    ],
+    origin: 'Blended in Kashmir from the valley\u2019s own spices and saffron.',
+    howToUse: [
+      'Add a teaspoon to a cup of hot water',
+      'Let it stand for three to four minutes',
+      'Sweeten with honey if you want it sweet',
+      'Best without milk',
+    ],
+    storage: 'Keep the pack closed in a cool, dry place away from direct sunlight.',
+    tags: ['kahwa', 'tea', 'sugar-free'],
+    keywords: ['kahwa', 'sugar free kahwa', 'kashmiri tea', 'green tea', 'saffron tea', 'kehwa'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Kashmiri Shahi Kahwa Sugar Free — product photography coming soon',
+    packNoun: 'Shahi Kahwa Sugar Free pack',
   },
 
   // ===== Spices ============================================================
@@ -311,6 +416,108 @@ const seeds: ProductSeed[] = [
     keywords: ['masala', 'tikki', 'spice blend', 'chaat', 'kebab', 'curry'],
     heroAlt: 'A pack of AL-JOOZ Masala Tikki spice blend with whole spices around it',
     packNoun: 'Masala Tikki pack',
+  },
+
+  {
+    slug: 'kashmiri-whole-chilli',
+    name: 'Kashmiri Whole Chilli',
+    subtitle: 'Deep colour, gentle heat',
+    categoryId: 'spices',
+    shortDescription:
+      'Whole dried Kashmiri chillies — the ones cooks reach for when they want colour in a dish rather than heat.',
+    description: [
+      'AL-JOOZ Kashmiri Whole Chilli is the chilli that gives rogan josh its colour. Grown in the valley and dried whole, it is prized across Indian kitchens for exactly one reason: it lends a deep, clear red without the heat that a chilli of that colour would normally bring.',
+      'Left whole, the chillies keep their oils far longer than any ground powder. Soak a few and grind them into a paste, or drop them straight into hot oil at the start of a dish.',
+      'Sun-dried and packed whole, with nothing added to brighten the colour.',
+    ],
+    highlights: [
+      'Grown and dried in Kashmir',
+      'Deep red colour with mild heat',
+      'Whole pods keep their aroma longer than powder',
+      'No added colour',
+      'The traditional chilli for rogan josh',
+    ],
+    origin: 'Grown and sun-dried in Kashmir.',
+    howToUse: [
+      'Soak in warm water and grind to a paste for curries',
+      'Temper whole in hot oil at the start of cooking',
+      'Grind fresh, a few at a time, for the best aroma',
+      'Remove the seeds if you want the colour with even less heat',
+    ],
+    storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
+    tags: ['spices', 'chilli'],
+    keywords: ['kashmiri chilli', 'whole chilli', 'dried red chilli', 'lal mirch', 'degi mirch'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Kashmiri Whole Chilli — product photography coming soon',
+    packNoun: 'Kashmiri Whole Chilli pack',
+  },
+
+  {
+    slug: 'kashmiri-chilli-powder',
+    name: 'Kashmiri Chilli Powder',
+    subtitle: 'Ground from whole Kashmiri chillies',
+    categoryId: 'spices',
+    shortDescription:
+      'Kashmiri chillies ground in small batches — a bright red powder that colours a dish without making it hot.',
+    description: [
+      'AL-JOOZ Kashmiri Chilli Powder is made from the same whole chillies we sell, ground in small batches so the oils are still in the powder when it reaches your kitchen. It gives the vivid red that Kashmiri cooking is known for, with a heat most people find gentle.',
+      'Because it colours so strongly, a little goes further than an ordinary chilli powder. It is what makes rogan josh, tabak maaz and most Kashmiri gravies look the way they do.',
+      'Nothing is coloured, bulked or extended. What is in the pack is chilli.',
+    ],
+    highlights: [
+      'Ground from whole Kashmiri chillies',
+      'Bright red colour, mild heat',
+      'Ground in small batches',
+      'No colouring, bulking or extenders',
+      'A little colours a great deal',
+    ],
+    origin: 'Grown, dried and ground in Kashmir.',
+    howToUse: [
+      'Add to gravies and marinades for colour and mild heat',
+      'Stir into hot oil briefly — it burns quickly',
+      'Use in place of ordinary chilli powder where you want colour without heat',
+    ],
+    storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
+    tags: ['spices', 'chilli'],
+    keywords: ['kashmiri chilli powder', 'lal mirch powder', 'degi mirch', 'red chilli powder'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Kashmiri Chilli Powder — product photography coming soon',
+    packNoun: 'Kashmiri Chilli Powder pack',
+  },
+
+  // ===== Pulses & Grains ===================================================
+  {
+    slug: 'kashmiri-rajma',
+    name: 'Kashmiri Rajma',
+    subtitle: 'Small beans, thin skins, short season',
+    categoryId: 'pulses-grains',
+    shortDescription:
+      'The small, thin-skinned red kidney bean grown in Kashmir — softer when cooked and far better at taking on flavour.',
+    description: [
+      'AL-JOOZ Kashmiri Rajma is not the large kidney bean sold everywhere else. Grown through a short mountain season, the Kashmiri bean is noticeably smaller, with a thinner skin and a softer interior.',
+      'That difference shows in the pot. It cooks down creamier, breaks more readily into the gravy, and takes on far more of what it is cooked in — which is why anyone who has eaten rajma in the valley tends to go looking for these beans afterwards.',
+      'Hand-sorted and packed whole. Nothing polished, nothing coated.',
+    ],
+    highlights: [
+      'The small Kashmiri variety, not the common large bean',
+      'Thin-skinned and quick to soften',
+      'Cooks creamier and absorbs more flavour',
+      'Hand-sorted',
+      'Unpolished and uncoated',
+    ],
+    origin: 'Grown in the Kashmir valley.',
+    howToUse: [
+      'Soak overnight, or for at least eight hours',
+      'Discard the soaking water and cook in fresh water',
+      'Pressure cook until the beans give completely under a spoon',
+      'Traditionally served with rice as rajma chawal',
+    ],
+    storage: 'Keep in an airtight container in a cool, dry place.',
+    tags: ['pulses', 'staples'],
+    keywords: ['rajma', 'kashmiri rajma', 'kidney beans', 'pulses', 'rajma chawal', 'lal rajma'],
+    copyNeedsApproval: true,
+    heroAlt: 'AL-JOOZ Kashmiri Rajma — product photography coming soon',
+    packNoun: 'Kashmiri Rajma pack',
   },
 
   // ===== Traditional Foods =================================================
@@ -661,9 +868,14 @@ type ManifestImage = {
 const imageManifest = manifest as Record<string, ManifestImage[]>;
 
 /**
- * Rose Water has no usable photography — its source folder holds duplicated
- * Saffron Face Wash images. It renders a typographic placeholder that is
- * visibly a placeholder, and is replaced by simply adding the real photos.
+ * Seven products have no usable photography and render a typographic
+ * placeholder that is visibly a placeholder, replaced by simply adding the
+ * real photos to the source folder and re-running the image pipeline:
+ *
+ *   - Rose Water, whose source folder holds duplicated Saffron Face Wash images
+ *   - Acacia Honey, Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli,
+ *     Kashmiri Chilli Powder and Kashmiri Rajma, which the 2026-08-27 price
+ *     list added to the range before any photography was supplied
  */
 const PLACEHOLDER_IMAGE: Omit<ProductImage, 'alt'> = {
   src: '/products/placeholder.svg',

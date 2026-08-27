@@ -73,6 +73,15 @@ const browser = await chromium.launch();
   check('gallery thumbnail activates with Enter', pressed !== null, `aria-current=${pressed}`);
 
   // 4. Cart drawer: trap and restore.
+  // Raise the quantity first: a single pack sits below the order minimum, and
+  // check 5 below needs a cart that can actually reach the checkout form.
+  const more = page.getByRole('button', { name: /increase quantity/i }).first();
+  if (await more.isVisible().catch(() => false)) {
+    await more.click();
+    await more.click();
+    await page.waitForTimeout(200);
+  }
+
   const addToCart = page.getByRole('button', { name: /add to (cart|basket)/i }).first();
   await addToCart.focus();
   const triggerBefore = await described(page);

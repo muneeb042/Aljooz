@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import type { CartLineView, Product, Variant } from '@/lib/commerce/types';
+import type { CartLineView, CartTotals, Product, Variant } from '@/lib/commerce/types';
 import {
   computeTotals,
   couponDiscount,
-  amountToFreeShipping,
-  FREE_SHIPPING_THRESHOLD,
-  FLAT_SHIPPING_RATE,
+  meetsMinimumOrder,
+  amountToMinimumOrder,
+  MINIMUM_ORDER_VALUE,
+  DELIVERY_CHARGE,
 } from '@/lib/cart/totals';
 
 // check:prices-ignore — test fixture, never shipped.
@@ -21,7 +22,7 @@ function line(unitPrice: number, quantity: number, index: number): CartLineView 
   };
 }
 
-const BELOW = Math.floor(FREE_SHIPPING_THRESHOLD / 4);
+const BELOW = Math.floor(MINIMUM_ORDER_VALUE / 4);
 
 describe('computeTotals', () => {
   it('returns zeroes for an empty cart', () => {
@@ -40,28 +41,75 @@ describe('computeTotals', () => {
     expect(totals.itemCount).toBe(3);
   });
 
-  it('charges flat shipping below the free threshold', () => {
-    expect(computeTotals([line(BELOW, 1, 1)]).shipping).toBe(FLAT_SHIPPING_RATE);
+  it('charges the flat delivery rate on a small order', () => {
+    expect(computeTotals([line(BELOW, 1, 1)]).shipping).toBe(DELIVERY_CHARGE);
   });
 
-  it('gives free shipping at the threshold', () => {
-    expect(computeTotals([line(FREE_SHIPPING_THRESHOLD, 1, 1)]).shipping).toBe(0);
+  it('charges the same flat delivery rate on a large one — there is no free tier', () => {
+    expect(computeTotals([line(MINIMUM_ORDER_VALUE * 10, 1, 1)]).shipping).toBe(DELIVERY_CHARGE);
   });
 
-  it('subtracts a discount before deciding on shipping', () => {
-    const totals = computeTotals([line(FREE_SHIPPING_THRESHOLD, 1, 1)], { discount: 100 });
+  it('adds delivery to the discounted subtotal', () => {
+    const totals = computeTotals([line(MINIMUM_ORDER_VALUE, 1, 1)], { discount: 100 });
     expect(totals.discount).toBe(100);
-    expect(totals.shipping).toBe(FLAT_SHIPPING_RATE);
+    expect(totals.total).toBe(MINIMUM_ORDER_VALUE - 100 + DELIVERY_CHARGE);
   });
 
   it('never lets a discount exceed the subtotal', () => {
     const totals = computeTotals([line(BELOW, 1, 1)], { discount: 999_999 });
     expect(totals.discount).toBe(BELOW);
-    expect(totals.total).toBe(FLAT_SHIPPING_RATE);
+    expect(totals.total).toBe(DELIVERY_CHARGE);
   });
 
   it('ignores a negative discount', () => {
     expect(computeTotals([line(BELOW, 1, 1)], { discount: -50 }).discount).toBe(0);
+  });
+});
+
+describe('meetsMinimumOrder', () => {
+  it('rejects an empty cart', () => {
+    expect(meetsMinimumOrder(computeTotals([]))).toBe(false);
+  });
+
+  it('rejects a cart below the minimum', () => {
+    expect(meetsMinimumOrder(computeTotals([line(MINIMUM_ORDER_VALUE - 1, 1, 1)]))).toBe(false);
+  });
+
+  it('accepts a cart exactly at the minimum', () => {
+    expect(meetsMinimumOrder(computeTotals([line(MINIMUM_ORDER_VALUE, 1, 1)]))).toBe(true);
+  });
+
+  it('does not let the delivery charge carry a cart over the line', () => {
+    // Goods one rupee short, but goods + delivery comfortably past the minimum.
+    const totals = computeTotals([line(MINIMUM_ORDER_VALUE - 1, 1, 1)]);
+    expect(totals.total).toBeGreaterThan(MINIMUM_ORDER_VALUE);
+    expect(meetsMinimumOrder(totals)).toBe(false);
+  });
+
+  it('measures the minimum after a discount, not before', () => {
+    const totals = computeTotals([line(MINIMUM_ORDER_VALUE, 1, 1)], { discount: 1 });
+    expect(meetsMinimumOrder(totals)).toBe(false);
+  });
+
+  it('ignores a cart whose totals were never computed', () => {
+    const bogus: CartTotals = {
+      subtotal: MINIMUM_ORDER_VALUE,
+      shipping: 0,
+      discount: 0,
+      total: MINIMUM_ORDER_VALUE,
+      itemCount: 0,
+    };
+    expect(meetsMinimumOrder(bogus)).toBe(false);
+  });
+});
+
+describe('amountToMinimumOrder', () => {
+  it('reports the gap while one remains', () => {
+    expect(amountToMinimumOrder(MINIMUM_ORDER_VALUE - 200)).toBe(200);
+  });
+
+  it('is null once the minimum is met', () => {
+    expect(amountToMinimumOrder(MINIMUM_ORDER_VALUE)).toBeNull();
   });
 });
 
@@ -86,15 +134,5 @@ describe('couponDiscount', () => {
 
   it('never exceeds the subtotal', () => {
     expect(couponDiscount({ code: 'X', type: 'flat', value: 5000 }, 900)).toBe(900);
-  });
-});
-
-describe('amountToFreeShipping', () => {
-  it('reports the gap while one remains', () => {
-    expect(amountToFreeShipping(FREE_SHIPPING_THRESHOLD - 200)).toBe(200);
-  });
-
-  it('is null once the threshold is met', () => {
-    expect(amountToFreeShipping(FREE_SHIPPING_THRESHOLD)).toBeNull();
   });
 });

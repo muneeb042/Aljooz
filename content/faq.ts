@@ -75,7 +75,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'What does delivery cost, and how long does it take?',
         answer: [
-          'Shipping rates and the free-delivery threshold are shown at checkout and set out on the shipping page. Delivery times vary with the destination — the valley is a long way from most of India, and winter weather can add to it.',
+          'A flat delivery charge applies to every order, and there is a minimum order value. Both are stated in the bar at the top of every page, shown again at checkout, and set out in full on the shipping page. Delivery times vary with the destination — the valley is a long way from most of India, and winter weather can add to it.',
         ],
       },
       {

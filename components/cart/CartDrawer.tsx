@@ -6,12 +6,13 @@ import { Drawer } from '@/components/ui/Drawer';
 import { Button } from '@/components/ui/Button';
 import { CartItem } from './CartItem';
 import { formatINR } from '@/lib/utils/format';
-import { amountToFreeShipping } from '@/lib/cart/totals';
-import { IS_DEMO_PRICING } from '@/content/pricing';
+import { amountToMinimumOrder, meetsMinimumOrder, MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
 
 export function CartDrawer() {
   const { isOpen, close, view, totals, setQuantity, remove } = useCart();
-  const gap = amountToFreeShipping(totals.subtotal);
+  const canCheckout = meetsMinimumOrder(totals);
+  const shortfall = amountToMinimumOrder(totals.subtotal - totals.discount);
+  const provisionalPricing = view.some((line) => line.variant.isDemoPricing);
 
   return (
     <Drawer
@@ -27,10 +28,8 @@ export function CartDrawer() {
                 <dd className="tabular-nums text-ink">{formatINR(totals.subtotal)}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-muted">Shipping</dt>
-                <dd className="tabular-nums text-ink">
-                  {totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}
-                </dd>
+                <dt className="text-muted">Delivery</dt>
+                <dd className="tabular-nums text-ink">{formatINR(totals.shipping)}</dd>
               </div>
               <div className="flex justify-between border-t border-line pt-2 text-base">
                 <dt className="text-ink">Total</dt>
@@ -38,9 +37,15 @@ export function CartDrawer() {
               </div>
             </dl>
 
-            <Button href="/checkout" size="lg" fullWidth onClick={close}>
-              Proceed to Checkout
-            </Button>
+            {canCheckout ? (
+              <Button href="/checkout" size="lg" fullWidth onClick={close}>
+                Proceed to Checkout
+              </Button>
+            ) : (
+              <Button type="button" size="lg" fullWidth disabled>
+                Proceed to Checkout
+              </Button>
+            )}
             <Link
               href="/cart"
               onClick={close}
@@ -64,15 +69,19 @@ export function CartDrawer() {
         </div>
       ) : (
         <>
-          {gap !== null ? (
-            <p className="mb-2 bg-paper-deep px-3 py-2 text-xs text-muted">
-              Add {formatINR(gap)} more for free shipping.
+          {shortfall !== null ? (
+            <p
+              role="status"
+              className="mb-2 border border-gold/40 bg-gold/5 px-3 py-2 text-xs text-ink"
+            >
+              Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}. Add {formatINR(shortfall)}{' '}
+              more to check out.
             </p>
           ) : null}
 
-          {IS_DEMO_PRICING ? (
+          {provisionalPricing ? (
             <p className="mb-2 border border-gold/40 bg-gold/5 px-3 py-2 text-xs text-muted">
-              Demo pricing — these are placeholder prices, not AL-JOOZ&apos;s real price list.
+              One item carries a provisional price that AL-JOOZ has not yet confirmed.
             </p>
           ) : null}
 

@@ -49,6 +49,12 @@ export function ProductInfo({ product, className }: { product: Product; classNam
 
       <p className="mt-1 text-xs text-muted">Inclusive of all taxes.</p>
 
+      {variant.isDemoPricing ? (
+        <p className="mt-3 border border-gold/40 bg-gold/5 px-3 py-2 text-xs leading-relaxed text-muted">
+          This price is provisional — AL-JOOZ has not yet confirmed it for this size.
+        </p>
+      ) : null}
+
       <VariantSelector
         variants={product.variants}
         selectedId={variant.id}

@@ -69,7 +69,7 @@ describe('VariantSelector', () => {
   });
 
   it('marks a sold-out size as such and stops it being picked', () => {
-    const variants = [walnut.variants[0], soldOut(walnut.variants[1]), walnut.variants[2]];
+    const variants = [walnut.variants[0], soldOut(walnut.variants[1])];
     render(
       <VariantSelector variants={variants} selectedId={variants[0].id} onSelect={() => {}} />,
     );

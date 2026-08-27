@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/lib/cart/context';
+import { meetsMinimumOrder, amountToMinimumOrder, MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
 import {
   checkoutSchema,
   fieldErrors,
@@ -172,6 +173,33 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
         <Button href="/shop" size="lg" className="mt-7">
           Go to the shop
         </Button>
+      </div>
+    );
+  }
+
+  // Someone can reach /checkout directly, or leave a tab open while emptying
+  // the cart in another. The form is not rendered at all below the minimum —
+  // filling in an address that cannot be submitted is wasted effort.
+  if (!meetsMinimumOrder(totals)) {
+    const shortfall = amountToMinimumOrder(totals.subtotal - totals.discount);
+    return (
+      <div className="border border-line bg-paper-deep/40 px-6 py-20 text-center">
+        <h2 className="font-display text-2xl text-ink">
+          Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+          {shortfall === null
+            ? 'Your cart is below the minimum for checkout.'
+            : `Your cart comes to ${formatINR(totals.subtotal - totals.discount)}. Add ${formatINR(shortfall)} more and you can place the order.`}
+        </p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Button href="/shop" size="lg">
+            Continue shopping
+          </Button>
+          <Button href="/cart" variant="secondary" size="lg">
+            Back to cart
+          </Button>
+        </div>
       </div>
     );
   }
@@ -358,7 +386,11 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
         </Button>
       </form>
 
-      <CartSummary totals={totals} className="lg:sticky lg:top-24">
+      <CartSummary
+        totals={totals}
+        provisionalPricing={view.some((line) => line.variant.isDemoPricing)}
+        className="lg:sticky lg:top-24"
+      >
         <div className="space-y-3">
           {/* Outside the form, associated with it natively rather than by script. */}
           <Button

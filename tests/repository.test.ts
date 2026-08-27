@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { repo } from '@/lib/commerce/local';
 import { getCategoryById } from '@/content/categories';
+import { products } from '@/content/products';
 
 describe('repository', () => {
   it('finds a product by slug', () => {
@@ -12,8 +13,9 @@ describe('repository', () => {
   });
 
   it('lists products in a category', () => {
-    expect(repo.getProductsByCategory('dry-fruits')).toHaveLength(2);
-    expect(repo.getProductsByCategory('honey')).toHaveLength(2);
+    const inCategory = (id: string) => products.filter((p) => p.categoryId === id).length;
+    expect(repo.getProductsByCategory('dry-fruits')).toHaveLength(inCategory('dry-fruits'));
+    expect(repo.getProductsByCategory('honey')).toHaveLength(inCategory('honey'));
   });
 
   it('returns an empty list for an unknown category', () => {

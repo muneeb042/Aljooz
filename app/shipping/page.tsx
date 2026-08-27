@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { PolicyPage } from '@/components/editorial/PolicyPage';
-import { FREE_SHIPPING_THRESHOLD, FLAT_SHIPPING_RATE, IS_DEMO_PRICING } from '@/content/pricing';
+import { MINIMUM_ORDER_VALUE, DELIVERY_CHARGE } from '@/content/pricing';
 import { formatINR } from '@/lib/utils/format';
 import { buildMetadata } from '@/lib/seo/metadata';
 
@@ -28,12 +28,8 @@ export default function ShippingPage() {
         {
           heading: 'What it costs',
           paragraphs: [
-            `Orders of ${formatINR(FREE_SHIPPING_THRESHOLD)} and above ship free. Below that, a flat ${formatINR(FLAT_SHIPPING_RATE)} applies, shown at checkout before you pay.`,
-            ...(IS_DEMO_PRICING
-              ? [
-                  'Note: this store is currently running on placeholder pricing, and the shipping rates above are placeholders too. They will be replaced with the real ones before launch.',
-                ]
-              : []),
+            `A flat ${formatINR(DELIVERY_CHARGE)} delivery charge applies to every order, shown at checkout before you pay. There is no free-delivery tier.`,
+            `The minimum order value is ${formatINR(MINIMUM_ORDER_VALUE)}. Carts below that cannot be checked out — the cart page shows how much more is needed.`,
           ],
         },
         {

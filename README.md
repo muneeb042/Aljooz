@@ -155,14 +155,19 @@ Two flags in `content/` describe what is still a placeholder, and the site react
 
 | Flag | File | While true |
 | --- | --- | --- |
-| `IS_DEMO_PRICING` | `content/pricing.ts` | A site-wide banner says the prices are placeholders. |
-| `IS_DEMO_BUSINESS_DETAILS` | `content/business.ts` | No contact detail is published anywhere, including in structured data. |
+| `IS_DEMO_PRICING` | `content/pricing.ts` | **Now `false`** — the real price list landed 2026-08-27. Set it back to `true` only if the catalogue ever returns to placeholder prices wholesale. A single unconfirmed price does not need it: mark that variant `priceNeedsApproval` instead, and it flags itself. |
+| `IS_DEMO_BUSINESS_DETAILS` | `content/business.ts` | No contact detail is published anywhere, including in structured data. Still `true`. |
 
 `IS_DEMO_STORE` in `lib/seo/site.ts` is the OR of the two, and while it is true
-**`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** The banner
-warns a human; a crawler does not read it, and an invented price reaching a Google
-shopping result is a far worse outcome than a site that is briefly invisible. Replace the
-two content files, clear both flags, and indexing turns on with no code change.
+**`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** The
+announcement bar warns a human; a crawler does not read it, and a store with invented
+contact details reaching a Google result is a far worse outcome than a site that is
+briefly invisible. Confirm the business details, clear that flag, and indexing turns on
+with no code change.
+
+The announcement bar itself is no longer a demo notice. It now carries the two terms that
+decide whether a cart can be checked out at all — the order minimum and the delivery
+charge — and appends the demo-store line only while `IS_DEMO_STORE` is true.
 
 ### Honesty guardrails, enforced by tests
 
@@ -239,8 +244,8 @@ interactive layout pieces ship client JavaScript; everything else is a server co
 ## Testing
 
 ```bash
-npm run verify          # typecheck + lint + 331 unit tests + price guard
-npm run test:e2e        # 12 Playwright tests, desktop and mobile
+npm run verify          # typecheck + lint + 347 unit tests + price guard
+npm run test:e2e        # 16 Playwright tests, desktop and mobile
 ```
 
 `npm run test:e2e` builds and starts its own server on port 3050. To run against a server
@@ -273,10 +278,22 @@ Before the first deploy:
 From the design spec, §15 — none of these are code problems, and each has a visible
 placeholder in the meantime:
 
-- [ ] **Real price list** replacing `content/pricing.ts`, then `IS_DEMO_PRICING = false`.
-- [ ] **Rose Water product photography** — the current folder duplicates another product's.
-- [ ] **Approved copy for both Black Forest Honey SKUs** — drafted in the brand's voice and
-      flagged `copyNeedsApproval: true` in `content/products.ts`.
+- [x] **Real price list** — supplied 2026-08-27 and now in `content/pricing.ts`;
+      `IS_DEMO_PRICING = false`. One figure is still outstanding, below.
+- [ ] **Black Forest Honey 1 kg price.** The supplied list priced the 500 g only. The 1 kg
+      carries a provisional ₹999 / ₹1,299 marked `priceNeedsApproval` in `content/pricing.ts`,
+      which makes its variant report `isDemoPricing` and flags itself on the product page and
+      in the cart. Confirm the figure and delete the flag.
+- [ ] **Photography for seven products.** Rose Water (its folder duplicates another
+      product's), plus the six the price list added with no photography supplied: Acacia
+      Honey, Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli, Kashmiri Chilli Powder
+      and Kashmiri Rajma. All seven render the typographic placeholder card; drop real photos
+      into the source folder and re-run `npm run images`.
+- [ ] **Approved copy for eight products** — the two Black Forest Honey SKUs and the six new
+      ones, all drafted in the brand's voice and flagged `copyNeedsApproval: true` in
+      `content/products.ts`. None of them asserts a certification.
+- [ ] **Confirm Saffron Honey is sold by volume.** The supplied list gives it as 500 ml where
+      every other honey is by weight. Recorded verbatim; change the unit if it was a slip.
 - [ ] **Real business contact details** — address, PIN code, phone, GST, social handles —
       then `IS_DEMO_BUSINESS_DETAILS = false`. `content/business.ts` holds what was read off
       the saffron jar's back label, published nowhere, with a confidence note per field.
@@ -287,10 +304,14 @@ placeholder in the meantime:
 
 Also outstanding, and each a decision rather than a task:
 
-- [ ] **Real pack sizes per SKU.** Only three are real (honey 1 kg / 500 g, face wash
-      200 ml); every other size is a demo variant.
-- [ ] **Shipping rates and a delivery-time schedule.** `FREE_SHIPPING_THRESHOLD` and
-      `FLAT_SHIPPING_RATE` are demo values and the product page flags them as such.
+- [x] **Real pack sizes per SKU** — every size now comes from the supplied price list.
+- [x] **Order terms.** `MINIMUM_ORDER_VALUE` (₹2,000) and `DELIVERY_CHARGE` (₹99) in
+      `content/pricing.ts`. Delivery is flat on every order and there is no free tier; carts
+      below the minimum cannot check out, enforced in the cart, the drawer, the checkout page
+      and again in `app/api/checkout/route.ts` so a stale tab or a hand-rolled POST cannot
+      get past it.
+- [ ] **A delivery-time schedule.** Still deliberately unstated — `/shipping` says times vary
+      rather than printing a figure the brand cannot hold to.
 - [ ] **Nutrition tables**, at least for the packs that print one — the kahwa tin does. The
       product page's Nutrition tab appears automatically once `nutrition` is populated.
 - [ ] **Coupon codes, if any.** The cart state supports coupons but no UI was built: a box

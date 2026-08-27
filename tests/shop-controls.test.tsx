@@ -73,7 +73,12 @@ describe('FilterPanel', () => {
 
   it('shows the number of products behind each option', () => {
     render(<FilterPanel state={state()} facets={facetsFor(state())} onChange={() => {}} />);
-    expect(screen.getByRole('checkbox', { name: 'Honey (2 products)' })).toBeInTheDocument();
+    // The exact accessible name, built from the live count — a loose regex here
+    // would pass even if the count went missing from the label entirely.
+    const honeyCount = products.filter((p) => p.categoryId === 'honey').length;
+    expect(
+      screen.getByRole('checkbox', { name: `Honey (${honeyCount} products)` }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Saffron (1 product)' })).toBeInTheDocument();
   });
 

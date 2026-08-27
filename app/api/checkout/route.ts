@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { repo } from '@/lib/commerce/local';
 import { resolveCartLines } from '@/lib/cart/resolve';
-import { computeTotals } from '@/lib/cart/totals';
+import { computeTotals, meetsMinimumOrder, MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
 import { checkoutRequestSchema, fieldErrors } from '@/lib/validation/checkout';
 import { getPaymentProvider } from '@/lib/payments/provider';
 import { lineKey } from '@/lib/cart/reducer';
+import { formatINR } from '@/lib/utils/format';
 import type { Order } from '@/lib/commerce/types';
 
 /**
@@ -70,6 +71,16 @@ export async function POST(request: Request) {
   }
 
   const totals = computeTotals(resolved);
+
+  // Enforced here as well as in the browser. The client guard is a courtesy;
+  // this is the one that holds against a stale tab or a hand-rolled POST.
+  if (!meetsMinimumOrder(totals)) {
+    return NextResponse.json(
+      { error: `Minimum order value is ${formatINR(MINIMUM_ORDER_VALUE)}.` },
+      { status: 409 },
+    );
+  }
+
   const receipt = `AJ-${Date.now().toString(36).toUpperCase()}`;
   const provider = getPaymentProvider();
 

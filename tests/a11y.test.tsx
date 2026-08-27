@@ -5,6 +5,7 @@ import { axe } from 'vitest-axe';
 import * as matchers from 'vitest-axe/matchers';
 
 import { CartProvider, useCart } from '@/lib/cart/context';
+import { MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
 import { products } from '@/content/products';
 import { repo } from '@/lib/commerce/local';
 import { categories } from '@/content/categories';
@@ -142,12 +143,21 @@ describe('FAQ accordion', () => {
   });
 });
 
+/**
+ * Enough walnut to clear the order minimum. Below it the checkout form renders
+ * a "minimum order value" notice instead of the form, and there is nothing to
+ * submit — so these tests would be asserting against the wrong screen.
+ */
+const CLEARS_MINIMUM = Math.ceil(MINIMUM_ORDER_VALUE / walnut.variants[0].price);
+
 function Harness({ children }: { children: React.ReactNode }) {
   const { open, add } = useCart();
   return (
     <>
       <button onClick={open}>open cart</button>
-      <button onClick={() => add(walnut.id, walnut.variants[0].id, 2)}>add walnut</button>
+      <button onClick={() => add(walnut.id, walnut.variants[0].id, CLEARS_MINIMUM)}>
+        add walnut
+      </button>
       {children}
     </>
   );

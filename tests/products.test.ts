@@ -6,10 +6,10 @@ import { categories } from '@/content/categories';
 const UNVERIFIED_CLAIMS = ['gi tag', 'certified organic', 'award-winning', 'fda', 'clinically proven'];
 
 describe('product catalogue', () => {
-  it('has exactly 18 products with unique slugs and ids', () => {
-    expect(products).toHaveLength(18);
-    expect(new Set(products.map((p) => p.slug)).size).toBe(18);
-    expect(new Set(products.map((p) => p.id)).size).toBe(18);
+  it('has exactly 24 products with unique slugs and ids', () => {
+    expect(products).toHaveLength(24);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(24);
+    expect(new Set(products.map((p) => p.id)).size).toBe(24);
   });
 
   it('assigns every product to a real category', () => {
@@ -49,18 +49,37 @@ describe('product catalogue', () => {
     }
   });
 
-  it('marks only Rose Water as placeholder imagery', () => {
+  it('marks exactly the products awaiting photography as placeholder imagery', () => {
+    // Rose Water's source folder holds another product's photographs; the rest
+    // arrived with the 2026-08-27 price list, before any photography existed.
     const placeholders = products.filter((p) => p.images[0].isPlaceholder);
-    expect(placeholders.map((p) => p.slug)).toEqual(['rose-water']);
+    expect(placeholders.map((p) => p.slug).sort()).toEqual([
+      'acacia-honey',
+      'kashmiri-chilli-powder',
+      'kashmiri-rajma',
+      'kashmiri-shahi-kahwa-sugar-free',
+      'kashmiri-whole-chilli',
+      'rose-water',
+      'saffron-honey',
+    ]);
   });
 
-  it('flags only the two honey SKUs as needing copy approval', () => {
+  it('flags every product whose copy we drafted rather than transcribed', () => {
     expect(
       products
         .filter((p) => p.copyNeedsApproval)
         .map((p) => p.slug)
         .sort(),
-    ).toEqual(['black-forest-honey-1kg', 'black-forest-honey-500g']);
+    ).toEqual([
+      'acacia-honey',
+      'black-forest-honey-1kg',
+      'black-forest-honey-500g',
+      'kashmiri-chilli-powder',
+      'kashmiri-rajma',
+      'kashmiri-shahi-kahwa-sugar-free',
+      'kashmiri-whole-chilli',
+      'saffron-honey',
+    ]);
   });
 
   it('never states an unverified certification in our own summaries', () => {
