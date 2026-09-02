@@ -50,6 +50,13 @@ export interface ProductImage {
   alt: string;
   /** True when real photography does not yet exist for this product. */
   isPlaceholder?: boolean;
+  /**
+   * True for a freely-licensed photograph of the ingredient standing in for
+   * photography AL-JOOZ has not shot. It is a real photograph, but it is not a
+   * picture of the pack, and the site never lets it pass for one — see
+   * `content/image-credits.ts`.
+   */
+  isStock?: boolean;
 }
 
 export interface NutritionRow {

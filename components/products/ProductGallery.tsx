@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import type { ProductImage } from '@/lib/commerce/types';
 import { cn } from '@/lib/utils/cn';
@@ -121,6 +122,17 @@ export function ProductGallery({
         {images[0]?.isPlaceholder ? (
           <p className="mt-3 text-xs leading-relaxed text-muted">
             Photography coming soon — the pack you receive is the one described below.
+          </p>
+        ) : null}
+
+        {images[0]?.isStock ? (
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            This is a photograph of the ingredient, not of the AL-JOOZ pack — our own
+            photography is still being shot.{' '}
+            <Link href="/credits" className="underline underline-offset-4 hover:text-ink">
+              Image credit
+            </Link>
+            .
           </p>
         ) : null}
 

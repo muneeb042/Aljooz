@@ -10,10 +10,13 @@ const entries = Object.entries(manifest as Record<string, Array<{
 
 describe('image manifest', () => {
   it('covers every photographed product', () => {
-    // 18 products, minus Rose Water whose source folder holds duplicated
-    // Saffron Face Wash photography.
-    expect(entries).toHaveLength(17);
-    expect(Object.keys(manifest)).not.toContain('rose-water');
+    // Every product in the catalogue has imagery now: 16 built from AL-JOOZ's
+    // own source folders (18 minus Rose Water, whose folder holds duplicated
+    // Saffron Face Wash photography, and minus Black Forest Honey 1 kg, a SKU
+    // withdrawn on 2026-09-02 whose photography outlived the product), plus 7
+    // freely-licensed stock photographs from assets/stock.
+    expect(entries).toHaveLength(23);
+    expect(Object.keys(manifest)).toContain('rose-water');
   });
 
   it('gives every image a blur placeholder and intrinsic size', () => {

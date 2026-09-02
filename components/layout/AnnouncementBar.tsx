@@ -1,5 +1,5 @@
 import { MINIMUM_ORDER_VALUE, DELIVERY_CHARGE } from '@/content/pricing';
-import { IS_DEMO_STORE } from '@/lib/seo/site';
+import { IS_DEMO_STORE, IS_PRELAUNCH } from '@/lib/seo/site';
 import { formatINR } from '@/lib/utils/format';
 
 /**
@@ -7,8 +7,10 @@ import { formatINR } from '@/lib/utils/format';
  * filling a cart — the order minimum and the delivery charge — so neither is a
  * surprise sprung at checkout.
  *
- * While the store still runs on placeholder business details it says so here
- * too, rather than letting a visitor mistake it for a trading shop.
+ * It also carries whatever is not yet real. Placeholder content is the louder
+ * problem and takes precedence; failing that, a store whose checkout cannot
+ * charge anyone says so here rather than letting a visitor fill a cart and find
+ * out only at the end.
  */
 export function AnnouncementBar() {
   return (
@@ -21,7 +23,11 @@ export function AnnouncementBar() {
     >
       Minimum order {formatINR(MINIMUM_ORDER_VALUE)} · {formatINR(DELIVERY_CHARGE)} delivery across
       India
-      {IS_DEMO_STORE ? ' · Demo store — contact details are still placeholders' : null}
+      {IS_DEMO_STORE
+        ? ' · Demo store — contact details are still placeholders'
+        : IS_PRELAUNCH
+          ? ' · Opening soon — orders cannot be paid for yet'
+          : null}
     </aside>
   );
 }

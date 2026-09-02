@@ -11,10 +11,11 @@ import type { Variant } from '@/lib/commerce/types';
  *  THIS IS THE ONLY FILE IN THE CODEBASE THAT CONTAINS A PRICE OR A SIZE.
  *  `npm run check:prices` fails the build if a price literal appears elsewhere.
  *
- *  ONE PRICE IS STILL PROVISIONAL — Black Forest Honey 1 kg, which the supplied
- *  list did not cover. It carries `priceNeedsApproval` and its variant reports
- *  `isDemoPricing: true`, so the product page and cart flag it on its own.
- *  Remove that flag once AL-JOOZ confirms the figure.
+ *  EVERY PRICE HERE IS CONFIRMED. Black Forest Honey 1 kg was withdrawn on
+ *  2026-09-02 — AL-JOOZ sells the 500 g jar only — which removed the one
+ *  provisional figure. `priceNeedsApproval` stays as the mechanism for the next
+ *  unconfirmed price: it makes that variant alone report `isDemoPricing`, so the
+ *  product page and cart flag it without branding the catalogue a demo.
  *
  *  Inventory counts below are NOT real stock figures. No stock data was
  *  supplied; they exist so the "only N left" and out-of-stock paths have
@@ -66,18 +67,6 @@ const seeds: Record<string, VariantSeed[]> = {
   // ---- Honey --------------------------------------------------------------
   'black-forest-honey-500g': [
     { label: '500 g', value: 500, unit: 'g', price: 549, compareAtPrice: 699, inventory: 45 },
-  ],
-  'black-forest-honey-1kg': [
-    // PROVISIONAL — not in the supplied price list. Awaiting confirmation.
-    {
-      label: '1 kg',
-      value: 1,
-      unit: 'kg',
-      price: 999,
-      compareAtPrice: 1299,
-      inventory: 30,
-      priceNeedsApproval: true,
-    },
   ],
   'acacia-honey': [
     { label: '500 g', value: 500, unit: 'g', price: 599, compareAtPrice: 699, inventory: 40 },

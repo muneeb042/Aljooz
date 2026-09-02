@@ -34,6 +34,8 @@ const PAGES = [
   ['/faq', 'faq'],
   ['/contact', 'contact'],
   ['/shipping', 'shipping'],
+  ['/credits', 'image credits'],
+  ['/product/kashmiri-rajma', 'product on a stock photograph'],
   ['/this-page-does-not-exist', '404'],
 ];
 

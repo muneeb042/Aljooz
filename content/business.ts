@@ -1,11 +1,18 @@
 /* ---------------------------------------------------------------------------
  * Business details.
  *
- * ⚠️ PLACEHOLDERS. No business contact information was supplied. Replace every
- * value below before launch — these strings appear in the footer, on /contact,
- * in Organization structured data and in the order confirmation email copy.
+ * Confirmed by AL-JOOZ on 2026-09-02: email, website, phone (also WhatsApp),
+ * PIN code and the Instagram profile. `readOffPackaging` below keeps the
+ * provenance trail — including that the printed cell numbers misread.
+ *
+ * Still unconfirmed and therefore empty: GSTIN, Facebook, YouTube. `hours` is
+ * a plausible default AL-JOOZ has not yet corrected.
+ *
+ * These strings appear in the footer, on /contact, in Organization structured
+ * data and in the order confirmation copy. Anything still unconfirmed is left
+ * empty rather than guessed; empty values are filtered out at every render.
  * ------------------------------------------------------------------------- */
-export const IS_DEMO_BUSINESS_DETAILS = true;
+export const IS_DEMO_BUSINESS_DETAILS = false;
 
 export const business = {
   name: 'AL-JOOZ',
@@ -13,50 +20,52 @@ export const business = {
   tagline: 'Naturally Premium',
   roundel: 'Pure · Natural · Authentic',
   origin: 'From the pristine fields of Kashmir',
-  // ⚠️ NOT PUBLISHED. `IS_DEMO_BUSINESS_DETAILS` is still true, so nothing
-  // below is rendered anywhere. See `readOffPackaging` for what the photography
-  // actually shows and what still needs confirming.
-  email: 'hello@aljooz.example',
-  phone: '+91 00000 00000',
-  whatsapp: '+91 00000 00000',
+  /** Confirmed 2026-09-02. */
+  email: 'aljoozkashmir@gmail.com',
+  /** Confirmed 2026-09-02. Supersedes both numbers printed on the packaging. */
+  phone: '+91 95961 92989',
+  /** Confirmed 2026-09-02: the same line takes WhatsApp. */
+  whatsapp: '+91 95961 92989',
   address: {
-    // Read off the pack: "Packed & Marketed By AL-JOOZ, Briar Gund Chadoora
-    // Budgam Kashmir". The PIN code is not printed legibly — confirm before launch.
+    // Printed on the pack: "Packed & Marketed By AL-JOOZ, Briar Gund Chadoora
+    // Budgam Kashmir". PIN code confirmed 2026-09-02.
     line1: 'Briar Gund, Chadoora',
     line2: 'Budgam',
     state: 'Jammu and Kashmir',
-    pincode: '',
+    pincode: '191113',
     country: 'India',
   },
   social: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
+    // Confirmed 2026-09-02. The share link carried an `igsi` tracking token;
+    // the canonical profile URL is published instead.
+    instagram: 'https://www.instagram.com/aljooz_kashmir',
+    facebook: '',
     youtube: '',
   },
-  /** Business hours shown on /contact. */
+  /** Business hours shown on /contact. Not yet confirmed by AL-JOOZ. */
   hours: 'Monday to Saturday, 10am – 6pm IST',
 } as const;
 
 /**
  * Contact details transcribed from the back label of the Kashmiri Saffron jar
- * (`KASHMIRI SAFFRON/SAVE_20260118_101118.jpg`), which photographs the printed
- * block clearly enough to read.
+ * (`KASHMIRI SAFFRON/SAVE_20260118_101118.jpg`), kept as the provenance record
+ * for what the packaging itself claims.
  *
- * NOTHING HERE IS PUBLISHED. Confirm each value with AL-JOOZ, copy the
- * confirmed ones into `business` above, then set IS_DEMO_BUSINESS_DETAILS to
- * false. Publishing an address that bounces is worse than publishing none.
+ * The email and website were read correctly and AL-JOOZ confirmed both on
+ * 2026-09-02. The phone numbers were not: neither transcription matches the
+ * confirmed line, which is why they were never published.
  */
 export const readOffPackaging = {
-  /** Legible. Confirm the spelling before use. */
+  /** Read correctly — confirmed 2026-09-02. */
   email: 'aljoozkashmir@gmail.com',
-  /** Legible. Note it is .com, not .in. */
+  /** Read correctly — confirmed 2026-09-02. Note it is .com, not .in. */
   website: 'www.aljooz.com',
   /**
-   * NOT legible enough to use. The two numbers scan as roughly
-   * "9596192900" and "9107116001", but individual digits are ambiguous and the
-   * walnut pack appears to print different ones again. Ask, do not guess.
+   * Misread. These two transcriptions were both wrong; the confirmed number is
+   * `business.phone`. Retained only as a warning against trusting a scan of
+   * this label's digits.
    */
-  phoneUnconfirmed: ['9596192900', '9107116001'],
+  phoneMisread: ['9596192900', '9107116001'],
   address: 'Briar Gund Chadoora Budgam Kashmir',
 } as const;
 

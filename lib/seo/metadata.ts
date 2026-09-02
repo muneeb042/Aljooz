@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { business } from '@/content/business';
-import { IS_DEMO_STORE } from './site';
+import { IS_INDEXABLE } from './site';
 
 /* ---------------------------------------------------------------------------
  * Page metadata.
@@ -49,11 +49,11 @@ export function buildMetadata({
   noIndex = false,
   follow = true,
 }: PageMetadataOptions): Metadata {
-  // While prices and contact details are placeholders the whole site stays out
-  // of search results. A visitor is warned by the announcement bar; a crawler
-  // reads nothing of the sort, so this is the only thing standing between a
-  // demo price and a Google shopping result.
-  const index = !noIndex && !IS_DEMO_STORE;
+  // The site stays out of search results until its content is real AND its
+  // checkout can take money. A visitor is warned by the announcement bar and
+  // the checkout notice; a crawler reads neither, so this is the only thing
+  // standing between an unpayable order and a Google shopping result.
+  const index = !noIndex && IS_INDEXABLE;
   const ogTitle = title ? `${title} · ${business.name}` : `${business.name} — ${business.tagline}`;
 
   // `openGraph.type` is a discriminated union in Next's types, so the article

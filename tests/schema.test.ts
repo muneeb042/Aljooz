@@ -8,7 +8,7 @@ import {
   productSchema,
   websiteSchema,
 } from '@/lib/seo/schema';
-import { absoluteUrl, IS_DEMO_STORE } from '@/lib/seo/site';
+import { absoluteUrl, IS_INDEXABLE } from '@/lib/seo/site';
 import { repo } from '@/lib/commerce/local';
 import { articles } from '@/content/journal';
 import { faqEntries } from '@/content/faq';
@@ -129,13 +129,23 @@ describe('organizationSchema', () => {
     expect(schema.url).toBe(absoluteUrl('/'));
   });
 
-  it('withholds contact details while they are unconfirmed placeholders', () => {
-    expect(IS_DEMO_BUSINESS_DETAILS).toBe(true);
+  it('publishes the contact details AL-JOOZ has confirmed', () => {
+    expect(IS_DEMO_BUSINESS_DETAILS).toBe(false);
     const json = JSON.stringify(schema);
-    expect(json).not.toContain(business.email);
-    expect(json).not.toContain(business.phone);
-    expect(json).not.toContain('instagram.com');
-    expect(keysIn(schema)).not.toContain('contactPoint');
+    expect(json).toContain(business.email);
+    expect(json).toContain(business.phone);
+    expect(keysIn(schema)).toContain('contactPoint');
+    expect(schema.address).toMatchObject({
+      postalCode: business.address.pincode,
+      addressCountry: 'IN',
+    });
+  });
+
+  it('lists only the social profiles that exist', () => {
+    // `sameAs` is read by Google as a claim of identity. An empty string in it
+    // resolves to the site's own root, quietly asserting AL-JOOZ is its own
+    // Facebook page, so unconfirmed networks must not appear at all.
+    expect(schema.sameAs).toEqual([business.social.instagram]);
   });
 });
 
@@ -201,8 +211,8 @@ describe('faqSchema', () => {
   });
 });
 
-describe('demo store', () => {
-  it('is still flagged as a demo, which is what keeps it out of search results', () => {
-    expect(IS_DEMO_STORE).toBe(true);
+describe('search visibility', () => {
+  it('stays closed to crawlers while the checkout cannot charge anyone', () => {
+    expect(IS_INDEXABLE).toBe(false);
   });
 });

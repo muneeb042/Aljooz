@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/returns', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/privacy', priority: 0.2, changeFrequency: 'yearly' },
     { path: '/terms', priority: 0.2, changeFrequency: 'yearly' },
+    { path: '/credits', priority: 0.2, changeFrequency: 'yearly' },
   ];
 
   return [

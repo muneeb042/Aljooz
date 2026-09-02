@@ -1,19 +1,18 @@
 import type { MetadataRoute } from 'next';
 
-import { absoluteUrl, IS_DEMO_STORE } from '@/lib/seo/site';
+import { absoluteUrl, IS_INDEXABLE } from '@/lib/seo/site';
 
 /**
  * robots.txt.
  *
- * While the store is in demo mode every crawler is turned away outright. The
- * prices are placeholders and the contact details are unconfirmed; a Google
- * shopping result quoting an invented price is a far worse outcome than a site
- * that is briefly invisible. Replace `content/pricing.ts` and
- * `content/business.ts`, clear both demo flags, and the real rules below take
- * over with no further change.
+ * Every crawler is turned away until the store is genuinely open. Prices and
+ * contact details are real now, but no payment provider is connected — and a
+ * search result leading to a checkout that cannot charge anyone is a worse
+ * outcome than a site that is briefly invisible. Clear `IS_PRELAUNCH` in
+ * `lib/seo/site.ts` once Razorpay is live and the real rules below take over.
  */
 export default function robots(): MetadataRoute.Robots {
-  if (IS_DEMO_STORE) {
+  if (!IS_INDEXABLE) {
     return { rules: [{ userAgent: '*', disallow: '/' }] };
   }
 

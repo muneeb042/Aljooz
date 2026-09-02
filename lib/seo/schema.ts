@@ -137,8 +137,12 @@ export function productSchema(product: Product, summary: ReviewSummary | null): 
     name: product.name,
     description: product.shortDescription,
     // The gallery is the product; photographs beat a single hero for Google too.
+    // Placeholders and stock ingredient photographs are both withheld: `image`
+    // on a Product is read as a picture of the thing being sold, and a rich
+    // result showing someone else's honey jar is exactly the kind of quiet
+    // misrepresentation the rules at the top of this file exist to prevent.
     image: product.images
-      .filter((image) => !image.isPlaceholder)
+      .filter((image) => !image.isPlaceholder && !image.isStock)
       .map((image) => absoluteUrl(image.src)),
     sku: product.variants[0]?.sku,
     brand: BRAND,

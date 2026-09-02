@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { buildMetadata } from '@/lib/seo/metadata';
-import { IS_DEMO_STORE } from '@/lib/seo/site';
+import { IS_INDEXABLE } from '@/lib/seo/site';
 
 describe('buildMetadata', () => {
   it('leaves the title absent when a page does not set one', () => {
@@ -23,8 +23,11 @@ describe('buildMetadata', () => {
     expect(meta.alternates?.canonical).toBe('/shop/saffron');
   });
 
-  it('keeps every page out of the index while the store is a demo', () => {
-    expect(IS_DEMO_STORE).toBe(true);
+  it('keeps every page out of the index until the store can take money', () => {
+    // Prices and contact details are real; the checkout is not yet. Clearing
+    // IS_PRELAUNCH in lib/seo/site.ts is what opens the site to crawlers, and
+    // this assertion is the reminder that it has not been cleared.
+    expect(IS_INDEXABLE).toBe(false);
     const meta = buildMetadata({ title: 'Shop', description: 'Everything.', path: '/shop' });
     expect(meta.robots).toMatchObject({ index: false });
   });

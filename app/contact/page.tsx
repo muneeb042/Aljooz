@@ -99,6 +99,24 @@ export default function ContactPage() {
                   </a>
                 </dd>
               </div>
+              {/* The same line takes WhatsApp. Rendered only while that is
+                  confirmed — wa.me on a number without WhatsApp opens an error
+                  screen, which is worse than offering no link at all. */}
+              {business.whatsapp ? (
+                <div>
+                  <dt className="sr-only">WhatsApp</dt>
+                  <dd>
+                    <a
+                      href={`https://wa.me/${business.whatsapp.replace(/\D/g, '')}`}
+                      className="text-ink underline underline-offset-4 hover:text-gold-ink"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {business.whatsapp} on WhatsApp
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
             </dl>
           )}
 

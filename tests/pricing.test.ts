@@ -11,8 +11,8 @@ import { products } from '@/content/products';
 import { reviews } from '@/content/reviews';
 
 describe('pricing data', () => {
-  it('covers all 24 products', () => {
-    expect(Object.keys(variantsByProduct)).toHaveLength(24);
+  it('covers all 23 products', () => {
+    expect(Object.keys(variantsByProduct)).toHaveLength(23);
   });
 
   it('prices every product in the catalogue, and nothing that is not in it', () => {
@@ -54,11 +54,12 @@ describe('pricing data', () => {
     expect(IS_DEMO_PRICING).toBe(false);
   });
 
-  it('flags exactly the one price AL-JOOZ has not confirmed', () => {
-    // The supplied list priced Black Forest Honey at 500 g only. Until the 1 kg
-    // figure is confirmed it must announce itself as provisional wherever it
-    // appears — silently shipping an invented price is the failure this guards.
-    expect(productsWithProvisionalPricing).toEqual(['black-forest-honey-1kg']);
+  it('carries no provisional price', () => {
+    // The supplied list priced Black Forest Honey at 500 g only, and AL-JOOZ
+    // withdrew the 1 kg jar rather than confirm a figure for it. Every price
+    // here is now confirmed, so nothing may report itself as provisional —
+    // silently shipping an invented price is the failure this guards.
+    expect(productsWithProvisionalPricing).toEqual([]);
 
     for (const [slug, variants] of Object.entries(variantsByProduct)) {
       const provisional = variants.some((variant) => variant.isDemoPricing);
@@ -67,7 +68,6 @@ describe('pricing data', () => {
   });
 
   it('keeps the sizes printed on the real packaging', () => {
-    expect(variantsByProduct['black-forest-honey-1kg'][0].size).toEqual({ value: 1, unit: 'kg' });
     expect(variantsByProduct['black-forest-honey-500g'][0].size).toEqual({ value: 500, unit: 'g' });
     expect(variantsByProduct['saffron-face-wash'][0].size).toEqual({ value: 200, unit: 'ml' });
   });

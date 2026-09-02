@@ -21,7 +21,17 @@ const SUPPORT_LINKS = [
 const LEGAL_LINKS = [
   { href: '/privacy', label: 'Privacy' },
   { href: '/terms', label: 'Terms' },
+  { href: '/credits', label: 'Image credits' },
 ];
+
+const NETWORK_LABELS: Record<string, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  youtube: 'YouTube',
+};
+
+/** Only the networks with a confirmed profile URL. Instagram is the only one today. */
+const socialLinks = Object.entries(business.social).filter(([, url]) => url.length > 0);
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
@@ -92,14 +102,22 @@ export function Footer({ categories }: { categories: Category[] }) {
               )}
             </div>
 
-            {!IS_DEMO_BUSINESS_DETAILS ? (
+            {/* Only the profiles AL-JOOZ actually has. An anchor with an
+                empty href reloads the current page and announces as a link to
+                nowhere, so unconfirmed networks render nothing at all. */}
+            {!IS_DEMO_BUSINESS_DETAILS && socialLinks.length > 0 ? (
               <div className="mt-5 flex gap-4 text-sm text-paper/60">
-                <a href={business.social.instagram} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
-                  Instagram
-                </a>
-                <a href={business.social.facebook} className="hover:text-paper" rel="noopener noreferrer" target="_blank">
-                  Facebook
-                </a>
+                {socialLinks.map(([network, url]) => (
+                  <a
+                    key={network}
+                    href={url}
+                    className="hover:text-paper"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {NETWORK_LABELS[network]}
+                  </a>
+                ))}
               </div>
             ) : null}
           </div>

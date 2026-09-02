@@ -109,8 +109,14 @@ Two things to know about the photography, because they shape the layout:
   badly and crops into the pack label. The homepage hero is a split composition — type on
   an ink panel, photograph beside it at native aspect — and the social cards are split for
   the same reason. Give these images their own column rather than stretching them.
-- **Rose Water has no real photography.** Its folder duplicates the Saffron Face Wash
-  shots, so the product renders a visibly typographic placeholder.
+- **Seven products have no AL-JOOZ photography** — Rose Water (whose folder duplicates the
+  Saffron Face Wash shots) and the six the 2026-08-27 price list added. Each shows a
+  freely-licensed photograph of the ingredient from `assets/stock/<slug>.jpg`, which **is**
+  committed: it is ~3 MB, and the build must not depend on refetching it. The pipeline runs
+  those through the same derivative ladder, and `content/image-credits.ts` records the
+  author, licence and source of each. Drop real photography into the source folder, map it
+  in `scripts/prepare-images.mjs`, delete the stock file and its credit row, and the product
+  switches over — real photography always wins over a stock file of the same slug.
 
 ---
 
@@ -156,24 +162,38 @@ Two flags in `content/` describe what is still a placeholder, and the site react
 | Flag | File | While true |
 | --- | --- | --- |
 | `IS_DEMO_PRICING` | `content/pricing.ts` | **Now `false`** — the real price list landed 2026-08-27. Set it back to `true` only if the catalogue ever returns to placeholder prices wholesale. A single unconfirmed price does not need it: mark that variant `priceNeedsApproval` instead, and it flags itself. |
-| `IS_DEMO_BUSINESS_DETAILS` | `content/business.ts` | No contact detail is published anywhere, including in structured data. Still `true`. |
+| `IS_DEMO_BUSINESS_DETAILS` | `content/business.ts` | **Now `false`** — AL-JOOZ confirmed the email, phone (also WhatsApp), PIN code and Instagram profile on 2026-09-02. Contact details publish in the footer, on `/contact` and in `Organization` structured data. Anything still unconfirmed — GSTIN, Facebook, YouTube — is an empty string, and every render filters empties. |
 
-`IS_DEMO_STORE` in `lib/seo/site.ts` is the OR of the two, and while it is true
-**`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** The
-announcement bar warns a human; a crawler does not read it, and a store with invented
-contact details reaching a Google result is a far worse outcome than a site that is
-briefly invisible. Confirm the business details, clear that flag, and indexing turns on
-with no code change.
+`IS_DEMO_STORE` in `lib/seo/site.ts` is the OR of the two, and both are now false. It no
+longer decides indexing:
 
-The announcement bar itself is no longer a demo notice. It now carries the two terms that
-decide whether a cart can be checked out at all — the order minimum and the delivery
-charge — and appends the demo-store line only while `IS_DEMO_STORE` is true.
+| Flag | File | While true |
+| --- | --- | --- |
+| `IS_PRELAUNCH` | `lib/seo/site.ts` | **`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** Still `true`. |
+
+`IS_INDEXABLE` is `!IS_DEMO_STORE && !IS_PRELAUNCH`, and `app/robots.ts` and
+`buildMetadata` both read it. The split exists because the content became real before the
+checkout did: no payment provider is connected, so `getPaymentProvider()` still answers
+with the demo one, and a search result leading to a checkout that cannot charge anyone is
+a worse outcome than a site that is briefly invisible. **Clear `IS_PRELAUNCH` once Razorpay
+is live and one real test transaction has gone through** — nothing else needs changing.
+
+The announcement bar carries the two terms that decide whether a cart can be checked out at
+all — the order minimum and the delivery charge — then whatever is not yet real: the
+demo-store line while `IS_DEMO_STORE` is true, otherwise "Opening soon — orders cannot be
+paid for yet" while `IS_PRELAUNCH` is.
 
 ### Honesty guardrails, enforced by tests
 
 The brand's whole proposition is authenticity, so a fabricated price, review or
 certification is a worse failure here than an obvious placeholder. Four rules are enforced
 mechanically, not by convention:
+
+0. **No photograph passes for a pack shot it isn't.** Seven products have no AL-JOOZ
+   photography and stand in with a freely-licensed photograph of the ingredient. Each is
+   flagged `isStock`, captioned on the product page, labelled "Ingredient photo" on the
+   card, described as such in its alt text, withheld from `Product` structured data and
+   credited on `/credits` (`tests/image-credits.test.ts`).
 
 1. **No ratings until there are reviews.** `content/reviews.ts` ships empty; the review UI
    and the `Product` structured data both handle a zero-review catalogue and emit no
@@ -193,7 +213,7 @@ mechanically, not by convention:
 
 ## Accessibility
 
-axe reports **zero violations across 15 pages at two viewports**, and 16 keyboard-only
+axe reports **zero violations across 17 pages at two viewports**, and 16 keyboard-only
 checks pass — skip link, primary nav, product gallery, cart drawer focus trap and restore,
 mobile filter sheet, and checkout error announcement.
 
@@ -280,24 +300,27 @@ placeholder in the meantime:
 
 - [x] **Real price list** — supplied 2026-08-27 and now in `content/pricing.ts`;
       `IS_DEMO_PRICING = false`. One figure is still outstanding, below.
-- [ ] **Black Forest Honey 1 kg price.** The supplied list priced the 500 g only. The 1 kg
-      carries a provisional ₹999 / ₹1,299 marked `priceNeedsApproval` in `content/pricing.ts`,
-      which makes its variant report `isDemoPricing` and flags itself on the product page and
-      in the cart. Confirm the figure and delete the flag.
-- [ ] **Photography for seven products.** Rose Water (its folder duplicates another
-      product's), plus the six the price list added with no photography supplied: Acacia
-      Honey, Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli, Kashmiri Chilli Powder
-      and Kashmiri Rajma. All seven render the typographic placeholder card; drop real photos
-      into the source folder and re-run `npm run images`.
-- [ ] **Approved copy for eight products** — the two Black Forest Honey SKUs and the six new
-      ones, all drafted in the brand's voice and flagged `copyNeedsApproval: true` in
-      `content/products.ts`. None of them asserts a certification.
+- [x] **Black Forest Honey 1 kg price** — resolved 2026-09-02 by withdrawing the SKU. AL-JOOZ
+      sells the 500 g jar only, so no price is provisional any more.
+- [~] **Photography for seven products.** Rose Water (its folder duplicates another
+      product's), plus the six the price list added: Acacia Honey, Saffron Honey, Kahwa Sugar
+      Free, Kashmiri Whole Chilli, Kashmiri Chilli Powder and Kashmiri Rajma. All seven now
+      show a credited stock photograph of the ingredient rather than a placeholder card —
+      **real AL-JOOZ photography is still wanted**, and replaces a stock image the moment the
+      source folder gains one.
+- [x] **Approved copy for eight products** — AL-JOOZ approved all of it on 2026-09-02. No
+      product carries `copyNeedsApproval` any more.
 - [ ] **Confirm Saffron Honey is sold by volume.** The supplied list gives it as 500 ml where
       every other honey is by weight. Recorded verbatim; change the unit if it was a slip.
-- [ ] **Real business contact details** — address, PIN code, phone, GST, social handles —
-      then `IS_DEMO_BUSINESS_DETAILS = false`. `content/business.ts` holds what was read off
-      the saffron jar's back label, published nowhere, with a confidence note per field.
-- [ ] **Razorpay live credentials**, then a real test transaction.
+- [~] **Real business contact details** — confirmed and published 2026-09-02:
+      `aljoozkashmir@gmail.com`, +91 95961 92989 (also WhatsApp), Briar Gund, Chadoora,
+      Budgam 191113, and the Instagram profile. **Still missing: GSTIN**, and
+      `business.hours` on `/contact` is a default nobody has confirmed. Note the phone
+      numbers printed on the packaging did *not* scan correctly — do not trust that label.
+- [ ] **Razorpay credentials**, then a real test transaction. Note the integration is
+      **only half-built**: `lib/payments/razorpay.ts` creates an order server-side, but there
+      is no browser half — no `checkout.razorpay.com` modal, no signature verification, no
+      webhook — so with keys alone a customer still would not be charged.
 - [ ] **Legal review of the policy pages.** `/shipping`, `/returns`, `/privacy` and `/terms`
       are reasonable defaults carrying a visible "Draft policy" notice. Remove the
       `provisional` flag on `PolicyPage` once reviewed.

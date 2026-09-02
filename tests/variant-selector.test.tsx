@@ -7,7 +7,7 @@ import { formatINR } from '@/lib/utils/format';
 import type { Variant } from '@/lib/commerce/types';
 
 const walnut = products.find((p) => p.slug === 'kashmiri-walnut-kernels')!;
-const honey = products.find((p) => p.slug === 'black-forest-honey-1kg')!;
+const honey = products.find((p) => p.slug === 'black-forest-honey-500g')!;
 
 const soldOut = (variant: Variant): Variant => ({ ...variant, inventory: 0 });
 

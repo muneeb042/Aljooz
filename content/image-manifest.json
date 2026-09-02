@@ -81,35 +81,6 @@
       "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaAB3Ac5nvHiNAEe0inWBGBIFO5+EkAAA+3Swg2NALLm9ue7GHDcR3qaBzl8+aD7szOwRBOK0ToCeYnWRNDCS+J5QnZsz+34BpxzF5E7BQ9zdBMv4YTSpi67pP5PsW1oREGwbAeo0Hfy53vDqYWThNxeuBedeEXkQLEIU3xZ4TFwnwO2hHDCjBItxfLOEgd36fvGmvL8LDsg2uMe+AIOkOpScAAAA"
     }
   ],
-  "black-forest-honey-1kg": [
-    {
-      "src": "/products/black-forest-honey-1kg/0-1440.webp",
-      "srcAvif": "/products/black-forest-honey-1kg/0-1440.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024,
-        1440
-      ],
-      "width": 1440,
-      "height": 960,
-      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAQCdASoQAAsAA4BaJZgCdADhlm4kAAD+72Lb9+K2IOeeOQgLrpVNqzxkaFyo99uSgQeDpMs3OilHFWc6SOXWfr2Cx5BEEbXlH9k+ikITrabItkBAg9HjnCWZKTzbgAA="
-    },
-    {
-      "src": "/products/black-forest-honey-1kg/1-1024.webp",
-      "srcAvif": "/products/black-forest-honey-1kg/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBACdASoQABgAPu1iqk2ppaQiMAgBMB2JYwCdACGWIQ0nQlFCFuKlAAD+835Y1JSRTkpr+QbrLMsGvPoIsuYIe1iYPlA4OtGVvusSvooL8vbNZ+h/NbQ7Zrg27xNQ5NpMdt4S64nCAae3VdIjsimzURH4pzK9Md130w9BuWZhw/Wx79M4unWtm2KaICTvi2IDPKNkZ2YAy3IA"
-    }
-  ],
   "black-forest-honey-500g": [
     {
       "src": "/products/black-forest-honey-500g/0-1024.webp",
@@ -685,6 +656,111 @@
       "width": 1024,
       "height": 1536,
       "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoADK5Z3bxodu8GPfAD9mDOSGJOVjIYRToGNW4maC+5onwIJVC8xjdcVszW9IH4i0z5OqyaNDhHudSrGHny+h893p1fRTmKpeJhSj1U+nvRDhem5gGN124RFPtNAEf/7PCe0rItnzSJpxKD3ojCpOT8IsNE7YDWfnYOAAAAA"
+    }
+  ],
+  "acacia-honey": [
+    {
+      "src": "/products/acacia-honey/0-1024.webp",
+      "srcAvif": "/products/acacia-honey/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMYAE4c33E8RdsRKAAA+9C1DfaL4CyFuLYT+bB+eMCXO3YztNanQNYkCWInErTc6ScYueA3C+ZaCNY7xj3vUs7+8w3GPameL1kNVPVZMpvBUBWnu4WX4vyaQNrkm02U91ulhSf3s445Y7vxsAZD1u/LYzyAspcuevsAX9J6ya0agaJpKK6H3xxeIeHEjT4gAAA="
+    }
+  ],
+  "kashmiri-chilli-powder": [
+    {
+      "src": "/products/kashmiri-chilli-powder/0-1024.webp",
+      "srcAvif": "/products/kashmiri-chilli-powder/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEmjaeVqKZWuSZnB7wdMAAD+69vMhNGFpUl+ItUn8GjlQZOLi2pRWEPDPOja/2jOd3Yq+PvuAuFxijP4j8blTkcINvgtCzYgLCYS0vWDxdKwxQo5Iu0yTwAAAA=="
+    }
+  ],
+  "kashmiri-rajma": [
+    {
+      "src": "/products/kashmiri-rajma/0-1024.webp",
+      "srcAvif": "/products/kashmiri-rajma/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgC7AYw6rC+ZukYPOUZjjAD+FpS8rItsLoLQVKQhLDRY5NeRvsxtTfpMAtGNCCraxNeSfzxU4/WAqx9vt55rfKvEd8NZLJ3xjb61BuK5BAiBvRPaj+aAGT7TcY3rbZ1euHrTz8o/ptVwuLY+MdDZoxWFvvwAAAA="
+    }
+  ],
+  "kashmiri-shahi-kahwa-sugar-free": [
+    {
+      "src": "/products/kashmiri-shahi-kahwa-sugar-free/0-1024.webp",
+      "srcAvif": "/products/kashmiri-shahi-kahwa-sugar-free/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdL1yBhNZGe23phddzquf9gAD84i2GlvOSOenUIqF0O61oVhOlVgMc8YBmDaLcgqmU9QBVEenBComskNctD9iG7NHczFMylLEQYRqPmnnsJ78K4ibWMJeN5w4Z/WiptbLlbLi52MiTrD1D3F90PKnp50lXFWyBboQeCMpPQdoAAAA="
+    }
+  ],
+  "kashmiri-whole-chilli": [
+    {
+      "src": "/products/kashmiri-whole-chilli/0-1024.webp",
+      "srcAvif": "/products/kashmiri-whole-chilli/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZACdMoAllxS791W3i4AwWe4zlAD+gZVwn0Mq3JpMMyGcOuQyt9Ro2ZCcmqBro9Gnt6jRzjtx/5/A2wp+DeaGIfu533Sgbd6XDaE2+nROwnMR3EYeogYukbY4ve9FDk8ZyMLWwwrsMDSF6V2ANlqL6S3/dTl9msx6TUlt4qLGmG//38VIvhI9He74/AV17kF2D0zJFbku9CA62n/6HxI0bOsH6llPq2zRirNAfoI7uQAqAb04AA=="
+    }
+  ],
+  "rose-water": [
+    {
+      "src": "/products/rose-water/0-1024.webp",
+      "srcAvif": "/products/rose-water/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAADwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC7DBSyIh/ZMZg4I0Q1fUGfzkLRTfgA/re3Hp2ihvBqcIh3vtazVKRO9TM7C5wCCRSTgXkO3dCMMzKioFVgzHx6iiNfU/y3seH6tKl8pw/X5U8deHmiXh9GdpGVhxfPlz0Znc08PFzvgfOfGPJJ+y2TZTi/zNBxPtz2lxUIQ9kFmDpkvm1MrcxblDnzJlfp1z6IRapvjv3M3xO8o1lPOsUvdtMngdpvlyJKEy66RkMl395IKapxcx6CESt9L/T2AHn8k8XGvbWoErpEYN5Bhf3wJubvf+ro+aZaLkXD8yukDy4NbohXAAAAAA=="
+    }
+  ],
+  "saffron-honey": [
+    {
+      "src": "/products/saffron-honey/0-1024.webp",
+      "srcAvif": "/products/saffron-honey/0-1024.avif",
+      "widths": [
+        320,
+        480,
+        768,
+        1024
+      ],
+      "width": 1024,
+      "height": 1536,
+      "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoHgAKoFAB7tCycvjcroaYSkWAD7pUskLdaMGE8Ao4ZrevmnVlmfcru/mSVdpTqH6JCU2/qvUnCIaIraJvkPwqFduosIXZWc1/9UGc4l0CJnYxrRfXsDIaQFHAr+jPDyOodehRSSyYNzzu7InIrOQinuGZvv4EZ/Y4eIFZxuFWi2tWKxHRq+pWf/luRaf4glJW+iCPCV6ORQb59N6u5XN1m3RDLtVjJC2vkDhhWyuoG0aJxmyG6p2oghFKAAAA=="
     }
   ]
 }

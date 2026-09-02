@@ -20,6 +20,15 @@ import sharp from 'sharp';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = process.env.ALJOOZ_SOURCE_DIR ?? path.resolve(ROOT, '..', 'Website');
+/**
+ * Freely-licensed ingredient photography for the products AL-JOOZ has not
+ * photographed, one `<slug>.jpg` per product, already cropped to the 2:3
+ * portrait the catalogue uses. Unlike SOURCE_DIR this folder is committed —
+ * it is small, and the build has to be reproducible without it being fetched
+ * from the internet again. Every file here needs a row in
+ * `content/image-credits.ts`; `npm run verify` fails if one is missing.
+ */
+const STOCK_DIR = path.resolve(ROOT, 'assets', 'stock');
 const OUT_DIR = path.join(ROOT, 'public', 'products');
 const MANIFEST = path.join(ROOT, 'content', 'image-manifest.json');
 
@@ -30,7 +39,6 @@ const FOLDER_TO_SLUG = {
   'KASHMIRI WALNUT KERNALS': 'kashmiri-walnut-kernels',
   'KASHMIRI MAMRA BADAM': 'kashmiri-mamra-badam',
   'KASHMIRI SAFFRON': 'kashmiri-saffron',
-  'BLACK FOREST HONEY 1 KG': 'black-forest-honey-1kg',
   'BLACK FOREST HONEY 500 GRAM': 'black-forest-honey-500g',
   'KASHMIRI SHAHI KEHWA': 'kashmiri-shahi-kahwa',
   HING: 'hing-asafoetida',
@@ -49,12 +57,14 @@ const FOLDER_TO_SLUG = {
 // ROSE WATER is deliberately absent: every file in that folder is a duplicate of
 // the SAFFRON FACE WASH photography. Rose Water renders a typographic
 // placeholder until real product photography exists.
+//
+// BLACK FOREST HONEY 1 KG is absent too, and for a different reason: AL-JOOZ
+// withdrew that SKU on 2026-09-02 and sells the 500 g jar only. The source
+// photography still exists; the product does not.
 
 const EXCLUDED_FILES = new Set([
   // Generated image, not product photography.
   'KASHMIRI MAMRA BADAM/ChatGPT Image Jan 12, 2026, 09_34_07 PM.png',
-  // Near-duplicate of "1kg front.PNG".
-  'BLACK FOREST HONEY 1 KG/1kg fr.PNG',
 ]);
 
 /** Front shots first, then side/detail, then back-of-pack. */
@@ -146,6 +156,51 @@ async function processProduct(folder, slug) {
   return { images, bytes };
 }
 
+/**
+ * One stock photograph, run through exactly the same derivative ladder as a
+ * pack shot so nothing downstream has to care where the image came from.
+ *
+ * The crop already happened when the file was staged, deliberately: a crop is
+ * a judgement about what the photograph is of, and that belongs in a file a
+ * human has looked at, not in a build step nobody watches.
+ */
+async function processStock(slug, file) {
+  const outDir = path.join(OUT_DIR, slug);
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+
+  const input = sharp(file, { failOn: 'none' }).rotate();
+  const meta = await input.metadata();
+  const widths = WIDTHS.filter((w) => w <= meta.width);
+  if (widths.length === 0) widths.push(meta.width);
+  const largest = Math.max(...widths);
+
+  let bytes = 0;
+  for (const width of widths) {
+    const resized = input.clone().resize({ width, withoutEnlargement: true });
+    const base = path.join(outDir, `0-${width}`);
+    await resized.clone().avif({ quality: 55, effort: 4 }).toFile(`${base}.avif`);
+    await resized.clone().webp({ quality: 72 }).toFile(`${base}.webp`);
+    bytes += (await stat(`${base}.avif`)).size + (await stat(`${base}.webp`)).size;
+  }
+
+  await buildSocialCrop(input, outDir, 0);
+
+  return {
+    images: [
+      {
+        src: `/products/${slug}/0-${largest}.webp`,
+        srcAvif: `/products/${slug}/0-${largest}.avif`,
+        widths,
+        width: largest,
+        height: Math.round((meta.height / meta.width) * largest),
+        blurDataURL: await buildBlur(input),
+      },
+    ],
+    bytes,
+  };
+}
+
 async function main() {
   if (process.argv.includes('--if-missing')) {
     try {
@@ -175,6 +230,27 @@ async function main() {
     manifest[slug] = images;
     total += bytes;
     console.log(`${slug.padEnd(28)} ${String(images.length).padStart(2)} images  ${(bytes / 1024 / 1024).toFixed(2)} MB`);
+  }
+
+  // Stock photography, second so a slug that gains real pack shots takes
+  // precedence over the placeholder it used to run on.
+  let stockFiles = [];
+  try {
+    stockFiles = (await readdir(STOCK_DIR)).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
+  } catch {
+    console.warn(`No stock folder at ${STOCK_DIR} — skipping.`);
+  }
+
+  for (const file of stockFiles) {
+    const slug = file.replace(/\.[^.]+$/, '');
+    if (manifest[slug]) {
+      console.warn(`${slug}: real photography exists, ignoring the stock file.`);
+      continue;
+    }
+    const { images, bytes } = await processStock(slug, path.join(STOCK_DIR, file));
+    manifest[slug] = images;
+    total += bytes;
+    console.log(`${slug.padEnd(28)} ${String(images.length).padStart(2)} stock   ${(bytes / 1024 / 1024).toFixed(2)} MB`);
   }
 
   await mkdir(path.dirname(MANIFEST), { recursive: true });

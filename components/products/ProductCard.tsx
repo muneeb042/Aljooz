@@ -72,6 +72,15 @@ export function ProductCard({
           </span>
         ) : null}
 
+        {/* Sighted visitors get no alt text — the card image is decorative here,
+            with the product name carried by the link below — so a stock
+            photograph has to say what it is on the card itself. */}
+        {image.isStock && !soldOut ? (
+          <span className="absolute bottom-0 left-0 bg-paper/85 px-2 py-1 text-[0.55rem] uppercase tracking-[0.14em] text-muted">
+            Ingredient photo
+          </span>
+        ) : null}
+
         {soldOut ? (
           <span className="absolute inset-0 flex items-center justify-center bg-paper/75 text-xs uppercase tracking-[0.2em] text-ink">
             Sold out

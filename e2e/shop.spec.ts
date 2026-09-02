@@ -191,12 +191,22 @@ test.describe('storefront', () => {
     await expect(notice).toContainText(/delivery across india/i);
   });
 
-  test('says plainly that the contact details are still placeholders', async ({ page }) => {
+  test('says plainly that orders cannot be paid for yet', async ({ page }) => {
     await page.goto('/');
-    // Prices are real now; the business details are not, and the store must
-    // not read as a trading shop while that is true.
+    // Prices and contact details are real now, but no payment provider is
+    // connected. The store must not read as a trading shop while that is true —
+    // a visitor should learn it here, not after filling a cart.
     await expect(page.getByRole('complementary', { name: /store notice/i })).toContainText(
-      /demo store/i,
+      /opening soon/i,
     );
+  });
+
+  test('credits the photographs it did not shoot', async ({ page }) => {
+    await page.goto('/product/kashmiri-rajma');
+    await expect(page.getByText(/not of the AL-JOOZ pack/i)).toBeVisible();
+    // Exact: the footer carries an 'Image credits' link on every page too.
+    await page.getByRole('link', { name: 'Image credit', exact: true }).click();
+    await expect(page).toHaveURL(/\/credits$/);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/photographs/i);
   });
 });

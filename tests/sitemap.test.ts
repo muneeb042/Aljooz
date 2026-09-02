@@ -4,7 +4,7 @@ import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
 import { repo } from '@/lib/commerce/local';
 import { articles } from '@/content/journal';
-import { absoluteUrl, IS_DEMO_STORE } from '@/lib/seo/site';
+import { absoluteUrl, IS_INDEXABLE } from '@/lib/seo/site';
 
 const entries = sitemap();
 const urls = entries.map((entry) => entry.url);
@@ -57,11 +57,11 @@ describe('sitemap', () => {
 });
 
 describe('robots', () => {
-  it('turns every crawler away while the store is a demo', () => {
-    // The prices are placeholders and the contact details are unconfirmed.
-    // A visitor is told so by the announcement bar; a crawler is not, so this
-    // is what stops an invented price reaching a search result.
-    expect(IS_DEMO_STORE).toBe(true);
+  it('turns every crawler away until the store can take money', () => {
+    // A visitor is told the store is not open yet by the announcement bar and
+    // again at checkout; a crawler is told nothing, so this is what stops a
+    // search result leading to an order nobody can pay for.
+    expect(IS_INDEXABLE).toBe(false);
 
     const rules = robots().rules;
     expect(Array.isArray(rules)).toBe(true);

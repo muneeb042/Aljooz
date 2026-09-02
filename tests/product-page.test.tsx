@@ -13,7 +13,7 @@ import { products } from '@/content/products';
 import { formatINR } from '@/lib/utils/format';
 
 const walnut = products.find((p) => p.slug === 'kashmiri-walnut-kernels')!;
-const honey = products.find((p) => p.slug === 'black-forest-honey-1kg')!;
+const honey = products.find((p) => p.slug === 'black-forest-honey-500g')!;
 const kahwa = products.find((p) => p.slug === 'kashmiri-shahi-kahwa')!;
 
 function CartProbe() {
@@ -227,11 +227,21 @@ describe('ProductGallery', () => {
     expect(screen.queryByRole('button', { name: /^Show photograph/ })).toBeNull();
   });
 
-  it('says so when the photograph is a placeholder rather than the real product', () => {
-    const rose = products.find((p) => p.slug === 'rose-water')!;
-    expect(rose.images[0].isPlaceholder).toBe(true);
-    render(<ProductGallery images={rose.images} />);
+  it('says so when the photograph is a typographic placeholder', () => {
+    const placeholder = { ...kahwa.images[0], isPlaceholder: true, isStock: false };
+    render(<ProductGallery images={[placeholder]} />);
     expect(screen.getByText(/photography.*coming soon|awaiting photography/i)).toBeInTheDocument();
+  });
+
+  it('says so when the photograph is of the ingredient rather than the pack', () => {
+    // Rose Water has no AL-JOOZ photography: its folder duplicates another
+    // product's. It shows a credited stock photograph, and a visitor must not
+    // be able to mistake that for a picture of the pack they will receive.
+    const rose = products.find((p) => p.slug === 'rose-water')!;
+    expect(rose.images[0].isStock).toBe(true);
+    render(<ProductGallery images={rose.images} />);
+    expect(screen.getByText(/not of the AL-JOOZ pack/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /image credit/i })).toHaveAttribute('href', '/credits');
   });
 });
 

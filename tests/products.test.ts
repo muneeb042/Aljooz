@@ -6,10 +6,10 @@ import { categories } from '@/content/categories';
 const UNVERIFIED_CLAIMS = ['gi tag', 'certified organic', 'award-winning', 'fda', 'clinically proven'];
 
 describe('product catalogue', () => {
-  it('has exactly 24 products with unique slugs and ids', () => {
-    expect(products).toHaveLength(24);
-    expect(new Set(products.map((p) => p.slug)).size).toBe(24);
-    expect(new Set(products.map((p) => p.id)).size).toBe(24);
+  it('has exactly 23 products with unique slugs and ids', () => {
+    expect(products).toHaveLength(23);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(23);
+    expect(new Set(products.map((p) => p.id)).size).toBe(23);
   });
 
   it('assigns every product to a real category', () => {
@@ -49,11 +49,14 @@ describe('product catalogue', () => {
     }
   });
 
-  it('marks exactly the products awaiting photography as placeholder imagery', () => {
+  it('marks exactly the products awaiting photography as stock imagery', () => {
     // Rose Water's source folder holds another product's photographs; the rest
     // arrived with the 2026-08-27 price list, before any photography existed.
-    const placeholders = products.filter((p) => p.images[0].isPlaceholder);
-    expect(placeholders.map((p) => p.slug).sort()).toEqual([
+    // The seven products AL-JOOZ has not photographed now show a credited
+    // stock photograph of the ingredient instead, so nothing is left on the
+    // typographic card. The placeholder path stays for the next such gap.
+    expect(products.filter((p) => p.images[0].isPlaceholder)).toEqual([]);
+    expect(products.filter((p) => p.images[0].isStock).map((p) => p.slug).sort()).toEqual([
       'acacia-honey',
       'kashmiri-chilli-powder',
       'kashmiri-rajma',
@@ -64,22 +67,11 @@ describe('product catalogue', () => {
     ]);
   });
 
-  it('flags every product whose copy we drafted rather than transcribed', () => {
-    expect(
-      products
-        .filter((p) => p.copyNeedsApproval)
-        .map((p) => p.slug)
-        .sort(),
-    ).toEqual([
-      'acacia-honey',
-      'black-forest-honey-1kg',
-      'black-forest-honey-500g',
-      'kashmiri-chilli-powder',
-      'kashmiri-rajma',
-      'kashmiri-shahi-kahwa-sugar-free',
-      'kashmiri-whole-chilli',
-      'saffron-honey',
-    ]);
+  it('carries no unapproved copy', () => {
+    // Seven descriptions were drafted rather than transcribed; AL-JOOZ read and
+    // approved all seven on 2026-09-02. The flag stays wired up for the next
+    // time copy is drafted ahead of approval, so this list must stay empty.
+    expect(products.filter((p) => p.copyNeedsApproval).map((p) => p.slug)).toEqual([]);
   });
 
   it('never states an unverified certification in our own summaries', () => {

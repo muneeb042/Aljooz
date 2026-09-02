@@ -1,6 +1,7 @@
 import type { Product, ProductImage } from '@/lib/commerce/types';
 import { variantsByProduct } from './pricing';
 import manifest from './image-manifest.json';
+import { creditBySlug } from './image-credits';
 
 /* ---------------------------------------------------------------------------
  * The AL-JOOZ catalogue.
@@ -10,12 +11,13 @@ import manifest from './image-manifest.json';
  * claims are preserved as AL-JOOZ wrote them — nothing is embellished, and no
  * certification, partnership or statistic is added.
  *
- * The exceptions, all flagged with `copyNeedsApproval`:
- *   - the two Black Forest Honey SKUs, which arrived without a description
- *   - Acacia Honey, Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli,
- *     Kashmiri Chilli Powder and Kashmiri Rajma, added from the 2026-08-27
- *     price list with no description supplied. Drafted in the brand's voice,
- *     carrying no claim AL-JOOZ has not already made in writing elsewhere.
+ * Seven entries were drafted here rather than transcribed, because no
+ * Description.txt was supplied for them: Black Forest Honey, plus Acacia Honey,
+ * Saffron Honey, Kahwa Sugar Free, Kashmiri Whole Chilli, Kashmiri Chilli
+ * Powder and Kashmiri Rajma from the 2026-08-27 price list. AL-JOOZ read and
+ * approved that copy on 2026-09-02, so none of them carries
+ * `copyNeedsApproval` any more. The flag itself stays for the next time copy is
+ * drafted ahead of approval.
  * ------------------------------------------------------------------------- */
 
 interface ProductSeed {
@@ -177,44 +179,11 @@ const seeds: ProductSeed[] = [
       'Store at room temperature with the lid closed. Do not refrigerate. Crystallisation is natural in raw honey — warm the jar gently to reverse it. Not suitable for children under one year.',
     tags: ['honey', 'raw'],
     keywords: ['honey', 'black forest honey', 'raw honey', 'shahad', 'kashmiri honey'],
-    copyNeedsApproval: true,
+    featured: true,
+    bestseller: true,
     heroAlt: 'A 500 g jar of AL-JOOZ Black Forest Honey with a honey dipper and honeycomb',
     packNoun: 'Black Forest Honey 500 g jar',
   },
-  {
-    slug: 'black-forest-honey-1kg',
-    name: 'Black Forest Honey — 1 kg',
-    subtitle: 'The family jar',
-    categoryId: 'honey',
-    shortDescription: 'The same raw Kashmiri forest honey in a 1 kg jar.',
-    description: [
-      'The same raw Black Forest Honey, filled into a 1 kg jar for households that get through it quickly. Gathered from the blossoms of Kashmir, filtered only enough to clear it, and never heated into anonymity.',
-      'Raw honey moves with the seasons: expect the colour and thickness to differ a little between jars, and expect it to set in cold weather.',
-    ],
-    highlights: [
-      'Gathered from Kashmiri forest and orchard blossom',
-      'Raw and unpasteurised',
-      'Thick, dark and full-flavoured',
-      'Nothing added, nothing thinned',
-      'Filled into glass',
-    ],
-    origin: 'Harvested from Kashmir’s blossoms.',
-    howToUse: [
-      'Stir into warm water, tea or kahwa',
-      'Spoon over yoghurt, porridge or fruit',
-      'Use in place of sugar in dressings and marinades',
-    ],
-    storage:
-      'Store at room temperature with the lid closed. Do not refrigerate. Crystallisation is natural in raw honey — warm the jar gently to reverse it. Not suitable for children under one year.',
-    tags: ['honey', 'raw', 'family size'],
-    keywords: ['honey', 'black forest honey', 'raw honey', 'shahad', 'kashmiri honey', '1kg'],
-    featured: true,
-    bestseller: true,
-    copyNeedsApproval: true,
-    heroAlt: 'A 1 kg jar of AL-JOOZ Black Forest Honey beside honeycomb in a Himalayan forest',
-    packNoun: 'Black Forest Honey 1 kg jar',
-  },
-
   {
     slug: 'acacia-honey',
     name: 'Acacia Honey',
@@ -243,7 +212,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
     tags: ['honey', 'raw'],
     keywords: ['acacia honey', 'raw honey', 'kashmiri honey', 'mild honey', 'natural sweetener'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Acacia Honey — product photography coming soon',
     packNoun: 'Acacia Honey jar',
   },
@@ -277,7 +245,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
     tags: ['honey', 'saffron', 'gifting'],
     keywords: ['saffron honey', 'kesar honey', 'raw honey', 'kashmiri saffron', 'infused honey'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Saffron Honey — product photography coming soon',
     packNoun: 'Saffron Honey jar',
   },
@@ -349,7 +316,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep the pack closed in a cool, dry place away from direct sunlight.',
     tags: ['kahwa', 'tea', 'sugar-free'],
     keywords: ['kahwa', 'sugar free kahwa', 'kashmiri tea', 'green tea', 'saffron tea', 'kehwa'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Kashmiri Shahi Kahwa Sugar Free — product photography coming soon',
     packNoun: 'Shahi Kahwa Sugar Free pack',
   },
@@ -447,7 +413,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
     tags: ['spices', 'chilli'],
     keywords: ['kashmiri chilli', 'whole chilli', 'dried red chilli', 'lal mirch', 'degi mirch'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Kashmiri Whole Chilli — product photography coming soon',
     packNoun: 'Kashmiri Whole Chilli pack',
   },
@@ -480,7 +445,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
     tags: ['spices', 'chilli'],
     keywords: ['kashmiri chilli powder', 'lal mirch powder', 'degi mirch', 'red chilli powder'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Kashmiri Chilli Powder — product photography coming soon',
     packNoun: 'Kashmiri Chilli Powder pack',
   },
@@ -515,7 +479,6 @@ const seeds: ProductSeed[] = [
     storage: 'Keep in an airtight container in a cool, dry place.',
     tags: ['pulses', 'staples'],
     keywords: ['rajma', 'kashmiri rajma', 'kidney beans', 'pulses', 'rajma chawal', 'lal rajma'],
-    copyNeedsApproval: true,
     heroAlt: 'AL-JOOZ Kashmiri Rajma — product photography coming soon',
     packNoun: 'Kashmiri Rajma pack',
   },
@@ -900,13 +863,23 @@ function imagesFor(seed: ProductSeed): ProductImage[] {
   if (!entries || entries.length === 0) {
     return [{ ...PLACEHOLDER_IMAGE, alt: seed.heroAlt }];
   }
+
+  // A stock photograph describes itself, never the pack: `seed.heroAlt` would
+  // announce AL-JOOZ packaging that is not in the frame.
+  const credit = creditBySlug.get(seed.slug);
+
   return entries.map((image, index) => ({
     src: image.src,
     srcAvif: image.srcAvif,
     width: image.width,
     height: image.height,
     blurDataURL: image.blurDataURL,
-    alt: index === 0 ? seed.heroAlt : `AL-JOOZ ${seed.packNoun}, ${viewLabel(index, entries.length)}`,
+    alt: credit
+      ? credit.alt
+      : index === 0
+        ? seed.heroAlt
+        : `AL-JOOZ ${seed.packNoun}, ${viewLabel(index, entries.length)}`,
+    ...(credit ? { isStock: true } : {}),
   }));
 }
 
