@@ -10,6 +10,21 @@ const nextConfig: NextConfig = {
     imageSizes: [64, 96, 128, 256],
   },
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // One canonical hostname. Both aljooz.com and www.aljooz.com resolve to
+      // this deployment, and left alone both would serve the whole catalogue —
+      // the same 93 pages at two addresses. The apex wins because that is what
+      // `NEXT_PUBLIC_SITE_URL`, every canonical tag and the sitemap already say.
+      // Kept here rather than in Vercel's dashboard so it travels with the repo.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.aljooz.com' }],
+        destination: 'https://aljooz.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
