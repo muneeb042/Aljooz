@@ -13,13 +13,20 @@ import type { ProductImage } from '@/lib/commerce/types';
  * the headline clean, and reads as a deliberate composition rather than a
  * cropped product shot.
  *
+ * That split only has room from `lg`. Below it the columns would stack and the
+ * photograph would drop below the fold as a separate block, which reads as a
+ * different page. So on phones and tablets the photograph leaves the flow
+ * entirely and fills the section behind the type, dimmed to a texture the way
+ * `PageHero` treats its own backdrop — same picture, same first impression, at
+ * every width.
+ *
  * The image is the LCP element — it loads with priority and nothing else does.
  */
 export function Hero({ image }: { image: ProductImage }) {
   return (
-    <section className="-mt-16 bg-ink sm:-mt-18">
+    <section className="relative -mt-16 overflow-hidden bg-ink sm:-mt-18">
       <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[1fr_1.05fr]">
-        <div className="flex items-center px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:py-32 lg:pl-14 xl:pl-20">
+        <div className="relative z-10 flex min-h-[85svh] items-center px-5 pb-14 pt-28 sm:min-h-[80svh] sm:px-8 sm:pb-20 sm:pt-32 lg:min-h-0 lg:py-32 lg:pl-14 xl:pl-20">
           <div className="max-w-2xl animate-fade-up">
             <p className="text-[0.7rem] uppercase tracking-[0.3em] text-gold-light">
               Pure · Natural · Authentic
@@ -47,7 +54,12 @@ export function Hero({ image }: { image: ProductImage }) {
           </div>
         </div>
 
-        <div className="relative aspect-4/5 w-full sm:aspect-16/10 lg:aspect-auto lg:min-h-[42rem]">
+        {/*
+          Out of flow below `lg`, so it backs the whole section — including the
+          strip the transparent header sits over. From `lg` it returns to its
+          own grid column beside the type.
+        */}
+        <div className="absolute inset-0 lg:relative lg:inset-auto lg:min-h-[42rem]">
           <Image
             src={image.src}
             alt={image.alt}
@@ -57,11 +69,17 @@ export function Hero({ image }: { image: ProductImage }) {
             sizes="(min-width: 1024px) 52vw, 100vw"
             placeholder="blur"
             blurDataURL={image.blurDataURL}
-            className="object-cover object-center"
+            className="object-cover object-top opacity-50 lg:object-center lg:opacity-100"
+          />
+          {/* Below lg the type crosses the whole frame, so the scrim has to
+              carry contrast everywhere rather than feather one edge. */}
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/55 to-ink/85 lg:hidden"
+            aria-hidden="true"
           />
           {/* Feathers the photograph into the ink panel instead of a hard seam. */}
           <div
-            className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-ink to-transparent lg:w-32"
+            className="absolute inset-y-0 left-0 hidden w-32 bg-gradient-to-r from-ink to-transparent lg:block"
             aria-hidden="true"
           />
         </div>
