@@ -167,8 +167,12 @@ function isLandscape(image: ProductImage | undefined): boolean {
   return image !== undefined && !image.isPlaceholder && image.width > image.height;
 }
 
-/** Fill the stage where the orientations agree; otherwise show the whole frame. */
+/**
+ * A cut-out pack is always shown whole: filling a square stage would cut the
+ * base off a tall bottle. A full-frame ingredient photograph fills the stage.
+ */
 function fit(image: ProductImage, landscapeStage: boolean): string {
-  if (image.isPlaceholder) return 'object-contain';
+  const cutOut = image.width / image.height >= 0.75;
+  if (image.isPlaceholder || cutOut) return 'object-contain';
   return isLandscape(image) === landscapeStage ? 'object-cover' : 'object-contain';
 }
