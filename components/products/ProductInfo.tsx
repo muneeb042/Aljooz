@@ -25,7 +25,7 @@ export function ProductInfo({ product, className }: { product: Product; classNam
 
   return (
     <div className={cn('flex flex-col', className)}>
-      <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl">{product.name}</h1>
+      <h1 className="font-title text-4xl leading-tight text-ink sm:text-5xl">{product.name}</h1>
       <p className="mt-1 text-lg text-muted">
         {product.subtitle}
         {single ? `, ${variant.label}` : null}

@@ -22,6 +22,8 @@
 
   --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
+  /* The old-style serif of the pack labels, for page and section titles. */
+  --font-brand: var(--font-garamond), Georgia, serif;
 
   --radius-md: 4px;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -48,6 +50,34 @@ body {
   font-weight: 600;
   letter-spacing: -0.012em;
   text-wrap: balance;
+}
+
+/* Titles, in the lettering of the labels. */
+.font-title {
+  font-family: var(--font-brand);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Ornament. Khatamband is the interlocking timber ceiling of Kashmiri houses
+   and shrines; this lattice follows it, an eight-sided panel with a star in it. */
+.khatamband {
+  background-image: url("/brand/khatamband-gold.svg");
+}
+.khatamband-ink {
+  background-image: url("/brand/khatamband-ink.svg");
+}
+.badam-border {
+  background: var(--color-ink) url("/brand/badam-border.svg") center / auto 100% repeat-x;
+}
+.guard-stripe {
+  height: 8px;
+  background: url("/brand/guard-stripe.svg") center / auto 100% repeat-x;
+}
+.arch-mask {
+  -webkit-mask: url("/brand/arch-mask.svg") center / 100% 100% no-repeat;
+  mask: url("/brand/arch-mask.svg") center / 100% 100% no-repeat;
 }
 
 /* Focus: always visible, never removed. */

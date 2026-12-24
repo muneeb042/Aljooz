@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Anek_Latin } from 'next/font/google';
+import { Anek_Latin, EB_Garamond } from 'next/font/google';
 import './globals.css';
 
 import { repo } from '@/lib/commerce/local';
@@ -19,6 +19,13 @@ import { business, siteUrl } from '@/content/business';
 const anek = Anek_Latin({
   subsets: ['latin'],
   variable: '--font-anek',
+  display: 'swap',
+});
+
+const garamond = EB_Garamond({
+  subsets: ['latin'],
+  weight: '600',
+  variable: '--font-garamond',
   display: 'swap',
 });
 
@@ -54,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }));
 
   return (
-    <html lang="en-IN" className={anek.variable}>
+    <html lang="en-IN" className={`${anek.variable} ${garamond.variable}`}>
       <body className="flex min-h-screen flex-col">
         {/* Who AL-JOOZ is and what this site is, on every page — the two nodes
             every other page's structured data references by @id. */}

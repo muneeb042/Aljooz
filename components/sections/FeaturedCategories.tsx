@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Category, Product, ProductImage } from '@/lib/commerce/types';
 import { Container } from '@/components/ui/Container';
+import { ArchFrame } from '@/components/brand/Arch';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
 interface Tile {
@@ -57,7 +58,7 @@ export function FeaturedCategories({
           {tiles.map((tile) => (
             <li key={tile.href}>
               <Link href={tile.href} className="group block">
-                <span className="relative block aspect-4/5 overflow-hidden rounded-md bg-paper-deep">
+                <ArchFrame>
                   {tile.image ? (
                     <Image
                       src={tile.image.src}
@@ -67,11 +68,11 @@ export function FeaturedCategories({
                       className="object-cover"
                     />
                   ) : null}
-                </span>
-                <span className="mt-3 block text-lg font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">
+                </ArchFrame>
+                <span className="mt-4 block text-center text-lg font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">
                   {tile.name}
                 </span>
-                <span className="text-muted">
+                <span className="block text-center text-muted">
                   {tile.count} {tile.count === 1 ? 'product' : 'products'}
                 </span>
               </Link>

@@ -52,7 +52,7 @@ export function Header({ categories }: { categories: Category[] }) {
   const more = categories.filter((c) => c.group === 'more');
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sticky top-0 z-40 bg-paper">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-18 sm:px-8">
         <button
           type="button"
@@ -196,6 +196,8 @@ export function Header({ categories }: { categories: Category[] }) {
           </button>
         </div>
       </div>
+
+      <div aria-hidden="true" className="guard-stripe" />
 
       {mobileOpen ? (
         <div id="mobile-menu" className="border-t border-line bg-paper lg:hidden">
