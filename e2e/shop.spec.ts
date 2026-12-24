@@ -44,7 +44,7 @@ test.describe('storefront', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page).toHaveTitle(/AL-JOOZ/i);
 
-    await page.getByRole('link', { name: /shop kashmir/i }).first().click();
+    await page.getByRole('link', { name: /shop all \d+ products/i }).first().click();
     await expect(page).toHaveURL(/\/shop$/);
 
     // ---- shop, then filter ------------------------------------------------
@@ -175,11 +175,29 @@ test.describe('storefront', () => {
     await expect(page.getByText(/saffron/i).first()).toBeVisible();
   });
 
+  test('moved pages lead somewhere useful', async ({ page }) => {
+    for (const [from, to] of [
+      ['/kashmir', '/about'],
+      ['/sourcing', '/about'],
+      ['/account', '/contact'],
+      ['/journal/a-beginners-guide-to-kashmiri-saffron', '/journal/reading-saffron-quality'],
+    ]) {
+      await page.goto(from);
+      expect(new URL(page.url()).pathname, from).toBe(to);
+    }
+  });
+
+  test('an unknown product or category is a real 404', async ({ page }) => {
+    for (const path of ['/product/nope', '/shop/nope', '/journal/nope']) {
+      expect((await page.goto(path))?.status(), path).toBe(404);
+    }
+  });
+
   test('an unknown URL renders the 404, not a crash', async ({ page }) => {
     const response = await page.goto('/no-such-page');
     expect(response?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toContainText(/could not find/i);
-    await expect(page.getByRole('link', { name: /shop the range/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /shop all products/i })).toBeVisible();
   });
 
   test('every page states the order minimum and the delivery charge', async ({ page }) => {
@@ -203,10 +221,10 @@ test.describe('storefront', () => {
 
   test('credits the photographs it did not shoot', async ({ page }) => {
     await page.goto('/product/kashmiri-rajma');
-    await expect(page.getByText(/not of the AL-JOOZ pack/i)).toBeVisible();
+    await expect(page.getByText(/not the AL-JOOZ pack/i)).toBeVisible();
     // Exact: the footer carries an 'Image credits' link on every page too.
     await page.getByRole('link', { name: 'Image credit', exact: true }).click();
     await expect(page).toHaveURL(/\/credits$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(/photographs/i);
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/image credits/i);
   });
 });

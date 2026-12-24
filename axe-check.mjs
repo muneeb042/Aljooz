@@ -3,7 +3,7 @@
  *
  * `tests/a11y.test.tsx` runs axe in jsdom, which computes no layout and no
  * cascade — so the rules that need a box or a computed colour (colour contrast
- * above all, and this palette puts gold on cream) are switched off there and
+ * above all) are switched off there and
  * checked here instead.
  *
  *   BASE=http://localhost:3040 node axe-check.mjs
@@ -12,7 +12,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './scripts/launch-browser.mjs';
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve('axe-core'), 'utf8');
@@ -27,9 +27,8 @@ const PAGES = [
   ['/cart', 'cart'],
   ['/checkout', 'checkout'],
   ['/search?q=walnut', 'search results'],
-  ['/journal', 'journal'],
-  ['/journal/reading-saffron-quality', 'article'],
-  ['/kashmir', 'kashmir'],
+  ['/journal', 'guides'],
+  ['/journal/reading-saffron-quality', 'guide'],
   ['/about', 'about'],
   ['/faq', 'faq'],
   ['/contact', 'contact'],
@@ -44,7 +43,7 @@ const VIEWPORTS = [
   ['mobile', { width: 390, height: 844 }],
 ];
 
-const browser = await chromium.launch();
+const browser = await launchBrowser();
 let violations = 0;
 
 for (const [label, viewport] of VIEWPORTS) {

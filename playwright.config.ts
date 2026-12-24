@@ -24,6 +24,10 @@ export default defineConfig({
 
   use: {
     baseURL: BASE_URL,
+    // Only for a machine that cannot download Playwright's own Chromium.
+    launchOptions: process.env.CHROMIUM_PATH
+      ? { executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox', '--headless=new', '--disable-gpu'] }
+      : undefined,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

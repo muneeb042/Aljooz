@@ -3,7 +3,7 @@
  * filter sheet, gallery, drawer focus trap and restore, checkout errors.
  * Reports PASS/FAIL per check; no screenshots.
  */
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './scripts/launch-browser.mjs';
 
 const BASE = process.env.BASE ?? 'http://localhost:3040';
 const results = [];
@@ -24,7 +24,7 @@ const described = (page) =>
     return `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} "${label}"`;
   });
 
-const browser = await chromium.launch();
+const browser = await launchBrowser();
 
 /* ---- desktop ---- */
 {
@@ -45,18 +45,18 @@ const browser = await chromium.launch();
   });
   check('skip link moves focus into main', afterSkip);
 
-  // 2. Header nav reachable, and the collections menu answers Escape.
+  // 2. Header nav reachable, and the categories menu answers Escape.
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
-  const collections = page.getByRole('button', { name: /collections/i }).first();
-  await collections.focus();
+  const categories = page.getByRole('button', { name: /categories/i }).first();
+  await categories.focus();
   await page.keyboard.press('Enter');
   await page.waitForTimeout(150);
-  const opened = await collections.getAttribute('aria-expanded');
-  check('collections menu opens from the keyboard', opened === 'true', `aria-expanded=${opened}`);
+  const opened = await categories.getAttribute('aria-expanded');
+  check('categories menu opens from the keyboard', opened === 'true', `aria-expanded=${opened}`);
 
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
-  const closed = await collections.getAttribute('aria-expanded');
+  const closed = await categories.getAttribute('aria-expanded');
   const backOnTrigger = await page.evaluate(
     () => document.activeElement?.getAttribute('aria-expanded') === 'false',
   );

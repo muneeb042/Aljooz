@@ -1,20 +1,17 @@
 # AL-JOOZ storefront
 
-A production e-commerce storefront for **AL-JOOZ**, a Kashmir-origin premium foods and
-wellness brand — eighteen real products with browsing, filtering, search, cart, checkout,
-editorial pages, structured data and an accessibility budget that is enforced in CI-able
-scripts rather than assumed.
+The online shop for **AL-JOOZ**, foods and oils from Kashmir: 23 products with browsing,
+filtering, search, cart, checkout, short guides and structured data.
 
-> **This store is currently in demo mode.** Every price is a placeholder, no payment is
-> taken, and the site refuses to be indexed by search engines until that changes. See
+> **The shop is not taking orders yet.** Prices are real, but no payment is taken, no order
+> is sent, and search engines are asked to stay away until that changes. See
 > [Demo mode](#demo-mode) and [Required before real launch](#required-before-real-launch).
 
 ---
 
 ## Quick start
 
-Requires **Node 20 or newer** (developed on 23) and the source photography folder
-described under [Image pipeline](#image-pipeline).
+Requires **Node 20 or newer**.
 
 ```bash
 npm install
@@ -40,13 +37,14 @@ npm start              # or ./serve.sh 3040 — see Local servers below
 | `npm run verify` | **The gate.** Typecheck, lint, unit tests and the price-literal guard. |
 | `npm test` | Vitest once. `npm run test:watch` to iterate. |
 | `npm run test:e2e` | Playwright, desktop and mobile, against a production build. |
-| `npm run images` | Rebuilds every image derivative from the source folder. |
+| `npm run images` | Rebuilds the served photographs from `assets/`. |
 | `npm run check:prices` | Fails if a price or size literal exists outside `content/pricing.ts`. |
-| `npm run check:a11y` | axe over 15 real pages at two viewports. **Needs a running server.** |
+| `npm run check:a11y` | axe over 16 real pages at two viewports. **Needs a running server.** |
 | `npm run check:keyboard` | 16 keyboard-only checks. **Needs a running server.** |
 | `npm run check:perf` | Per-route JavaScript, CSS and image weight. **Needs a running server.** |
 
-The three `check:` scripts that need a server are not in `verify` for that reason. Start
+The browser checks use Playwright's Chromium (`npx playwright install chromium`), or the one
+`CHROMIUM_PATH` points at. The three `check:` scripts that need a server are not in `verify` for that reason. Start
 one first:
 
 ```bash
@@ -75,9 +73,9 @@ degrades to a documented, visible fallback rather than crashing.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | **Yes** | Canonical URLs, the sitemap and structured data all resolve against `http://localhost:3000`, which is wrong in production. |
 | `RAZORPAY_KEY_ID` | **Yes** | Checkout runs in demo mode: order ids are prefixed `demo_` and an unmissable notice says no payment will be taken. |
-| `RAZORPAY_KEY_SECRET` | **Yes** | As above. Both must be set together. |
-| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes, with the above | The browser-side key for the Razorpay checkout widget. |
-| `NEWSLETTER_ENDPOINT` | No | The subscribe form accepts an address and posts nowhere. |
+| `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes** instead of taking orders nobody can pay for. |
+| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes, once that part is built | The browser-side key for the Razorpay checkout widget. |
+| `NEWSLETTER_ENDPOINT` | No | The sign-up form is hidden. Read at build time, so deploy again after setting it. |
 
 `lib/payments/razorpay.ts` is written to Razorpay's documented REST contract but **has
 never run against the live API**. Treat the first real transaction as a test.
@@ -86,37 +84,21 @@ never run against the live API**. Treat the first real transaction as a test.
 
 ## Image pipeline
 
-Product photography is **not** committed as source. `scripts/prepare-images.mjs` reads the
-read-only asset folder — `E:\Aljooz\Website` by default, override with `ALJOOZ_SOURCE_DIR`
-— and writes into the repo:
+Three committed folders:
 
-- responsive **AVIF + WebP** derivatives at 320/480/768/1024/1440 px,
-- a base64 blur placeholder per frame,
-- a square **`og-<index>.jpg`** per frame for the social cards,
-- `content/image-manifest.json`, which the catalogue consumes.
+| Folder | What it holds |
+| --- | --- |
+| `assets/originals/<slug>/` | The photographs as supplied. Nothing reads it; it is there so any edit can be undone. |
+| `assets/studio/<slug>/<n>.jpg` | Each pack cut out of its original and set on one plain ground, `#f3f2ef`. The pack itself is not retouched. |
+| `assets/stock/<slug>.jpg` | Freely licensed ingredient photographs for the seven products with no pack photograph, credited in `content/image-credits.ts`. |
 
-```bash
-npm run images          # rebuild everything
-npm run build           # regenerates only if the manifest is missing
-```
+`npm run images` turns them into one WebP per photograph in `public/products`, named by a hash
+of its content, plus a JPEG for social cards and `content/image-manifest.json`. Next.js makes
+the sizes and the AVIF versions on request.
 
-The 112 MB of source PNGs are never committed or served. The derivatives are committed,
-so a clone builds without the source folder.
-
-Two things to know about the photography, because they shape the layout:
-
-- **Every source shot is portrait and about 1024 px wide.** A full-bleed hero upscales
-  badly and crops into the pack label. The homepage hero is a split composition — type on
-  an ink panel, photograph beside it at native aspect — and the social cards are split for
-  the same reason. Give these images their own column rather than stretching them.
-- **Seven products have no AL-JOOZ photography** — Rose Water (whose folder duplicates the
-  Saffron Face Wash shots) and the six the 2026-08-27 price list added. Each shows a
-  freely-licensed photograph of the ingredient from `assets/stock/<slug>.jpg`, which **is**
-  committed: it is ~3 MB, and the build must not depend on refetching it. The pipeline runs
-  those through the same derivative ladder, and `content/image-credits.ts` records the
-  author, licence and source of each. Drop real photography into the source folder, map it
-  in `scripts/prepare-images.mjs`, delete the stock file and its credit row, and the product
-  switches over — real photography always wins over a stock file of the same slug.
+To give a product new photographs, put 4:5 JPEGs in `assets/studio/<slug>/`, one line for each
+in that product's `imageAlts`, delete its stock file and credit if it had one, and run
+`npm run images`.
 
 ---
 
@@ -128,9 +110,9 @@ state or search library — deliberately.
 ```
 app/          routes, metadata, sitemap, robots, OG image routes
 components/   presentation, grouped by area
-content/      the catalogue, pricing, categories, journal, FAQ, business details
+content/      the catalogue, pricing, categories, guides, FAQ, business details
 lib/          commerce repository, cart, search, checkout, payments, SEO
-e2e/          Playwright smoke path
+e2e/          Playwright buying path
 tests/        Vitest unit and component tests
 scripts/      build-time image pipeline and the price-literal guard
 ```
@@ -175,12 +157,12 @@ longer decides indexing:
 `buildMetadata` both read it. The split exists because the content became real before the
 checkout did: no payment provider is connected, so `getPaymentProvider()` still answers
 with the demo one, and a search result leading to a checkout that cannot charge anyone is
-a worse outcome than a site that is briefly invisible. **Clear `IS_PRELAUNCH` once Razorpay
-is live and one real test transaction has gone through** — nothing else needs changing.
+a worse outcome than a site that is briefly invisible. **Clear `IS_PRELAUNCH` only after
+everything under [Required before real launch](#required-before-real-launch) is done.**
 
 The announcement bar carries the two terms that decide whether a cart can be checked out at
 all — the order minimum and the delivery charge — then whatever is not yet real: the
-demo-store line while `IS_DEMO_STORE` is true, otherwise "Opening soon — orders cannot be
+demo-store line while `IS_DEMO_STORE` is true, otherwise "Opening soon: orders cannot be
 paid for yet" while `IS_PRELAUNCH` is.
 
 ### Honesty guardrails, enforced by tests
@@ -198,12 +180,9 @@ mechanically, not by convention:
 1. **No ratings until there are reviews.** `content/reviews.ts` ships empty; the review UI
    and the `Product` structured data both handle a zero-review catalogue and emit no
    `aggregateRating` (`tests/schema.test.ts`).
-2. **No unverified claim in structured data.** AL-JOOZ's own copy says "organic",
-   "lab tested" and "non-GMO" on some packs. Those stay in the prose where the brand wrote
-   them and out of the rich result, where they read as machine-verifiable fact. Only four
-   site-level claims are permitted: *Product of Kashmir, India · Hygienically Packed ·
-   Secure Packaging · Pan-India Delivery*.
-3. **No invented figures in the journal**, and no delivery window or rupee amount in the
+2. **No unverified claim.** Some labels say "organic", "lab tested" or make health claims. The
+   site repeats none of them, in its copy or its structured data.
+3. **No invented figures in the guides**, and no delivery window or rupee amount in the
    FAQ (`tests/journal.test.ts`).
 4. **The palette meets WCAG AA**, asserted against the tokens themselves
    (`tests/metadata.test.ts`), so a colour edit fails `npm run verify` rather than waiting
@@ -213,7 +192,7 @@ mechanically, not by convention:
 
 ## Accessibility
 
-axe reports **zero violations across 17 pages at two viewports**, and 16 keyboard-only
+axe reports **zero violations across 16 pages at two viewports**, and 16 keyboard-only
 checks pass — skip link, primary nav, product gallery, cart drawer focus trap and restore,
 mobile filter sheet, and checkout error announcement.
 
@@ -227,45 +206,24 @@ npm run check:keyboard
 a box are switched off there — jsdom computes no layout — and checked by `check:a11y`
 instead.
 
-One palette rule the code depends on: **`--color-gold` never carries text on cream.** It
-is 2.77:1 there and fails AA at every size, so it is restricted to hairlines, borders,
-tints and marks. `--color-gold-ink` (4.98:1) carries gold text on light grounds and
-`--color-gold-light` (10.1:1) carries it on ink.
+One palette rule: **yellow (`--color-gold`) is a block of colour, never text on white**, where it
+fails AA. Black text sits on it; links use `--color-accent`.
 
 ---
 
 ## Performance
 
-Lighthouse, mobile preset, against the production build:
-
-| Route | Performance | Accessibility | Best practices | SEO |
-| --- | --- | --- | --- | --- |
-| `/` | 85 | 100 | 100 | 69 |
-| `/product/[slug]` | 97 | 100 | 100 | 69 |
-| `/shop` | 87 | 100 | 100 | 66 |
-
-CLS is 0 on all three.
-
-**The SEO score is entirely the deliberate `noindex`** — "Page is blocked from indexing"
-is the single failing audit on every page, and it clears the moment the demo flags do.
-Expect roughly 100 at launch.
-
-The homepage's remaining LCP cost is 240 kB of photography contending on Lighthouse's
-simulated slow 4G; observed, the hero image downloads in about 320 ms. Reducing it further
-would mean reducing the photography the brand is built on.
-
-Every route pays a ~152 kB JavaScript baseline for React, the router and the cart.
-`/checkout` is the heaviest at 168 kB — the extra is the validation schema, built on
-`zod/mini` for that reason. Only the cart, search, filters, gallery, checkout and the
-interactive layout pieces ship client JavaScript; everything else is a server component.
+`npm run check:perf` reports what each page sends. The baseline is about 155 kB of JavaScript for
+React, the router and the cart; `/checkout` is the heaviest at about 177 kB. Only one image per
+page loads with priority.
 
 ---
 
 ## Testing
 
 ```bash
-npm run verify          # typecheck + lint + 347 unit tests + price guard
-npm run test:e2e        # 16 Playwright tests, desktop and mobile
+npm run verify          # typecheck + lint + unit tests + price guard
+npm run test:e2e        # Playwright, desktop and mobile
 ```
 
 `npm run test:e2e` builds and starts its own server on port 3050. To run against a server
@@ -288,8 +246,7 @@ Before the first deploy:
    and the social cards all resolve against it.
 2. Decide whether the store is still in demo mode. If it is, the `noindex` and the banner
    are correct and should stay.
-3. `npm run build` needs either the source photography folder or the committed
-   `content/image-manifest.json` (which is present, so a clean clone builds).
+3. A clean clone builds as it is.
 
 ---
 
@@ -302,26 +259,31 @@ placeholder in the meantime:
       `IS_DEMO_PRICING = false`. One figure is still outstanding, below.
 - [x] **Black Forest Honey 1 kg price** — resolved 2026-09-02 by withdrawing the SKU. AL-JOOZ
       sells the 500 g jar only, so no price is provisional any more.
-- [~] **Photography for seven products.** Rose Water (its folder duplicates another
-      product's), plus the six the price list added: Acacia Honey, Saffron Honey, Kahwa Sugar
+- [ ] **Photography for seven products:** Rose Water, Acacia Honey, Saffron Honey, Kahwa Sugar
       Free, Kashmiri Whole Chilli, Kashmiri Chilli Powder and Kashmiri Rajma. All seven now
       show a credited stock photograph of the ingredient rather than a placeholder card —
-      **real AL-JOOZ photography is still wanted**, and replaces a stock image the moment the
-      source folder gains one.
+      **real AL-JOOZ photography is still wanted**, and see [Image pipeline](#image-pipeline).
 - [x] **Approved copy for eight products** — AL-JOOZ approved all of it on 2026-09-02. No
       product carries `copyNeedsApproval` any more.
 - [ ] **Confirm Saffron Honey is sold by volume.** The supplied list gives it as 500 ml where
       every other honey is by weight. Recorded verbatim; change the unit if it was a slip.
 - [~] **Real business contact details** — confirmed and published 2026-09-02:
       `aljoozkashmir@gmail.com`, +91 95961 92989 (also WhatsApp), Briar Gund, Chadoora,
-      Budgam 191113, and the Instagram profile. **Still missing: GSTIN**, and
-      `business.hours` on `/contact` is a default nobody has confirmed. Note the phone
-      numbers printed on the packaging did *not* scan correctly — do not trust that label.
+      Budgam 191113, and the Instagram profile. **Still missing: GSTIN, opening
+      hours and a named grievance officer.** Each shows on the site once filled in in
+      `content/business.ts`. Check the FSSAI number there against the licence too: it was read
+      off the packs, and two labels print it one digit short.
 - [ ] **Razorpay credentials**, then a real test transaction. Note the integration is
       **only half-built**: `lib/payments/razorpay.ts` creates an order server-side, but there
       is no browser half — no `checkout.razorpay.com` modal, no signature verification, no
       webhook — so with keys alone a customer still would not be charged.
-- [ ] **Legal review of the policy pages.** `/shipping`, `/returns`, `/privacy` and `/terms`
+- [ ] **Somewhere to keep orders.** There is no database and no order email, and repeat-order and
+      rate limits are held in memory, so they reset whenever the server restarts.
+- [ ] **Real stock counts** in `content/pricing.ts`.
+- [ ] **Ingredients** for Hing, Saffron Cream, Rose Water and Royal Sabaya, from the packs.
+- [ ] **A new photograph of the walnut kernels.** The label in the current one shows a wrong web
+      address and phone number.
+- [ ] **Legal review of the policy pages and the label claims.** `/shipping`, `/returns`, `/privacy` and `/terms`
       are reasonable defaults carrying a visible "Draft policy" notice. Remove the
       `provisional` flag on `PolicyPage` once reviewed.
 
@@ -335,15 +297,8 @@ Also outstanding, and each a decision rather than a task:
       get past it.
 - [ ] **A delivery-time schedule.** Still deliberately unstated — `/shipping` says times vary
       rather than printing a figure the brand cannot hold to.
-- [ ] **Nutrition tables**, at least for the packs that print one — the kahwa tin does. The
-      product page's Nutrition tab appears automatically once `nutrition` is populated.
 - [ ] **Coupon codes, if any.** The cart state supports coupons but no UI was built: a box
       that can only answer "invalid code" is worse than no box.
-- [ ] **Grower names and portraits, if the brand wants them.** The "The people" chapter on
-      `/kashmir` says plainly that nobody will be introduced, because they would be
-      invented. It is the one chapter with no photograph.
-- [ ] **Accounts.** `/account` currently says there are none and that checkout is a guest
-      checkout. Delete that page and the two nav links together if accounts are not coming.
 
 ---
 

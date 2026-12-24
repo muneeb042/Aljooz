@@ -6,11 +6,10 @@
  *   SHOT_VIEWPORT=mobile node shot.mjs
  *   SHOT_FULL=1 node shot.mjs        (full-page capture; slow on long pages)
  */
-import { chromium } from '@playwright/test';
+import { tmpdir } from 'node:os';
+import { launchBrowser } from './scripts/launch-browser.mjs';
 
-const OUT =
-  process.env.SHOT_OUT ??
-  'C:/Users/asus/AppData/Local/Temp/claude/E--Aljooz/c94159c4-073f-4b1d-b03b-3b02b6d7e21c/scratchpad';
+const OUT = process.env.SHOT_OUT ?? tmpdir();
 const url = process.env.SHOT_URL ?? 'http://localhost:3111/';
 const slug = process.env.SHOT_NAME ?? 'home';
 const only = process.env.SHOT_VIEWPORT;
@@ -22,7 +21,7 @@ const VIEWPORTS = {
 };
 
 const targets = only ? [[only, VIEWPORTS[only]]] : Object.entries(VIEWPORTS);
-const browser = await chromium.launch();
+const browser = await launchBrowser();
 const errors = [];
 
 try {

@@ -12,7 +12,7 @@
  * terms means `fetchpriority=high` plus no `loading=lazy`), and the number of
  * distinct scripts.
  */
-import { chromium } from '@playwright/test';
+import { launchBrowser } from './scripts/launch-browser.mjs';
 
 const BASE = process.env.BASE ?? 'http://localhost:3040';
 
@@ -26,9 +26,7 @@ const ROUTES = [
   '/search?q=walnut',
   '/journal',
   '/journal/reading-saffron-quality',
-  '/kashmir',
   '/about',
-  '/sourcing',
   '/faq',
   '/contact',
   '/privacy',
@@ -36,7 +34,7 @@ const ROUTES = [
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)} kB`;
 
-const browser = await chromium.launch();
+const browser = await launchBrowser();
 const rows = [];
 
 for (const route of ROUTES) {
