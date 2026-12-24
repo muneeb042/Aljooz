@@ -2,10 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ProductInfo } from '@/components/products/ProductInfo';
-import { ProductTabs } from '@/components/products/ProductTabs';
+import { ProductDetails } from '@/components/products/ProductDetails';
 import { ProductGallery } from '@/components/products/ProductGallery';
 import { ReviewSection } from '@/components/products/ReviewSection';
-import { TrustRow } from '@/components/products/TrustRow';
 import { RelatedProducts } from '@/components/products/RelatedProducts';
 import { CartProvider, useCart } from '@/lib/cart/context';
 import { repo } from '@/lib/commerce/local';
@@ -57,7 +56,7 @@ describe('ProductInfo', () => {
   it('shows the single size as plain text when there is nothing to choose', () => {
     withCart(<ProductInfo product={honey} />);
     expect(screen.queryByRole('radiogroup')).toBeNull();
-    expect(screen.getByText(honey.variants[0].label)).toBeInTheDocument();
+    expect(screen.getByText(`${honey.subtitle}, ${honey.variants[0].label}`)).toBeInTheDocument();
   });
 
   it('floors the quantity at one', async () => {
@@ -98,7 +97,7 @@ describe('ProductInfo', () => {
     expect(screen.queryByLabelText(/out of 5/i)).toBeNull();
   });
 
-  it('lists the highlights AL-JOOZ wrote, verbatim', () => {
+  it('lists the highlights AL-JOOZ wrote', () => {
     withCart(<ProductInfo product={walnut} />);
     for (const highlight of walnut.highlights) {
       expect(screen.getByText(highlight)).toBeInTheDocument();
@@ -106,100 +105,59 @@ describe('ProductInfo', () => {
   });
 });
 
-describe('TrustRow', () => {
-  it('carries only the four claims the packaging supports', () => {
-    render(<TrustRow />);
-    const claims = screen.getAllByRole('listitem').map((item) => item.textContent);
-    expect(claims).toEqual([
-      'Product of Kashmir, India',
-      'Hygienically Packed',
-      'Secure Packaging',
-      'Pan-India Delivery',
-    ]);
+describe('warnings', () => {
+  it('puts a warning beside the price, not down the page', () => {
+    withCart(<ProductInfo product={honey} />);
+    expect(screen.getByRole('note')).toHaveTextContent(/not suitable for children under one/i);
   });
 
-  it('makes no claim about certification, testing or provenance beyond that', () => {
-    const { container } = render(<TrustRow />);
-    expect(container.textContent).not.toMatch(/organic|lab.?tested|certified|non.?gmo|award/i);
+  it('carries the infant warning on everything made with honey', () => {
+    for (const product of products) {
+      if (!/honey/i.test(`${product.name} ${product.ingredients ?? ''}`)) continue;
+      expect(product.warning, product.slug).toMatch(/children under one/i);
+    }
   });
 });
 
-describe('ProductTabs', () => {
-  const tabsFor = (product = walnut) => [
-    { id: 'description', label: 'Description', content: <p>{product.shortDescription}</p> },
-    { id: 'origin', label: 'Origin', content: <p>{product.origin}</p> },
-    { id: 'storage', label: 'Storage', content: <p>{product.storage}</p> },
-  ];
-
-  it('shows the first panel and hides the rest', () => {
-    render(<ProductTabs tabs={tabsFor()} />);
-    expect(screen.getByRole('tab', { name: 'Description' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    );
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(walnut.shortDescription);
-    expect(screen.queryByText(walnut.origin)).toBeNull();
+describe('ProductDetails', () => {
+  it('shows use, ingredients, allergens, storage and origin without a click', () => {
+    render(<ProductDetails product={walnut} />);
+    expect(screen.getByText(walnut.howToUse[0])).toBeVisible();
+    expect(screen.getByText(walnut.ingredients!)).toBeVisible();
+    expect(screen.getByText(walnut.allergens!)).toBeVisible();
+    expect(screen.getByText(walnut.storage)).toBeVisible();
+    expect(screen.getByText(walnut.origin)).toBeVisible();
   });
 
-  it('switches panel on click', async () => {
-    render(<ProductTabs tabs={tabsFor()} />);
-    await userEvent.click(screen.getByRole('tab', { name: 'Origin' }));
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(walnut.origin);
-  });
-
-  it('moves through the tabs with the arrow keys and wraps around', async () => {
-    render(<ProductTabs tabs={tabsFor()} />);
-
-    await userEvent.tab();
-    expect(screen.getByRole('tab', { name: 'Description' })).toHaveFocus();
-
-    await userEvent.keyboard('{ArrowRight}');
-    expect(screen.getByRole('tab', { name: 'Origin' })).toHaveFocus();
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(walnut.origin);
-
-    await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-    expect(screen.getByRole('tab', { name: 'Storage' })).toHaveFocus();
-  });
-
-  it('jumps to the ends with Home and End', async () => {
-    render(<ProductTabs tabs={tabsFor()} />);
-    await userEvent.tab();
-
-    await userEvent.keyboard('{End}');
-    expect(screen.getByRole('tab', { name: 'Storage' })).toHaveFocus();
-
-    await userEvent.keyboard('{Home}');
-    expect(screen.getByRole('tab', { name: 'Description' })).toHaveFocus();
-  });
-
-  it('keeps only the selected tab in the tab order', async () => {
-    render(<ProductTabs tabs={tabsFor()} />);
-    expect(screen.getByRole('tab', { name: 'Description' })).toHaveAttribute('tabindex', '0');
-    expect(screen.getByRole('tab', { name: 'Origin' })).toHaveAttribute('tabindex', '-1');
+  it('shows a nutrition table where the pack prints one, and no empty heading elsewhere', () => {
+    const { unmount } = render(<ProductDetails product={kahwa} />);
+    expect(screen.getByRole('table', { name: /nutrition per 100 g/i })).toBeInTheDocument();
+    unmount();
+    render(<ProductDetails product={walnut} />);
+    expect(screen.queryByText(/nutrition/i)).toBeNull();
   });
 });
 
 describe('ReviewSection', () => {
-  it('says plainly that there are no reviews yet', () => {
+  it('shows each review and the average', () => {
     render(
       <ReviewSection
-        reviews={repo.getReviews(walnut.id)}
-        summary={repo.getReviewSummary(walnut.id)}
+        reviews={[
+          {
+            id: 'r1',
+            productId: walnut.id,
+            author: 'Test',
+            rating: 4,
+            body: 'Fresh.',
+            createdAt: '2026-01-01',
+            verifiedPurchase: false,
+          },
+        ]}
+        summary={{ average: 4, total: 1, distribution: { 1: 0, 2: 0, 3: 0, 4: 1, 5: 0 } }}
       />,
     );
-    expect(screen.getByRole('heading', { name: /reviews/i })).toBeInTheDocument();
-    expect(screen.getByText(/no reviews yet/i)).toBeInTheDocument();
-  });
-
-  it('shows no average, no star row and no distribution while it is empty', () => {
-    const { container } = render(
-      <ReviewSection
-        reviews={repo.getReviews(walnut.id)}
-        summary={repo.getReviewSummary(walnut.id)}
-      />,
-    );
-    expect(screen.queryByLabelText(/out of 5/i)).toBeNull();
-    expect(container.textContent).not.toMatch(/0\.0|out of 5|\b0 reviews\b/);
+    expect(screen.getByText('Fresh.')).toBeInTheDocument();
+    expect(screen.getByLabelText('4.0 out of 5 from 1 reviews')).toBeInTheDocument();
   });
 });
 
@@ -230,7 +188,7 @@ describe('ProductGallery', () => {
   it('says so when the photograph is a typographic placeholder', () => {
     const placeholder = { ...kahwa.images[0], isPlaceholder: true, isStock: false };
     render(<ProductGallery images={[placeholder]} />);
-    expect(screen.getByText(/photography.*coming soon|awaiting photography/i)).toBeInTheDocument();
+    expect(screen.getByText(/photograph to follow/i)).toBeInTheDocument();
   });
 
   it('says so when the photograph is of the ingredient rather than the pack', () => {
@@ -240,7 +198,7 @@ describe('ProductGallery', () => {
     const rose = products.find((p) => p.slug === 'rose-water')!;
     expect(rose.images[0].isStock).toBe(true);
     render(<ProductGallery images={rose.images} />);
-    expect(screen.getByText(/not of the AL-JOOZ pack/i)).toBeInTheDocument();
+    expect(screen.getByText(/not the AL-JOOZ pack/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /image credit/i })).toHaveAttribute('href', '/credits');
   });
 });

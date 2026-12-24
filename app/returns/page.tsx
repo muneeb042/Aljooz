@@ -11,7 +11,6 @@ export const metadata: Metadata = buildMetadata({
 export default function ReturnsPage() {
   return (
     <PolicyPage
-      eyebrow="Support"
       title="Returns"
       lede="Food and cosmetics that have been opened cannot be resold, so returns here are narrower than for most things you buy online."
       updatedAt="2026-08-22"
@@ -47,7 +46,6 @@ export default function ReturnsPage() {
           heading: 'Refunds',
           paragraphs: [
             'Approved refunds go back to the original payment method. How long that takes after we issue it is down to your bank or payment provider rather than us.',
-            'Cash-on-delivery orders are refunded by bank transfer, which needs account details from you.',
           ],
         },
         {

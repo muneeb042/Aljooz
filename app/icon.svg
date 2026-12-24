@@ -2,12 +2,12 @@
   <!-- The roundel off the pack: gold ring on the near-black label. At 16px only
        the ring and the two letterforms survive, so the wordmark is reduced to
        "AJ" rather than set in full and turned to mush. -->
-  <rect width="64" height="64" rx="10" fill="#12100E" />
-  <circle cx="32" cy="32" r="22" fill="none" stroke="#C08A2E" stroke-width="2.5" />
+  <rect width="64" height="64" rx="10" fill="#15120F" />
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#ECB22E" stroke-width="2.5" />
   <text
     x="32"
     y="32"
-    fill="#E3B75A"
+    fill="#ECB22E"
     font-family="Georgia, 'Times New Roman', serif"
     font-size="20"
     font-weight="600"

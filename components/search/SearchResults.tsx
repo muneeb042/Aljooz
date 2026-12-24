@@ -48,14 +48,14 @@ export function SearchResults({
 
             <span className="min-w-0 flex-1">
               <span className="block truncate font-display text-lg text-ink">{entry.name}</span>
-              <span className="block truncate text-xs text-muted">{entry.subtitle}</span>
+              <span className="block truncate text-sm text-muted">{entry.subtitle}</span>
             </span>
 
             <span className="shrink-0 text-right">
               <span className="block text-sm tabular-nums text-ink">
                 {formatINR(entry.price)}
               </span>
-              <span className="block text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+              <span className="block text-sm text-muted">
                 {entry.sizeLabel}
               </span>
             </span>

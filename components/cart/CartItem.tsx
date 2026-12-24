@@ -43,11 +43,11 @@ export function CartItem({
           <div className="min-w-0">
             <Link
               href={`/product/${line.product.slug}`}
-              className="font-display text-lg leading-snug text-ink hover:text-gold-ink"
+              className="font-display text-lg leading-snug text-ink hover:text-accent"
             >
               {line.product.name}
             </Link>
-            <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-muted">
+            <p className="mt-0.5 text-sm text-muted">
               {line.variant.label}
             </p>
           </div>
@@ -65,7 +65,7 @@ export function CartItem({
           <button
             type="button"
             onClick={onRemove}
-            className="text-xs uppercase tracking-[0.12em] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+            className="text-sm text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
           >
             Remove
             <span className="sr-only">

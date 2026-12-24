@@ -13,11 +13,8 @@ import { cn } from '@/lib/utils/cn';
  * through them and a desktop pointer can drag; the thumbnail rail scrolls the
  * same stage rather than mounting a second copy of every photograph.
  *
- * The source photography is mostly portrait at ~1024px wide, but a couple of
- * products were shot landscape. The stage takes its aspect from the first
- * photograph rather than forcing one on all of them — a 3:2 frame cropped to
- * 4:5 loses nearly half the picture. Any frame that disagrees with the stage
- * is contained inside it instead of cropped.
+ * The stage takes its shape from the first photograph; any that disagrees is
+ * shown whole inside it rather than cropped.
  */
 export function ProductGallery({
   images,
@@ -63,7 +60,7 @@ export function ProductGallery({
               aria-current={index === active ? 'true' : undefined}
               aria-label={`Show photograph ${index + 1} of ${images.length}`}
               className={cn(
-                'relative shrink-0 overflow-hidden border bg-paper-deep transition-colors',
+                'relative shrink-0 overflow-hidden rounded-md border bg-paper-deep transition-colors',
                 landscape ? 'h-14 w-20' : 'h-20 w-16',
                 index === active ? 'border-ink' : 'border-line hover:border-muted',
               )}
@@ -92,7 +89,7 @@ export function ProductGallery({
           role={many ? 'group' : undefined}
           aria-label={many ? `Product photographs, ${images.length} in total` : undefined}
           className={cn(
-            'no-scrollbar relative flex overflow-x-auto bg-paper-deep',
+            'no-scrollbar relative flex overflow-x-auto rounded-md bg-paper-deep',
             'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
             many && 'snap-x snap-mandatory',
           )}
@@ -120,15 +117,14 @@ export function ProductGallery({
         </div>
 
         {images[0]?.isPlaceholder ? (
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            Photography coming soon — the pack you receive is the one described below.
+          <p className="mt-3 text-sm text-muted">
+            Photograph to follow.
           </p>
         ) : null}
 
         {images[0]?.isStock ? (
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            This is a photograph of the ingredient, not of the AL-JOOZ pack — our own
-            photography is still being shot.{' '}
+          <p className="mt-3 text-sm text-muted">
+            This photograph shows the ingredient, not the AL-JOOZ pack.{' '}
             <Link href="/credits" className="underline underline-offset-4 hover:text-ink">
               Image credit
             </Link>

@@ -2,23 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { repo } from '@/lib/commerce/local';
-import type { Product } from '@/lib/commerce/types';
 import { Container } from '@/components/ui/Container';
-import { Prose } from '@/components/ui/Prose';
 import { ProductGallery } from '@/components/products/ProductGallery';
 import { ProductInfo } from '@/components/products/ProductInfo';
-import { ProductTabs, type ProductTab } from '@/components/products/ProductTabs';
+import { ProductDetails } from '@/components/products/ProductDetails';
 import { ReviewSection } from '@/components/products/ReviewSection';
 import { RelatedProducts } from '@/components/products/RelatedProducts';
-import { MINIMUM_ORDER_VALUE, DELIVERY_CHARGE } from '@/content/pricing';
-import { formatINR } from '@/lib/utils/format';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, productSchema } from '@/lib/seo/schema';
 
 type Params = Promise<{ slug: string }>;
 
-/** All eighteen products are known at build time, so all eighteen prerender. */
+/** Every product is known at build time, so every page prerenders. */
 export function generateStaticParams() {
   return repo.getProducts().map((product) => ({ slug: product.slug }));
 }
@@ -67,9 +63,9 @@ export default async function ProductPage({ params }: { params: Params }) {
 
       <Container className="py-6 sm:py-10">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
             <li>
-              <Link href="/shop" className="transition-colors hover:text-ink">
+              <Link href="/shop" className="hover:text-ink hover:underline">
                 Shop
               </Link>
             </li>
@@ -79,7 +75,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <li>
                   <Link
                     href={`/shop/${category.slug}`}
-                    className="transition-colors hover:text-ink"
+                    className="hover:text-ink hover:underline"
                   >
                     {category.name}
                   </Link>
@@ -93,7 +89,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           </ol>
         </nav>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16">
+        <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-14">
           <div className="lg:sticky lg:top-24">
             <ProductGallery images={product.images} />
           </div>
@@ -102,123 +98,18 @@ export default async function ProductPage({ params }: { params: Params }) {
       </Container>
 
       <Container className="pb-16 sm:pb-20">
-        <ProductTabs tabs={tabsFor(product)} className="mt-4" />
+        <ProductDetails product={product} />
       </Container>
 
-      <Container className="pb-16 sm:pb-20">
-        <ReviewSection
-          reviews={repo.getReviews(product.id)}
-          summary={repo.getReviewSummary(product.id)}
-        />
-      </Container>
+      {reviewSummary ? (
+        <Container className="pb-16 sm:pb-20">
+          <ReviewSection reviews={repo.getReviews(product.id)} summary={reviewSummary} />
+        </Container>
+      ) : null}
 
       <Container className="pb-20 sm:pb-24">
         <RelatedProducts products={related} />
       </Container>
     </>
   );
-}
-
-/**
- * Description, Origin, How to Use, Storage and Shipping, plus Nutrition only
- * where the catalogue actually carries a nutrition table. An empty tab is
- * worse than a missing one.
- */
-function tabsFor(product: Product): ProductTab[] {
-  const tabs: ProductTab[] = [
-    {
-      id: 'description',
-      label: 'Description',
-      content: (
-        <Prose>
-          {product.description.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </Prose>
-      ),
-    },
-    {
-      id: 'origin',
-      label: 'Origin',
-      content: (
-        <Prose>
-          <p>{product.origin}</p>
-        </Prose>
-      ),
-    },
-  ];
-
-  if (product.howToUse.length > 0) {
-    tabs.push({
-      id: 'how-to-use',
-      label: 'How to Use',
-      content: (
-        <ul className="max-w-[68ch] space-y-3 text-[1.02rem] leading-[1.75] text-muted">
-          {product.howToUse.map((step) => (
-            <li key={step} className="flex gap-3">
-              <span aria-hidden="true" className="mt-3 h-1 w-1 shrink-0 rounded-full bg-gold" />
-              {step}
-            </li>
-          ))}
-        </ul>
-      ),
-    });
-  }
-
-  if (product.nutrition && product.nutrition.length > 0) {
-    tabs.push({
-      id: 'nutrition',
-      label: 'Nutrition',
-      content: (
-        <table className="w-full max-w-md text-sm">
-          <caption className="sr-only">Nutritional information for {product.name}</caption>
-          <tbody className="divide-y divide-line">
-            {product.nutrition.map((row) => (
-              <tr key={row.label}>
-                <th scope="row" className="py-2.5 text-left font-normal text-muted">
-                  {row.label}
-                </th>
-                <td className="py-2.5 text-right tabular-nums text-ink">{row.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      ),
-    });
-  }
-
-  tabs.push(
-    {
-      id: 'storage',
-      label: 'Storage',
-      content: (
-        <Prose>
-          <p>{product.storage}</p>
-        </Prose>
-      ),
-    },
-    {
-      id: 'shipping',
-      label: 'Shipping',
-      content: (
-        <Prose>
-          <p>
-            Dispatched from Chadoora, Budgam, in Kashmir, and delivered across India. A flat{' '}
-            {formatINR(DELIVERY_CHARGE)} delivery charge applies to every order, and the minimum
-            order value is {formatINR(MINIMUM_ORDER_VALUE)}.
-          </p>
-          <p>
-            Delivery times vary with the destination.{' '}
-            <Link href="/shipping" className="underline underline-offset-4 hover:text-ink">
-              Shipping and returns
-            </Link>{' '}
-            has the current schedule and the returns policy.
-          </p>
-
-        </Prose>
-      ),
-    },
-  );
-
-  return tabs;
 }

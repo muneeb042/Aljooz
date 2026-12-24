@@ -39,17 +39,17 @@ export function CartDrawer() {
 
             {canCheckout ? (
               <Button href="/checkout" size="lg" fullWidth onClick={close}>
-                Proceed to Checkout
+                Proceed to checkout
               </Button>
             ) : (
               <Button type="button" size="lg" fullWidth disabled>
-                Proceed to Checkout
+                Proceed to checkout
               </Button>
             )}
             <Link
               href="/cart"
               onClick={close}
-              className="block text-center text-xs uppercase tracking-[0.12em] text-muted underline-offset-4 hover:text-ink hover:underline"
+              className="block text-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
             >
               View full cart
             </Link>
@@ -60,9 +60,6 @@ export function CartDrawer() {
       {view.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center py-16 text-center">
           <p className="font-display text-2xl text-ink">Your cart is empty</p>
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
-            Nothing here yet. The walnuts, saffron and kahwa are through that way.
-          </p>
           <Button href="/shop" onClick={close} variant="secondary" className="mt-6">
             Continue shopping
           </Button>
@@ -72,7 +69,7 @@ export function CartDrawer() {
           {shortfall !== null ? (
             <p
               role="status"
-              className="mb-2 border border-gold/40 bg-gold/5 px-3 py-2 text-xs text-ink"
+              className="mb-2 rounded-md bg-gold/20 px-3 py-2 text-sm text-ink"
             >
               Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}. Add {formatINR(shortfall)}{' '}
               more to check out.
@@ -80,8 +77,8 @@ export function CartDrawer() {
           ) : null}
 
           {provisionalPricing ? (
-            <p className="mb-2 border border-gold/40 bg-gold/5 px-3 py-2 text-xs text-muted">
-              One item carries a provisional price that AL-JOOZ has not yet confirmed.
+            <p className="mb-2 rounded-md bg-gold/20 px-3 py-2 text-sm text-muted">
+              One price is provisional. AL-JOOZ has not yet confirmed it.
             </p>
           ) : null}
 

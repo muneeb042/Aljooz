@@ -21,7 +21,7 @@ export function SortSelect({
 
   return (
     <div className={cn('flex items-center gap-2', className)}>
-      <label htmlFor={id} className="text-xs uppercase tracking-[0.14em] text-muted">
+      <label htmlFor={id} className="sr-only text-sm text-muted sm:not-sr-only">
         Sort
       </label>
       <div className="relative">
@@ -29,7 +29,7 @@ export function SortSelect({
           id={id}
           value={value}
           onChange={(event) => onChange(event.target.value as SortOrder)}
-          className="h-11 appearance-none border border-line bg-transparent pl-3 pr-8 text-sm text-ink focus:border-ink focus:outline-none"
+          className="h-11 appearance-none rounded-md border border-line bg-transparent pl-3 pr-8 text-sm text-ink focus:border-ink focus:outline-none"
         >
           {SORT_ORDERS.map((option) => (
             <option key={option.value} value={option.value}>

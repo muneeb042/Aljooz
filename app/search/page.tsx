@@ -3,7 +3,6 @@ import { repo } from '@/lib/commerce/local';
 import { kitchenCategories } from '@/content/categories';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { SearchPageForm } from '@/components/search/SearchPageForm';
 import { SearchEmptyState } from '@/components/search/SearchEmptyState';
@@ -38,22 +37,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const results = query ? repo.search(query) : [];
 
   return (
-    <Container className="py-12 sm:py-16">
+    <Container className="py-8 sm:py-12">
       <SectionHeading
         as="h1"
-        eyebrow="Search"
-        title={query ? `Results for “${query}”` : 'Search the range'}
+        title={query ? `Results for “${query}”` : 'Search'}
         description={
           query
             ? undefined
-            : 'Eighteen products from Kashmir. Search by name, by what you cook with, or by the local name — kesar, akhrot, gulab jal.'
+            : 'By name in English or Hindi, such as saffron or kesar.'
         }
         className="mb-8"
       />
 
       <SearchPageForm initialQuery={query} />
-
-      <GoldRule className="my-10" />
 
       {query === '' ? (
         <SearchEmptyState categories={kitchenCategories} />
@@ -61,7 +57,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
         <SearchEmptyState query={query} categories={kitchenCategories} />
       ) : (
         <>
-          <p aria-live="polite" className="mb-8 text-xs uppercase tracking-[0.14em] text-muted">
+          <p aria-live="polite" className="mb-6 text-sm text-muted">
             {results.length} {results.length === 1 ? 'product' : 'products'}
           </p>
           <ProductGrid

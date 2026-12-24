@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import { cn } from '@/lib/utils/cn';
 
 const fieldStyles =
-  'w-full border border-line bg-white px-4 text-[0.95rem] text-text placeholder:text-muted/60 ' +
+  'w-full border border-line bg-white px-4 text-base text-text placeholder:text-muted/60 ' +
   'transition-colors focus:border-ink focus:outline-none disabled:bg-paper-deep disabled:text-muted';
 
 interface FieldShellProps {
@@ -26,18 +26,18 @@ function FieldShell({ label, error, hint, required, children, className }: Field
 
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={id} className="block text-xs uppercase tracking-[0.14em] text-muted">
+      <label htmlFor={id} className="block text-sm text-muted">
         {label}
-        {required ? <span className="ml-1 text-gold-ink" aria-hidden="true">*</span> : null}
+        {required ? <span className="ml-1 text-accent" aria-hidden="true">*</span> : null}
       </label>
       {children({ id, describedBy, invalid: Boolean(error) })}
       {hint && !error ? (
-        <p id={hintId} className="text-xs text-muted">
+        <p id={hintId} className="text-sm text-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} className="text-xs text-red-700">
+        <p id={errorId} className="text-sm text-red-700">
           {error}
         </p>
       ) : null}

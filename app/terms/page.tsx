@@ -11,7 +11,6 @@ export const metadata: Metadata = buildMetadata({
 export default function TermsPage() {
   return (
     <PolicyPage
-      eyebrow="Legal"
       title="Terms"
       lede="The terms on which orders are accepted and goods are sold through this site."
       updatedAt="2026-08-22"

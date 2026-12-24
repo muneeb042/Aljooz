@@ -1,26 +1,26 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import { ImageResponse } from 'next/og';
+import sharp from 'sharp';
 
 import { business } from '@/content/business';
 
-export const alt = `${business.name} — ${business.tagline}`;
+export const alt = `${business.name}, foods and oils from Kashmir`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 /**
- * The site-wide social card, and the Organization logo in structured data.
+ * The site-wide social card, and the Organization logo in structured data: the
+ * home page's picture of the packs under the name.
  *
- * Drawn rather than photographed: every source photograph is portrait and
- * about 1024px wide, so none of them survives a 1200×630 crop with the pack
- * label intact — the same constraint that produced the split hero.
- *
- * Typeset in the runtime's built-in Geist rather than the brand's Cormorant.
- * `ImageResponse` embeds only fonts handed to it as a buffer, and the only one
- * on disk is Geist; fetching Cormorant from Google at build time would make
- * the card depend on the network and render differently offline. Spaced caps
- * inside the gold roundel carry the identity well enough without it — the
- * roundel is the strongest thing on the physical pack anyway.
+ * Set in the runtime's built-in Geist, because ImageResponse only embeds fonts
+ * handed to it as a file and none of ours is on disk.
  */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  // Satori cannot decode WebP, so the picture is converted here at build time.
+  const source = await readFile(path.join(process.cwd(), 'public', 'hero', 'lineup.webp'));
+  const packs = await sharp(source).resize({ width: 800 }).flatten({ background: '#ECB22E' }).jpeg({ quality: 88 }).toBuffer();
+
   return new ImageResponse(
     (
       <div
@@ -28,92 +28,25 @@ export default function OpengraphImage() {
           width: '100%',
           height: '100%',
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: '#12100E',
-          // A faint warm lift from the lower left, as on the pack photography.
-          backgroundImage:
-            'radial-gradient(900px 500px at 20% 110%, rgba(192,138,46,0.28), rgba(18,16,14,0) 70%)',
-          color: '#F7F4EE',
+          backgroundColor: '#ECB22E',
+          color: '#15120F',
           fontFamily: 'Geist, sans-serif',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: 300,
-            height: 300,
-            borderRadius: 150,
-            border: '3px solid #C08A2E',
-            boxShadow: '0 0 0 12px rgba(18,16,14,1), 0 0 0 13px rgba(192,138,46,0.35)',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              // Sized to sit inside the circle on one line: the usable chord
-              // across a 300px roundel is far narrower than its width, and a
-              // wrapped wordmark spills past the ring.
-              fontSize: 42,
-              fontWeight: 600,
-              letterSpacing: 4,
-              whiteSpace: 'nowrap',
-              color: '#E3B75A',
-            }}
-          >
-            AL-JOOZ
+        <div style={{ display: 'flex', flexDirection: 'column', width: 400, paddingLeft: 60 }}>
+          <div style={{ display: 'flex', fontSize: 62, fontWeight: 600 }}>{business.name}</div>
+          <div style={{ display: 'flex', marginTop: 16, fontSize: 30, lineHeight: 1.3 }}>
+            Foods and oils from Kashmir
           </div>
         </div>
-
-        <div
-          style={{
-            display: 'flex',
-            marginTop: 44,
-            fontSize: 32,
-            letterSpacing: 10,
-            textTransform: 'uppercase',
-            color: '#F7F4EE',
-          }}
-        >
-          {business.tagline}
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            marginTop: 26,
-            fontSize: 21,
-            letterSpacing: 4,
-            textTransform: 'uppercase',
-            color: 'rgba(247,244,238,0.62)',
-          }}
-        >
-          {business.roundel}
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            marginTop: 46,
-            width: 120,
-            height: 1,
-            backgroundColor: 'rgba(192,138,46,0.7)',
-          }}
+        { }
+        <img
+          src={`data:image/jpeg;base64,${packs.toString('base64')}`}
+          alt=""
+          width={800}
+          height={500}
         />
-
-        <div
-          style={{
-            display: 'flex',
-            marginTop: 34,
-            fontSize: 22,
-            color: 'rgba(247,244,238,0.75)',
-          }}
-        >
-          {business.origin}
-        </div>
       </div>
     ),
     size,

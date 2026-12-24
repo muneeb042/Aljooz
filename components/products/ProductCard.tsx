@@ -3,16 +3,12 @@ import Link from 'next/link';
 import type { Product } from '@/lib/commerce/types';
 import { formatINR, discountPercent } from '@/lib/utils/format';
 import { AddToCartButton } from '@/components/cart/AddToCartButton';
+import { Badge } from '@/components/ui/Badge';
 import { Rating } from '@/components/ui/Rating';
 import { cn } from '@/lib/utils/cn';
 import { repo } from '@/lib/commerce/local';
 
-/**
- * The catalogue card.
- *
- * No star rating renders while the review set is empty — an invented average
- * would be the most damaging kind of placeholder on a store like this.
- */
+/** The catalogue card. No stars show until there are real reviews. */
 export function ProductCard({
   product,
   priority = false,
@@ -22,10 +18,8 @@ export function ProductCard({
   product: Product;
   priority?: boolean;
   /**
-   * The card sits under a section heading on the homepage (h2 "Most ordered",
-   * so the card is h3) but directly under the page h1 on the shop, a category
-   * and search. A fixed h3 skips a level there, which is what a screen-reader
-   * user hears when they navigate by heading.
+   * h3 under a section heading, as on the home page; h2 directly under a page
+   * title, as on the shop. A fixed level would skip one on the shop pages.
    */
   headingLevel?: 2 | 3;
   className?: string;
@@ -41,7 +35,7 @@ export function ProductCard({
     <article className={cn('group flex flex-col', className)}>
       <Link
         href={`/product/${product.slug}`}
-        className="relative block overflow-hidden bg-paper-deep"
+        className="relative block overflow-hidden rounded-md bg-paper-deep"
         tabIndex={-1}
         aria-hidden="true"
       >
@@ -51,66 +45,53 @@ export function ProductCard({
             alt=""
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 45vw"
-          // No blur placeholder. Next renders one as an inline SVG Gaussian
-          // blur behind the image, which is cheap for one hero and expensive
-          // across a grid — twenty of them cost ~800ms of style and layout on
-          // a throttled phone, and that lands squarely on the LCP. The card
-          // already sits on `bg-paper-deep`, which is a calmer placeholder
-          // than a blurred thumbnail anyway.
+            // No blur placeholder: across a grid of twenty it costs a phone
+            // about 800ms of layout, and the tile is already the photograph's
+            // own ground colour.
             priority={priority}
-            className={cn(
-              'object-cover transition-transform duration-700 ease-[var(--ease-out-soft)]',
-              'group-hover:scale-[1.04] motion-reduce:transform-none',
-              image.isPlaceholder && 'object-contain p-4',
-            )}
+            className={cn('object-cover', image.isPlaceholder && 'object-contain p-4')}
           />
         </div>
 
         {saving !== null && !soldOut ? (
-          <span className="absolute left-0 top-3 bg-ink px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.14em] text-paper">
-            {saving}% off
-          </span>
+          <Badge className="absolute left-0 top-3">{saving}% off</Badge>
         ) : null}
 
-        {/* Sighted visitors get no alt text — the card image is decorative here,
-            with the product name carried by the link below — so a stock
-            photograph has to say what it is on the card itself. */}
+        {/* The image has no alt text here, so a photograph of the ingredient
+            rather than the pack has to say so on the card. */}
         {image.isStock && !soldOut ? (
-          <span className="absolute bottom-0 left-0 bg-paper/85 px-2 py-1 text-[0.55rem] uppercase tracking-[0.14em] text-muted">
+          <span className="absolute bottom-0 left-0 bg-paper px-2 py-1 text-xs text-muted">
             Ingredient photo
           </span>
         ) : null}
 
         {soldOut ? (
-          <span className="absolute inset-0 flex items-center justify-center bg-paper/75 text-xs uppercase tracking-[0.2em] text-ink">
+          <span className="absolute inset-0 flex items-center justify-center bg-paper/75 font-medium text-ink">
             Sold out
           </span>
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col pt-4">
-        <Heading className="font-display text-lg leading-snug text-ink sm:text-xl">
-          <Link href={`/product/${product.slug}`} className="transition-colors hover:text-gold-ink">
+      <div className="flex flex-1 flex-col pt-3">
+        <Heading className="font-display text-base leading-snug text-ink sm:text-lg">
+          <Link href={`/product/${product.slug}`} className="underline-offset-4 hover:underline">
             {product.name}
           </Link>
         </Heading>
 
-        <p className="mt-1 line-clamp-2 text-[0.8rem] leading-relaxed text-muted">
-          {product.subtitle}
-        </p>
+        <p className="mt-0.5 text-sm text-muted">{variant.label}</p>
 
         {summary ? <Rating value={summary.average} count={summary.total} className="mt-2" /> : null}
 
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-[0.95rem] tabular-nums text-ink">{formatINR(variant.price)}</span>
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+          <span className="text-lg font-semibold tabular-nums text-ink">
+            {formatINR(variant.price)}
+          </span>
           {variant.compareAtPrice ? (
-            <span className="text-xs tabular-nums text-muted line-through">
+            <span className="text-sm tabular-nums text-muted line-through">
               {formatINR(variant.compareAtPrice)}
             </span>
           ) : null}
-          <span className="ml-auto text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-            {variant.label}
-          </span>
         </div>
 
         <AddToCartButton
@@ -119,7 +100,7 @@ export function ProductCard({
           size="sm"
           buttonVariant="secondary"
           fullWidth
-          className="mt-4"
+          className="mt-3"
         />
       </div>
     </article>

@@ -19,14 +19,13 @@ export function AnnouncementBar() {
     // navigation and axe reports the content as orphaned.
     <aside
       aria-label="Store notice"
-      className="bg-ink px-5 py-2 text-center text-[0.7rem] tracking-[0.08em] text-paper/80"
+      className="bg-ink px-5 py-2 text-center text-sm text-paper"
     >
-      Minimum order {formatINR(MINIMUM_ORDER_VALUE)} · {formatINR(DELIVERY_CHARGE)} delivery across
-      India
+      Minimum order {formatINR(MINIMUM_ORDER_VALUE)}. {formatINR(DELIVERY_CHARGE)} delivery across India.
       {IS_DEMO_STORE
-        ? ' · Demo store — contact details are still placeholders'
+        ? ' Demo store: contact details are still placeholders.'
         : IS_PRELAUNCH
-          ? ' · Opening soon — orders cannot be paid for yet'
+          ? ' Opening soon: orders cannot be paid for yet.'
           : null}
     </aside>
   );

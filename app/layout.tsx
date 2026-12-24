@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Inter } from 'next/font/google';
+import { Anek_Latin } from 'next/font/google';
 import './globals.css';
 
 import { repo } from '@/lib/commerce/local';
@@ -16,28 +16,20 @@ import { organizationSchema, websiteSchema } from '@/lib/seo/schema';
 import { IS_DEMO_STORE } from '@/lib/seo/site';
 import { business, siteUrl } from '@/content/business';
 
-const cormorant = Cormorant_Garamond({
+const anek = Anek_Latin({
   subsets: ['latin'],
-  weight: ['300', '500'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-inter',
+  variable: '--font-anek',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${business.name} — ${business.tagline}`,
+    default: `${business.name} | Dry fruits, saffron and honey from Kashmir`,
     template: `%s · ${business.name}`,
   },
   description:
-    'Dry fruits, saffron, honey, kahwa and traditional preparations from Kashmir. Sourced at origin, packed with care, delivered across India.',
+    'Walnuts, almonds, saffron, honey, kahwa and spices from Kashmir, packed in Budgam and delivered across India.',
   // Every page builds its own robots directive through `buildMetadata`. This is
   // the backstop for anything that forgets to — while prices and contact
   // details are placeholders, nothing here belongs in a search index.
@@ -45,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#12100E',
+  themeColor: '#15120F',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -62,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }));
 
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="en-IN" className={anek.variable}>
       <body className="flex min-h-screen flex-col">
         {/* Who AL-JOOZ is and what this site is, on every page — the two nodes
             every other page's structured data references by @id. */}
@@ -74,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* `tabIndex={-1}` is what makes the skip link work. Without it the
               browser scrolls to #main but leaves focus on the link, so the
               next Tab goes back into the header the user just skipped. */}
-          <main id="main" tabIndex={-1} className="flex-1 pb-14 outline-none lg:pb-0">
+          <main id="main" tabIndex={-1} className="flex-1 outline-none">
             {children}
           </main>
           <Footer categories={categories} />

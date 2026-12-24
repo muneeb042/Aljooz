@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { GoldRule } from '@/components/brand/GoldRule';
 import { CheckoutClosed } from '@/components/checkout/CheckoutClosed';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
 import { getCheckoutMode } from '@/lib/payments/provider';
@@ -23,14 +22,11 @@ export default function CheckoutPage() {
   const mode = getCheckoutMode();
 
   return (
-    <Container className="py-12 sm:py-16">
+    <Container className="py-8 sm:py-12">
       <SectionHeading
         as="h1"
-        eyebrow="Almost there"
         title="Checkout"
-        description="Delivery details and payment. Your order is confirmed on the next page."
       />
-      <GoldRule className="my-10" />
       {mode === 'closed' ? <CheckoutClosed /> : <CheckoutForm paymentMode={mode} />}
     </Container>
   );

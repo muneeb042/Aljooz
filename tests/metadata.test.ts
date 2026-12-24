@@ -100,22 +100,21 @@ describe('palette contrast', () => {
   const paper = token('paper');
   const ink = token('ink');
 
-  it('reads body text on cream and on ink', () => {
+  it('reads body text on white and on black', () => {
     expect(contrast(token('text'), paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(token('muted'), paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(paper, ink)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('gives gold text a readable value on each ground', () => {
-    // gold-ink on cream, gold-light on ink. Each is the only one of the three
-    // golds that passes on its own ground.
-    expect(contrast(token('gold-ink'), paper)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(token('gold-light'), ink)).toBeGreaterThanOrEqual(4.5);
+  it('reads links and black text on every ground they sit on', () => {
+    expect(contrast(token('accent'), paper)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token('accent'), token('paper-deep'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token('muted'), token('paper-deep'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(ink, token('gold'))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('keeps the brand gold off cream text, which is why the other two exist', () => {
-    // --color-gold is 2.77:1 on cream: hairlines, borders, tints and marks
-    // only. If this ever passes, the palette changed and the rule can relax.
+  it('keeps yellow as a block of colour, never as text on white', () => {
+    // If this ever passes 4.5 the palette changed and the rule can relax.
     expect(contrast(token('gold'), paper)).toBeLessThan(4.5);
   });
 });

@@ -72,7 +72,7 @@ export function Newsletter() {
                   className="h-12 w-full border border-paper/25 bg-transparent px-4 text-sm text-paper placeholder:text-paper/40 focus:border-gold focus:outline-none"
                 />
                 {status === 'error' ? (
-                  <p id="newsletter-error" className="mt-2 text-xs text-gold-light">
+                  <p id="newsletter-error" className="mt-2 text-sm text-gold-light">
                     Please enter a valid email address.
                   </p>
                 ) : null}

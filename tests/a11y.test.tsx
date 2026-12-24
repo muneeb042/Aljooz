@@ -12,14 +12,14 @@ import { categories } from '@/content/categories';
 import { faqGroups } from '@/content/faq';
 
 import { Hero } from '@/components/sections/Hero';
-import { TrustStrip } from '@/components/sections/TrustStrip';
+import { OrderFacts } from '@/components/sections/OrderFacts';
 import { Bestsellers } from '@/components/sections/Bestsellers';
 import { FeaturedCategories } from '@/components/sections/FeaturedCategories';
 import { Newsletter } from '@/components/sections/Newsletter';
 import { Footer } from '@/components/layout/Footer';
 import { ProductGallery } from '@/components/products/ProductGallery';
 import { ProductInfo } from '@/components/products/ProductInfo';
-import { ProductTabs } from '@/components/products/ProductTabs';
+import { ProductDetails } from '@/components/products/ProductDetails';
 import { ReviewSection } from '@/components/products/ReviewSection';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { CartView } from '@/components/cart/CartView';
@@ -72,8 +72,8 @@ describe('homepage', () => {
   it('has no axe violations', async () => {
     const { container } = renderPage(
       <>
-        <Hero image={repo.getProduct('kashmiri-shahi-kahwa')!.images[0]} />
-        <TrustStrip />
+        <Hero productCount={products.length} />
+        <OrderFacts />
         <FeaturedCategories categories={categories} products={products} />
         <Bestsellers products={repo.getBestsellers().slice(0, 4)} />
         <Newsletter />
@@ -94,16 +94,13 @@ describe('product page', () => {
   it('has no axe violations', async () => {
     const { container } = renderPage(
       <>
-        <h1>{walnut.name}</h1>
         <ProductGallery images={walnut.images} />
         <ProductInfo product={walnut} />
-        <ProductTabs
-          tabs={[
-            { id: 'description', label: 'Description', content: <p>{walnut.description[0]}</p> },
-            { id: 'storage', label: 'Storage', content: <p>{walnut.storage}</p> },
-          ]}
+        <ProductDetails product={walnut} />
+        <ReviewSection
+          reviews={[]}
+          summary={{ average: 4, total: 1, distribution: { 1: 0, 2: 0, 3: 0, 4: 1, 5: 0 } }}
         />
-        <ReviewSection reviews={[]} summary={null} />
       </>,
     );
     await expectNoViolations(container);

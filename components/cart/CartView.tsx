@@ -46,7 +46,7 @@ export function CartView() {
 
   if (view.length === 0) {
     return (
-      <div className="border border-line bg-paper-deep/40 px-6 py-20 text-center">
+      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">Your cart is empty</h2>
         {notice ? <p className="mx-auto mt-3 max-w-md text-sm text-muted">{notice}</p> : null}
         <Button href="/shop" size="lg" className="mt-7">
@@ -78,7 +78,7 @@ export function CartView() {
 
         <Link
           href="/shop"
-          className="mt-6 inline-block text-xs uppercase tracking-[0.12em] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+          className="mt-6 inline-block text-sm text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
         >
           Continue shopping
         </Link>
@@ -91,14 +91,14 @@ export function CartView() {
       >
         {canCheckout ? (
           <Button href="/checkout" size="lg" fullWidth>
-            Proceed to Checkout
+            Proceed to checkout
           </Button>
         ) : (
           // A disabled <button>, not a styled-dead <Link> — an anchor with no
           // href is unreachable by keyboard and announces as plain text, so a
           // screen-reader user would never learn the control exists.
           <Button type="button" size="lg" fullWidth disabled>
-            Proceed to Checkout
+            Proceed to checkout
           </Button>
         )}
       </CartSummary>

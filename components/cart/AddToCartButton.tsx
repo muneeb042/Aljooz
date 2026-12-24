@@ -11,7 +11,7 @@ export function AddToCartButton({
   size = 'md',
   buttonVariant = 'primary',
   fullWidth,
-  label = 'Add to Cart',
+  label = 'Add to cart',
   onAdded,
   className,
 }: {

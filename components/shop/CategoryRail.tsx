@@ -16,7 +16,7 @@ export function CategoryRail({
   className?: string;
 }) {
   const pill =
-    'inline-flex h-9 shrink-0 items-center whitespace-nowrap border px-4 text-xs uppercase tracking-[0.12em] transition-colors';
+    'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-md border px-3.5 text-sm transition-colors';
 
   return (
     // Scrolls sideways on a phone, where ten pills will never fit; wraps from

@@ -48,7 +48,7 @@ export function SearchInput({
         autoComplete="off"
         autoCorrect="off"
         spellCheck={false}
-        className="h-13 w-full border border-line bg-white pl-11 pr-11 text-[0.95rem] text-text placeholder:text-muted/60 focus:border-ink focus:outline-none"
+        className="h-13 w-full border border-line bg-white pl-11 pr-11 text-base text-text placeholder:text-muted/60 focus:border-ink focus:outline-none"
       />
 
       {value ? (

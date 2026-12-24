@@ -2,28 +2,26 @@ import Link from 'next/link';
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'onDark' | 'light';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'onDark';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 font-sans font-medium tracking-wide ' +
+  'inline-flex items-center justify-center gap-2 rounded-md font-medium ' +
   'transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-45 ' +
   'whitespace-nowrap select-none';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-ink text-paper hover:bg-ink-soft',
-  secondary: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink/5',
+  secondary: 'border border-ink text-ink hover:bg-ink hover:text-paper',
   ghost: 'text-ink underline-offset-4 hover:underline',
   onDark: 'border border-paper/40 text-paper hover:bg-paper hover:text-ink',
-  // The inverse of `primary`, for the filled call to action on a dark ground.
-  light: 'bg-paper text-ink hover:bg-gold-light',
 };
 
 // Minimum 44px tall at md and lg so mobile targets stay comfortable.
 const sizes: Record<ButtonSize, string> = {
-  sm: 'h-9 px-4 text-xs uppercase tracking-[0.12em]',
-  md: 'h-11 px-6 text-sm',
-  lg: 'h-13 px-8 text-sm uppercase tracking-[0.14em]',
+  sm: 'h-10 px-4 text-sm',
+  md: 'h-11 px-5 text-base',
+  lg: 'h-12 px-7 text-base',
 };
 
 interface CommonProps {

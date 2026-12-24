@@ -1,43 +1,45 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { articles } from '@/content/journal';
 import { articleImage } from '@/lib/journal';
 import { Container } from '@/components/ui/Container';
-import { PageHero } from '@/components/editorial/PageHero';
-import { ArticleCard } from '@/components/journal/ArticleCard';
+import { SectionHeading } from '@/components/ui/SectionHeading';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Journal',
-  description:
-    'Notes on Kashmiri produce — what altitude does to a walnut, how to read saffron quality, and why kahwa is the first thing offered in a Kashmiri house.',
+  title: 'Guides',
+  description: 'How to check saffron, choose walnuts and make kahwa.',
   path: '/journal',
 });
 
-export default function JournalPage() {
+export default function GuidesPage() {
   return (
-    <>
-      <PageHero
-        eyebrow="Journal"
-        title="Notes from the valley"
-        lede="What we know about the things we sell, written plainly. No sponsored studies, no invented figures, no farmer whose name we made up."
-        image={articleImage(articles[0])}
-      />
-
-      <Container className="py-16 sm:py-20">
-        <h2 className="sr-only">All articles</h2>
-        <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard
-              key={article.slug}
-              article={article}
-              image={articleImage(article)}
-              // The hero above is this page's LCP element. A card that
-              // preloads alongside it only competes for the same connection.
-              priority={false}
-            />
-          ))}
-        </div>
-      </Container>
-    </>
+    <Container size="narrow" className="py-10 sm:py-14">
+      <SectionHeading as="h1" title="Guides" />
+      <ul className="divide-y divide-line border-y border-line">
+        {articles.map((article) => {
+          const image = articleImage(article);
+          return (
+            <li key={article.slug} className="flex items-center gap-5 py-5 sm:gap-7">
+              <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-md bg-paper-deep">
+                <Image src={image.src} alt="" fill sizes="96px" className="object-cover" />
+              </div>
+              <div>
+                <h2 className="font-display text-xl leading-snug text-ink">
+                  <Link
+                    href={`/journal/${article.slug}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {article.title}
+                  </Link>
+                </h2>
+                <p className="mt-1 text-muted">{article.description}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Container>
   );
 }

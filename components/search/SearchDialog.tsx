@@ -138,7 +138,7 @@ export function SearchDialog({
             <Link
               href={`/search?q=${encodeURIComponent(trimmed)}`}
               onClick={close}
-              className="block text-center text-xs uppercase tracking-[0.12em] text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
+              className="block text-center text-sm text-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
             >
               See all results for “{trimmed}”
             </Link>

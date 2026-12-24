@@ -10,7 +10,6 @@ const ITEMS = [
   { href: '/shop', label: 'Shop', icon: 'shop' },
   { href: '/search', label: 'Search', icon: 'search' },
   { href: '/cart', label: 'Cart', icon: 'cart' },
-  { href: '/account', label: 'Account', icon: 'account' },
 ] as const;
 
 function Icon({ name }: { name: (typeof ITEMS)[number]['icon'] }) {
@@ -42,13 +41,6 @@ function Icon({ name }: { name: (typeof ITEMS)[number]['icon'] }) {
           <path d="M2 5h15l-1.2 12H3.2L2 5z" stroke="currentColor" strokeWidth="1.3" />
         </svg>
       );
-    case 'account':
-      return (
-        <svg {...common}>
-          <circle cx="9.5" cy="6" r="3.2" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M2.8 17c0-3.4 3-5.6 6.7-5.6s6.7 2.2 6.7 5.6" stroke="currentColor" strokeWidth="1.3" />
-        </svg>
-      );
   }
 }
 
@@ -60,7 +52,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-sm lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="mx-auto flex max-w-md">
@@ -72,7 +64,7 @@ export function MobileNav() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex h-14 flex-col items-center justify-center gap-1 text-[0.6rem] uppercase tracking-[0.1em] transition-colors',
+                  'relative flex h-14 flex-col items-center justify-center gap-1 text-xs transition-colors',
                   active ? 'text-ink' : 'text-muted',
                 )}
               >
@@ -80,7 +72,7 @@ export function MobileNav() {
                 {item.label}
                 {item.icon === 'cart' && hydrated && totals.itemCount > 0 ? (
                   <span
-                    className="absolute right-[22%] top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[0.6rem] text-ink"
+                    className="absolute right-[22%] top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-ink"
                     aria-hidden="true"
                   >
                     {totals.itemCount}

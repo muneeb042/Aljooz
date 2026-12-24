@@ -85,7 +85,7 @@ const SIZE_OPTIONS_SHOWN = 6;
 
 function Legend({ children }: { children: React.ReactNode }) {
   return (
-    <legend className="mb-3 text-xs uppercase tracking-[0.18em] text-ink">{children}</legend>
+    <legend className="mb-3 text-sm text-ink">{children}</legend>
   );
 }
 
@@ -135,7 +135,7 @@ function CheckboxGroup({
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="mt-2 text-xs text-muted underline underline-offset-4 transition-colors hover:text-ink"
+          className="mt-2 text-sm text-muted underline underline-offset-4 transition-colors hover:text-ink"
         >
           {expanded ? 'Show fewer' : `Show all ${options.length}`}
         </button>
@@ -181,7 +181,7 @@ function CheckboxRow({
         )}
       >
         <span>{label}</span>
-        <span className="text-xs tabular-nums text-muted">{count}</span>
+        <span className="text-sm tabular-nums text-muted">{count}</span>
       </label>
     </div>
   );
@@ -213,7 +213,7 @@ function PriceRange({
     >
       <fieldset>
         <Legend>Price</Legend>
-        <p className="mb-3 text-xs text-muted">
+        <p className="mb-3 text-sm text-muted">
           {formatINR(facets.priceFloor)} – {formatINR(facets.priceCeiling)} across this range.
         </p>
         <div className="flex items-end gap-3">

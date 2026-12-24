@@ -13,8 +13,7 @@ import { absoluteUrl } from '@/lib/seo/site';
  * to agree, or Search Console reports the contradiction as an error.
  *
  * `lastModified` is the build time, except for articles, which carry a real
- * date, and products, which have none recorded and so state none. Inventing per-page dates would be a lie
- * a crawler acts on.
+ * date, and products, which have none recorded and so state none.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -22,9 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: { path: string; priority: number; changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly' }[] = [
     { path: '/', priority: 1, changeFrequency: 'weekly' },
     { path: '/shop', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/kashmir', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.6, changeFrequency: 'monthly' },
-    { path: '/sourcing', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/journal', priority: 0.6, changeFrequency: 'weekly' },
     { path: '/contact', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/faq', priority: 0.5, changeFrequency: 'monthly' },

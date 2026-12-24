@@ -18,7 +18,7 @@ export function ResultCount({
   return (
     <p
       aria-live="polite"
-      className={cn('text-xs uppercase tracking-[0.14em] text-muted', className)}
+      className={cn('text-sm text-muted', className)}
     >
       {shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`}
     </p>

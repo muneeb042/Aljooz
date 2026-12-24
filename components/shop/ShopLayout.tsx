@@ -114,12 +114,9 @@ export function ShopLayout({
 
 function NoResults({ onClear }: { onClear: () => void }) {
   return (
-    <div className="border border-line bg-paper-deep/50 px-6 py-16 text-center">
+    <div className="rounded-md bg-paper-deep px-6 py-16 text-center">
       <h2 className="font-display text-2xl text-ink">Nothing matches those filters</h2>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-        The AL-JOOZ range is small and deliberately so. Try widening the price range or clearing a
-        filter to see the rest of it.
-      </p>
+      <p className="mt-2 text-muted">Try a wider price range, or clear a filter.</p>
       <Button variant="secondary" size="md" onClick={onClear} className="mt-6">
         Clear all filters
       </Button>

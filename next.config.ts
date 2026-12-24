@@ -30,8 +30,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
-    // All product imagery is pre-generated as AVIF/WebP by scripts/prepare-images.mjs,
-    // so the runtime optimizer only needs to pick a width from the static set.
+    // scripts/prepare-images.mjs writes one large WebP per photograph. Every
+    // width, and AVIF, is made from it on request.
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [320, 480, 768, 1024, 1440, 1920],
     imageSizes: [64, 96, 128, 256],
@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
     return [
       // One canonical hostname. Both aljooz.com and www.aljooz.com resolve to
       // this deployment, and left alone both would serve the whole catalogue —
-      // the same 93 pages at two addresses. The apex wins because that is what
+      // every page at two addresses. The apex wins because that is what
       // `NEXT_PUBLIC_SITE_URL`, every canonical tag and the sitemap already say.
       // Kept here rather than in Vercel's dashboard so it travels with the repo.
       {
@@ -50,12 +50,23 @@ const nextConfig: NextConfig = {
         destination: 'https://aljooz.com/:path*',
         permanent: true,
       },
+      // Pages folded into others in December 2026.
+      { source: '/kashmir', destination: '/about', permanent: true },
+      { source: '/sourcing', destination: '/about', permanent: true },
+      { source: '/account', destination: '/contact', permanent: true },
+      { source: '/journal/from-orchard-to-table', destination: '/about', permanent: true },
+      {
+        source: '/journal/a-beginners-guide-to-kashmiri-saffron',
+        destination: '/journal/reading-saffron-quality',
+        permanent: true,
+      },
     ];
   },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
       {
+        // Safe to cache for good: each file name carries a hash of its content.
         source: '/products/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },

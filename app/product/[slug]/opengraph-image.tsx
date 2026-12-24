@@ -9,7 +9,7 @@ export { size, contentType };
 
 export const alt = 'The product name beside its pack photograph, on an AL-JOOZ card';
 
-/** All eighteen cards are drawn at build time, alongside the pages. */
+/** Every card is drawn at build time, alongside the pages. */
 export function generateStaticParams() {
   return repo.getProducts().map((product) => ({ slug: product.slug }));
 }
@@ -23,7 +23,7 @@ export function generateStaticParams() {
  * the photograph keeps its own square column beside it.
  *
  * Typeset in the runtime's built-in Geist — see the note on the site-wide card
- * for why the brand's Cormorant is not used here.
+ * for why.
  */
 export default async function ProductOpengraphImage({
   params,
@@ -44,8 +44,8 @@ export default async function ProductOpengraphImage({
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#12100E',
-          color: '#F7F4EE',
+          backgroundColor: '#15120F',
+          color: '#FFFFFF',
           fontFamily: 'Geist, sans-serif',
         }}
       >
@@ -61,10 +61,8 @@ export default async function ProductOpengraphImage({
           <div
             style={{
               display: 'flex',
-              fontSize: 20,
-              letterSpacing: 7,
-              textTransform: 'uppercase',
-              color: '#C08A2E',
+              fontSize: 28,
+              color: '#ECB22E',
             }}
           >
             {business.name}
@@ -77,7 +75,7 @@ export default async function ProductOpengraphImage({
               fontSize: 56,
               lineHeight: 1.12,
               fontWeight: 600,
-              color: '#F7F4EE',
+              color: '#FFFFFF',
             }}
           >
             {product.name}
@@ -89,7 +87,7 @@ export default async function ProductOpengraphImage({
               marginTop: 28,
               width: 96,
               height: 1,
-              backgroundColor: 'rgba(192,138,46,0.75)',
+              backgroundColor: '#ECB22E',
             }}
           />
 
@@ -99,7 +97,7 @@ export default async function ProductOpengraphImage({
               marginTop: 28,
               fontSize: 25,
               lineHeight: 1.4,
-              color: 'rgba(247,244,238,0.72)',
+              color: 'rgba(255,255,255,0.72)',
             }}
           >
             {product.subtitle}
@@ -109,18 +107,15 @@ export default async function ProductOpengraphImage({
             style={{
               display: 'flex',
               marginTop: 40,
-              fontSize: 18,
-              letterSpacing: 3,
-              textTransform: 'uppercase',
-              color: 'rgba(247,244,238,0.5)',
+              fontSize: 22,
+              color: 'rgba(255,255,255,0.5)',
             }}
           >
-            Product of Kashmir, India
+            aljooz.com
           </div>
         </div>
 
-        {/* eslint-disable-next-line @next/next/no-img-element -- satori renders
-            plain <img>; next/image has no meaning inside an ImageResponse. */}
+        { }
         <img src={photo} alt="" width={size.height} height={size.height} />
       </div>
     ),

@@ -44,7 +44,7 @@ export function Accordion({
                   height="14"
                   viewBox="0 0 14 14"
                   aria-hidden="true"
-                  className={cn('shrink-0 text-gold-ink transition-transform duration-200', open && 'rotate-45')}
+                  className={cn('shrink-0 text-accent transition-transform duration-200', open && 'rotate-45')}
                 >
                   <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
                 </svg>
@@ -55,7 +55,7 @@ export function Accordion({
               role="region"
               aria-labelledby={buttonId}
               hidden={!open}
-              className="pb-6 text-[0.95rem] leading-relaxed text-muted"
+              className="pb-6 text-base leading-relaxed text-muted"
             >
               {item.answer}
             </div>

@@ -2,29 +2,28 @@
 
 /* ---------------------------------------------------------------------------
    AL-JOOZ design tokens.
-   Read off the physical packaging: a near-black label, warm gold foil and
-   cream panels. The page stays quiet so the photography carries the colour.
+   Taken from the packs: black label, yellow band, white ground. Yellow is used
+   as a solid block of colour, never as text on white.
    --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #12100e;
-  --color-ink-soft: #1e1a16;
-  --color-gold: #c08a2e;
-  --color-gold-light: #e3b75a;
-  /* Gold dark enough to carry text on cream. The brand gold above is 2.77:1
-     on --color-paper, which fails WCAG AA at every size, so it is restricted
-     to hairlines, marks, borders and tints. This one is 4.98:1. On ink the
-     roles reverse: --color-gold-light is the readable one there. */
-  --color-gold-ink: #8c6119;
-  --color-paper: #f7f4ee;
-  --color-paper-deep: #efeae0;
-  --color-chinar: #3e4a3a;
-  --color-text: #171717;
-  --color-muted: #5c554c;
-  --color-line: #dfd8cb;
+  --color-ink: #15120f;
+  --color-ink-soft: #35302a;
+  --color-gold: #ecb22e;
+  --color-gold-light: #f4c44d;
+  /* Saffron-thread red, for links and prices off. 7.6:1 on white. */
+  --color-accent: #9a2f12;
+  --color-paper: #ffffff;
+  /* Matches the ground the product photographs are set on, so a photograph and
+     its tile read as one surface. See assets/studio. */
+  --color-paper-deep: #f3f2ef;
+  --color-text: #1c1916;
+  --color-muted: #5d5851;
+  --color-line: #dcd9d3;
 
-  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
+  --radius-md: 4px;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -37,22 +36,21 @@ body {
   background-color: var(--color-paper);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-synthesis-weight: none;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Editorial display type. Cormorant runs small, so it is set a touch larger
-   than its sans counterpart at every step. */
+/* Headings share the body family and differ by weight. */
 .font-display {
-  font-family: var(--font-display);
-  font-weight: 300;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
 }
 
-/* Focus: always visible, never removed. Gold on cream fails AA for text but
-   is fine as a 2px ring against a dark offset. */
+/* Focus: always visible, never removed. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
@@ -62,18 +60,6 @@ body {
 ::selection {
   background-color: var(--color-gold-light);
   color: var(--color-ink);
-}
-
-/* Hairline used to separate editorial blocks. */
-.gold-rule {
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    var(--color-gold) 20%,
-    var(--color-gold) 80%,
-    transparent
-  );
 }
 
 @keyframes aljooz-fade-up {

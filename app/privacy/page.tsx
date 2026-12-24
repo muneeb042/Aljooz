@@ -11,7 +11,6 @@ export const metadata: Metadata = buildMetadata({
 export default function PrivacyPage() {
   return (
     <PolicyPage
-      eyebrow="Legal"
       title="Privacy"
       lede="What this site collects, why it needs it, and what it does not do."
       updatedAt="2026-08-22"

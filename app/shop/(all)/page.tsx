@@ -8,15 +8,15 @@ import {
 } from '@/lib/commerce/local/filters';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
+import { CategoryRail } from '@/components/shop/CategoryRail';
 import { ShopLayout } from '@/components/shop/ShopLayout';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Shop the range',
+  title: 'All products',
   description:
-    'Every AL-JOOZ product in one place — Kashmiri walnut kernels and Mamra almonds, hand-harvested saffron, raw honey, Shahi Kahwa, spices, oils and more.',
+    'Every AL-JOOZ product: Kashmiri walnuts and Mamra almonds, saffron, raw honey, Shahi Kahwa, spices, oils and more.',
   path: '/shop',
 });
 
@@ -31,17 +31,9 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const results = applyFilters(products, state);
 
   return (
-    <Container className="py-12 sm:py-16">
-      <header className="max-w-2xl">
-        <SectionHeading
-          as="h1"
-          eyebrow="The full range"
-          title="Shop AL-JOOZ"
-          description="Eighteen products, each one sourced in Kashmir and packed at Chadoora in Budgam. Filter by what you cook with, what you gift, or what fits the shelf."
-        />
-      </header>
-
-      <GoldRule className="my-10" />
+    <Container className="py-8 sm:py-12">
+      <SectionHeading as="h1" title="All products" className="mb-6" />
+      <CategoryRail categories={categories} className="mb-6 lg:hidden" />
 
       <ShopLayout
         basePath="/shop"

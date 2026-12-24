@@ -54,7 +54,7 @@ export function FilterSheet({
         </svg>
         Filter
         {count > 0 ? (
-          <span className="flex h-5 min-w-5 items-center justify-center bg-ink px-1 text-[0.65rem] tabular-nums text-paper">
+          <span className="flex h-5 min-w-5 items-center justify-center bg-ink px-1 text-sm tabular-nums text-paper">
             {count}
           </span>
         ) : null}

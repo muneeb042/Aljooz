@@ -173,7 +173,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
   if (view.length === 0) {
     return (
-      <div className="border border-line bg-paper-deep/40 px-6 py-20 text-center">
+      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">There is nothing to check out</h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
           Your cart is empty. Add something from the range and it will appear here.
@@ -191,7 +191,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
   if (!meetsMinimumOrder(totals)) {
     const shortfall = amountToMinimumOrder(totals.subtotal - totals.discount);
     return (
-      <div className="border border-line bg-paper-deep/40 px-6 py-20 text-center">
+      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">
           Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}
         </h2>
@@ -225,7 +225,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
         <fieldset>
           <legend className="font-display text-xl text-ink">Contact</legend>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 text-sm text-muted">
             Used for the order confirmation and delivery updates, nothing else.
           </p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
@@ -266,7 +266,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
         <fieldset>
           <legend className="font-display text-xl text-ink">Delivery address</legend>
-          <p className="mt-1 text-xs text-muted">AL-JOOZ delivers across India.</p>
+          <p className="mt-1 text-sm text-muted">AL-JOOZ delivers across India.</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <Input
               label="Address"
@@ -337,7 +337,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
         <fieldset>
           <legend className="font-display text-xl text-ink">Payment</legend>
-          <p className="mt-1 text-xs leading-relaxed text-muted">
+          <p className="mt-1 text-sm leading-relaxed text-muted">
             {paymentMode === 'demo'
               ? 'Recorded with the order. No card or UPI details are collected anywhere on this site.'
               : 'Card and UPI details are entered on the payment provider’s own secure page, never here.'}
@@ -411,7 +411,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
           >
             {submitting ? 'Placing order…' : 'Place order'}
           </Button>
-          <ul className="space-y-1 text-xs text-muted">
+          <ul className="space-y-1 text-sm text-muted">
             {view.map((line) => (
               <li key={line.key} className="flex justify-between gap-3">
                 <span className="truncate">

@@ -1,29 +1,9 @@
 import { cn } from '@/lib/utils/cn';
 
-export function Badge({
-  children,
-  tone = 'neutral',
-  className,
-}: {
-  children: React.ReactNode;
-  tone?: 'neutral' | 'gold' | 'chinar' | 'muted';
-  className?: string;
-}) {
-  const tones = {
-    neutral: 'bg-ink text-paper',
-    gold: 'bg-gold/12 text-gold-ink',
-    chinar: 'bg-chinar/10 text-chinar',
-    muted: 'bg-paper-deep text-muted',
-  } as const;
-
+/** A flat yellow tag, the same yellow as the pack labels. */
+export function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span
-      className={cn(
-        'inline-flex items-center px-2.5 py-1 text-[0.65rem] uppercase tracking-[0.14em]',
-        tones[tone],
-        className,
-      )}
-    >
+    <span className={cn('inline-block bg-gold px-2 py-0.5 text-sm font-medium text-ink', className)}>
       {children}
     </span>
   );

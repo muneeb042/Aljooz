@@ -13,7 +13,6 @@ export const metadata: Metadata = buildMetadata({
 export default function ShippingPage() {
   return (
     <PolicyPage
-      eyebrow="Support"
       title="Shipping"
       lede="Everything is dispatched from Chadoora, Budgam, in Kashmir, and delivered across India."
       updatedAt="2026-08-22"

@@ -1,14 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Category, Product } from '@/lib/commerce/types';
+import type { Category, Product, ProductImage } from '@/lib/commerce/types';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
-/** Picks the best available photograph to represent a category. */
-function coverFor(category: Category, products: Product[]) {
-  const inCategory = products.filter((p) => p.categoryId === category.id);
-  const withPhoto = inCategory.find((p) => !p.images[0].isPlaceholder) ?? inCategory[0];
-  return withPhoto?.images[0];
+interface Tile {
+  href: string;
+  name: string;
+  count: number;
+  image: ProductImage | undefined;
+}
+
+/** A pack shot where the category has one, an ingredient photograph if not. */
+function coverFor(products: Product[]): ProductImage | undefined {
+  return (products.find((p) => !p.images[0].isPlaceholder && !p.images[0].isStock) ?? products[0])
+    ?.images[0];
 }
 
 export function FeaturedCategories({
@@ -18,77 +24,60 @@ export function FeaturedCategories({
   categories: Category[];
   products: Product[];
 }) {
-  const kitchen = categories.filter((c) => c.group === 'kitchen');
+  const held = (ids: string[]) => products.filter((p) => ids.includes(p.categoryId));
   const more = categories.filter((c) => c.group === 'more');
+  const moreProducts = held(more.map((c) => c.id));
+
+  const tiles: Tile[] = categories
+    .filter((c) => c.group === 'kitchen')
+    .map((category) => {
+      const inCategory = held([category.id]);
+      return {
+        href: `/shop/${category.slug}`,
+        name: category.name,
+        count: inCategory.length,
+        image: coverFor(inCategory),
+      };
+    });
+
+  if (moreProducts.length > 0) {
+    tiles.push({
+      href: `/shop?${more.map((c) => `category=${c.id}`).join('&')}`,
+      name: 'Oils, skincare and more',
+      count: moreProducts.length,
+      image: coverFor(moreProducts),
+    });
+  }
 
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-14 sm:py-16">
       <Container>
-        <SectionHeading
-          eyebrow="The Kashmiri Kitchen"
-          title="Six things Kashmir does better than anywhere."
-          description="Start with what the valley is known for — the orchards, the saffron fields and the spice that goes into a Kashmiri kitchen."
-        />
-
-        <div className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {kitchen.map((category) => {
-            const cover = coverFor(category, products);
-            return (
-              <Link key={category.slug} href={`/shop/${category.slug}`} className="group block">
-                <div className="relative aspect-5/4 overflow-hidden bg-paper-deep">
-                  {cover ? (
+        <SectionHeading title="Shop by category" />
+        <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-6 md:grid-cols-4">
+          {tiles.map((tile) => (
+            <li key={tile.href}>
+              <Link href={tile.href} className="group block">
+                <span className="relative block aspect-4/5 overflow-hidden rounded-md bg-paper-deep">
+                  {tile.image ? (
                     <Image
-                      src={cover.src}
+                      src={tile.image.src}
                       alt=""
                       fill
-                      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                      placeholder="blur"
-                      blurDataURL={cover.blurDataURL}
-                      className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05] motion-reduce:transform-none"
+                      sizes="(min-width: 768px) 24vw, 45vw"
+                      className="object-cover"
                     />
                   ) : null}
-                </div>
-                <h3 className="mt-4 font-display text-2xl text-ink transition-colors group-hover:text-gold-ink">
-                  {category.name}
-                </h3>
-                <p className="mt-1 text-[0.85rem] leading-relaxed text-muted">{category.tagline}</p>
+                </span>
+                <span className="mt-3 block text-lg font-semibold leading-snug text-ink group-hover:underline group-hover:underline-offset-4">
+                  {tile.name}
+                </span>
+                <span className="text-muted">
+                  {tile.count} {tile.count === 1 ? 'product' : 'products'}
+                </span>
               </Link>
-            );
-          })}
-        </div>
-
-        <div className="mt-20 border-t border-line pt-12">
-          <SectionHeading
-            eyebrow="More from Kashmir"
-            title="Beyond the kitchen."
-            description="Oils pressed from the same kernels, saffron on the skin rather than in the pot, and an attar for the evening."
-          />
-          <div className="mt-9 grid gap-x-5 gap-y-8 grid-cols-2 lg:grid-cols-4">
-            {more.map((category) => {
-              const cover = coverFor(category, products);
-              return (
-                <Link key={category.slug} href={`/shop/${category.slug}`} className="group block">
-                  <div className="relative aspect-square overflow-hidden bg-paper-deep">
-                    {cover ? (
-                      <Image
-                        src={cover.src}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 22vw, 45vw"
-                        placeholder="blur"
-                        blurDataURL={cover.blurDataURL}
-                        className="object-cover transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.05] motion-reduce:transform-none"
-                      />
-                    ) : null}
-                  </div>
-                  <h3 className="mt-3 font-display text-lg text-ink transition-colors group-hover:text-gold-ink">
-                    {category.name}
-                  </h3>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

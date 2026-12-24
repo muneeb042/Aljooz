@@ -9,7 +9,6 @@ import {
 } from '@/lib/commerce/local/filters';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { GoldRule } from '@/components/brand/GoldRule';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { ShopLayout } from '@/components/shop/ShopLayout';
 import { CategoryRail } from '@/components/shop/CategoryRail';
@@ -60,7 +59,7 @@ export default async function CategoryPage({
   const results = applyFilters(products, state);
 
   return (
-    <Container className="py-12 sm:py-16">
+    <Container className="py-8 sm:py-12">
       {/* The full category, not the filtered view — the canonical URL points at
           the unfiltered page, so the item list has to match it. */}
       <JsonLd
@@ -73,18 +72,13 @@ export default async function CategoryPage({
         ]}
       />
 
-      <CategoryRail categories={categories} activeSlug={category.slug} className="mb-10" />
-
-      <header className="max-w-2xl">
-        <SectionHeading
-          as="h1"
-          eyebrow={category.tagline}
-          title={category.name}
-          description={category.description}
-        />
-      </header>
-
-      <GoldRule className="my-10" />
+      <SectionHeading
+        as="h1"
+        title={category.name}
+        description={category.description}
+        className="mb-6"
+      />
+      <CategoryRail categories={categories} activeSlug={category.slug} className="mb-6" />
 
       <ShopLayout
         basePath={`/shop/${category.slug}`}

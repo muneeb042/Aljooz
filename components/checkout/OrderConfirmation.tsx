@@ -34,11 +34,11 @@ export function OrderConfirmation({ products }: { products: CartProduct[] }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-[0.7rem] uppercase tracking-[0.22em] text-gold-ink">Order placed</p>
+      <p className="text-sm text-accent">Order placed</p>
       <h1 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">
         Thank you{firstName(order) ? `, ${firstName(order)}` : ''}.
       </h1>
-      <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-muted">
+      <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
         {order.mode === 'demo'
           ? 'Your order has been recorded in this browser. Nothing has been charged and nothing will arrive.'
           : 'Keep the order reference below. You will need it if you contact us.'}
@@ -48,15 +48,15 @@ export function OrderConfirmation({ products }: { products: CartProduct[] }) {
 
       <dl className="mt-8 grid gap-x-8 gap-y-4 border-y border-line py-6 sm:grid-cols-3">
         <div>
-          <dt className="text-xs uppercase tracking-[0.14em] text-muted">Order reference</dt>
+          <dt className="text-sm text-muted">Order reference</dt>
           <dd className="mt-1 break-all text-sm text-ink">{order.id}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-[0.14em] text-muted">Placed</dt>
+          <dt className="text-sm text-muted">Placed</dt>
           <dd className="mt-1 text-sm text-ink">{formatDate(order.createdAt)}</dd>
         </div>
         <div>
-          <dt className="text-xs uppercase tracking-[0.14em] text-muted">Payment</dt>
+          <dt className="text-sm text-muted">Payment</dt>
           <dd className="mt-1 text-sm text-ink">
             {PAYMENT_METHOD_LABELS[order.paymentMethod]}
           </dd>
@@ -73,11 +73,11 @@ export function OrderConfirmation({ products }: { products: CartProduct[] }) {
               <div className="min-w-0">
                 <Link
                   href={`/product/${line.product.slug}`}
-                  className="text-[0.95rem] text-ink underline-offset-4 hover:underline"
+                  className="text-base text-ink underline-offset-4 hover:underline"
                 >
                   {line.product.name}
                 </Link>
-                <p className="mt-0.5 text-xs uppercase tracking-[0.12em] text-muted">
+                <p className="mt-0.5 text-sm text-muted">
                   {line.variant.label} × {line.quantity}
                 </p>
               </div>
@@ -112,7 +112,7 @@ export function OrderConfirmation({ products }: { products: CartProduct[] }) {
         <h2 id="order-address" className="font-display text-xl text-ink">
           Delivering to
         </h2>
-        <address className="mt-3 text-[0.95rem] not-italic leading-relaxed text-muted">
+        <address className="mt-3 text-base not-italic leading-relaxed text-muted">
           {order.address.fullName}
           <br />
           {order.address.address1}
@@ -129,7 +129,7 @@ export function OrderConfirmation({ products }: { products: CartProduct[] }) {
         </address>
       </section>
 
-      <p className="mt-10 text-xs leading-relaxed text-muted">
+      <p className="mt-10 text-sm leading-relaxed text-muted">
         Packed and marketed by {business.name}, {business.address.line1},{' '}
         {business.address.line2}, {business.address.state}.
       </p>
@@ -161,7 +161,7 @@ function Loading() {
 
 function NoOrder() {
   return (
-    <div className="mx-auto max-w-xl border border-line bg-paper-deep/40 px-6 py-20 text-center">
+    <div className="mx-auto max-w-xl rounded-md bg-paper-deep px-6 py-20 text-center">
       <h1 className="font-display text-2xl text-ink">We can&apos;t find that order</h1>
       <p className="mx-auto mt-3 text-sm leading-relaxed text-muted">
         Order details are held only in the browser tab that placed the order, so a new tab or a

@@ -7,7 +7,7 @@ import OpengraphImage, { size, contentType } from '@/app/opengraph-image';
 
 export { size, contentType };
 
-export const alt = 'The article title beside a photograph, on an AL-JOOZ journal card';
+export const alt = 'The article title beside a photograph, on an AL-JOOZ guide card';
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
@@ -38,8 +38,8 @@ export default async function ArticleOpengraphImage({
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#12100E',
-          color: '#F7F4EE',
+          backgroundColor: '#15120F',
+          color: '#FFFFFF',
           fontFamily: 'Geist, sans-serif',
         }}
       >
@@ -55,13 +55,11 @@ export default async function ArticleOpengraphImage({
           <div
             style={{
               display: 'flex',
-              fontSize: 19,
-              letterSpacing: 6,
-              textTransform: 'uppercase',
-              color: '#C08A2E',
+              fontSize: 26,
+              color: '#ECB22E',
             }}
           >
-            {business.name} Journal
+            {business.name} guides
           </div>
 
           <div
@@ -82,26 +80,13 @@ export default async function ArticleOpengraphImage({
               marginTop: 26,
               width: 96,
               height: 1,
-              backgroundColor: 'rgba(192,138,46,0.75)',
+              backgroundColor: '#ECB22E',
             }}
           />
 
-          <div
-            style={{
-              display: 'flex',
-              marginTop: 26,
-              fontSize: 20,
-              letterSpacing: 3,
-              textTransform: 'uppercase',
-              color: 'rgba(247,244,238,0.5)',
-            }}
-          >
-            {article.category} · {article.readingMinutes} min read
-          </div>
         </div>
 
-        {/* eslint-disable-next-line @next/next/no-img-element -- satori renders
-            plain <img>; next/image has no meaning inside an ImageResponse. */}
+        { }
         <img src={photo} alt="" width={size.height} height={size.height} />
       </div>
     ),

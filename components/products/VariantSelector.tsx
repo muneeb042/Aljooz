@@ -30,7 +30,7 @@ export function VariantSelector({
 
   return (
     <fieldset className={className}>
-      <legend className="mb-3 text-xs uppercase tracking-[0.18em] text-ink">Size</legend>
+      <legend className="mb-3 text-sm text-ink">Size</legend>
       <div role="radiogroup" aria-label="Size" className="flex flex-wrap gap-2.5">
         {variants.map((variant) => {
           const id = `${groupName}-${variant.id}`;
@@ -62,7 +62,7 @@ export function VariantSelector({
                 )}
               >
                 <span className={cn('text-sm', soldOut && 'line-through')}>{variant.label}</span>
-                <span className="text-[0.7rem] tabular-nums opacity-70">
+                <span className="text-sm tabular-nums opacity-70">
                   {soldOut ? 'Sold out' : formatINR(variant.price)}
                 </span>
               </label>

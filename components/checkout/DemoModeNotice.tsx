@@ -18,13 +18,13 @@ export function DemoModeNotice({
   return (
     <div
       role="note"
-      className={cn('border-l-2 border-gold bg-gold/8 px-5 py-4', className)}
+      className={cn('rounded-md bg-gold/20 px-5 py-4', className)}
     >
-      <p className="text-xs uppercase tracking-[0.16em] text-ink">Demo mode</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">
+      <p className="font-semibold text-ink">Demo mode</p>
+      <p className="mt-1 text-text">
         {placed
-          ? 'No payment was taken and no order will be dispatched. This store is a demonstration — the order below exists only in this browser.'
-          : 'No payment will be taken and no order will be dispatched. This store is a demonstration; AL-JOOZ has no payment provider connected yet.'}
+          ? 'No payment was taken and no order will be sent. This store is a demonstration, and the order below exists only in this browser.'
+          : 'No payment will be taken and no order will be sent. This store is a demonstration and is not taking orders yet.'}
       </p>
     </div>
   );

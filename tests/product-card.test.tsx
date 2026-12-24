@@ -15,10 +15,9 @@ function withCart(ui: React.ReactNode) {
 }
 
 describe('ProductCard', () => {
-  it('shows the name, descriptor, size and formatted price', () => {
+  it('shows the name, size and formatted price', () => {
     withCart(<ProductCard product={walnut} />);
     expect(screen.getByRole('heading', { name: walnut.name })).toBeInTheDocument();
-    expect(screen.getByText(walnut.subtitle)).toBeInTheDocument();
     expect(screen.getByText(walnut.variants[0].label)).toBeInTheDocument();
     expect(screen.getByText(formatINR(walnut.variants[0].price))).toBeInTheDocument();
   });

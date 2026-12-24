@@ -50,7 +50,7 @@ export function QuantitySelector({
         aria-live="polite"
         className={cn(
           'min-w-9 text-center text-sm tabular-nums text-ink',
-          size === 'sm' && 'min-w-8 text-xs',
+          size === 'sm' && 'min-w-8 text-sm',
         )}
       >
         {value}

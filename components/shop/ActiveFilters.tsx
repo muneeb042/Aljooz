@@ -30,7 +30,7 @@ export function ActiveFilters({
           key={`${chip.kind}:${chip.value}`}
           type="button"
           onClick={() => onRemove(chip)}
-          className="group inline-flex items-center gap-2 border border-line bg-paper-deep px-3 py-1.5 text-xs text-ink transition-colors hover:border-ink"
+          className="group inline-flex items-center gap-2 rounded-md bg-paper-deep px-3 py-1.5 text-sm text-ink transition-colors hover:border-ink"
         >
           <span>{chip.label}</span>
           <svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true" className="text-muted transition-colors group-hover:text-ink">
@@ -43,7 +43,7 @@ export function ActiveFilters({
       <button
         type="button"
         onClick={onClear}
-        className="ml-1 text-xs text-muted underline underline-offset-4 transition-colors hover:text-ink"
+        className="ml-1 text-sm text-muted underline underline-offset-4 transition-colors hover:text-ink"
       >
         Clear all
       </button>
