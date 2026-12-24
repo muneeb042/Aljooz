@@ -78,4 +78,11 @@ export const readOffPackaging = {
   address: 'Briar Gund Chadoora Budgam Kashmir',
 } as const;
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+/**
+ * Where the site lives. NEXT_PUBLIC_SITE_URL wins; without it, Vercel says
+ * which address the project's production site has.
+ */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000');

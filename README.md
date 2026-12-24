@@ -71,7 +71,7 @@ degrades to a documented, visible fallback rather than crashing.
 
 | Variable | Required for launch | Effect when unset |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | **Yes** | Canonical URLs, the sitemap and structured data all resolve against `http://localhost:3000`, which is wrong in production. |
+| `NEXT_PUBLIC_SITE_URL` | **Yes** | On Vercel, the project's own production address is used. Anywhere else, canonical URLs, the sitemap and structured data point at `http://localhost:3000`, which is wrong. |
 | `RAZORPAY_KEY_ID` | **Yes** | Checkout runs in demo mode: order ids are prefixed `demo_` and an unmissable notice says no payment will be taken. |
 | `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes** instead of taking orders nobody can pay for. |
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes, once that part is built | The browser-side key for the Razorpay checkout widget. |
@@ -242,7 +242,7 @@ Vercel needs no configuration beyond the environment variables above.
 
 Before the first deploy:
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the real origin. Canonicals, the sitemap, structured data
+1. Off Vercel, set `NEXT_PUBLIC_SITE_URL` to the real origin. Canonicals, the sitemap, structured data
    and the social cards all resolve against it.
 2. Decide whether the store is still in demo mode. If it is, the `noindex` and the banner
    are correct and should stay.

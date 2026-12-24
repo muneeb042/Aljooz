@@ -111,7 +111,7 @@ export default async function ProductOpengraphImage({
               color: 'rgba(255,255,255,0.5)',
             }}
           >
-            aljooz.com
+            Foods and oils from Kashmir
           </div>
         </div>
 
