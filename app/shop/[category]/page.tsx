@@ -8,7 +8,8 @@ import {
   toSearchParams,
 } from '@/lib/commerce/local/filters';
 import { Container } from '@/components/ui/Container';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import { PageBand } from '@/components/ui/PageBand';
+import { toneFor } from '@/content/tones';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { ShopLayout } from '@/components/shop/ShopLayout';
 import { CategoryRail } from '@/components/shop/CategoryRail';
@@ -59,7 +60,7 @@ export default async function CategoryPage({
   const results = applyFilters(products, state);
 
   return (
-    <Container className="py-8 sm:py-12">
+    <>
       {/* The full category, not the filtered view — the canonical URL points at
           the unfiltered page, so the item list has to match it. */}
       <JsonLd
@@ -71,13 +72,8 @@ export default async function CategoryPage({
           ]),
         ]}
       />
-
-      <SectionHeading
-        as="h1"
-        title={category.name}
-        description={category.description}
-        className="mb-6"
-      />
+      <PageBand title={category.name} description={category.description} tone={toneFor(category.id)} />
+      <Container className="py-8 sm:py-10">
       <CategoryRail categories={categories} activeSlug={category.slug} className="mb-6" />
 
       <ShopLayout
@@ -91,6 +87,7 @@ export default async function CategoryPage({
       >
         <ProductGrid products={results} columns={3} priorityCount={1} headingLevel={2} />
       </ShopLayout>
-    </Container>
+      </Container>
+    </>
   );
 }

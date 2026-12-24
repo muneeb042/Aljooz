@@ -1,29 +1,32 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   AL-JOOZ design tokens.
-   Taken from the packs: black label, yellow band, white ground. Yellow is used
-   as a solid block of colour, never as text on white.
+   AL-JOOZ design tokens. Flat blocks of colour, one for each kind of product,
+   with everything else in one dark berry.
    --------------------------------------------------------------------------- */
 @theme {
-  --color-ink: #15120f;
-  --color-ink-soft: #35302a;
-  --color-gold: #ecb22e;
-  --color-gold-light: #f4c44d;
-  /* Saffron-thread red, for links and prices off. 7.6:1 on white. */
-  --color-accent: #9a2f12;
+  --color-ink: #4a0d2b;
+  --color-ink-soft: #6d1a42;
+  --color-accent: #b0144a;
   --color-paper: #ffffff;
-  /* Matches the ground the product photographs are set on, so a photograph and
-     its tile read as one surface. See assets/studio. */
-  --color-paper-deep: #f3f2ef;
-  --color-text: #1c1916;
-  --color-muted: #5d5851;
-  --color-line: #dcd9d3;
+  --color-paper-deep: #f6eef1;
+  --color-text: #2e0f1f;
+  --color-muted: #75505f;
+  --color-line: #e6d3da;
+  /* Notes and notices. */
+  --color-tint: #ffe3e9;
+
+  --color-pistachio: #c3d68f;
+  --color-lilac: #cbb8ee;
+  --color-apricot: #ffb27a;
+  --color-rose: #ffb3c6;
+  --color-tomato: #ff8f78;
+  --color-sky: #a9d3ee;
 
   --font-sans: var(--font-anek), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sans);
 
-  --radius-md: 4px;
+  --radius-md: 0px;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -43,10 +46,20 @@ body {
   overflow-x: hidden;
 }
 
-/* Headings share the body family and differ by weight. */
+/* Headings share the body family and differ by weight and width. */
 .font-display {
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  font-weight: 700;
+  font-stretch: 90%;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* The big condensed setting, for page titles and category names. */
+.poster {
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.022em;
+  line-height: 0.88;
   text-wrap: balance;
 }
 
@@ -58,7 +71,7 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-gold-light);
+  background-color: var(--color-rose);
   color: var(--color-ink);
 }
 

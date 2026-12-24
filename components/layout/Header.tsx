@@ -16,7 +16,7 @@ const NAV = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-const navLink = 'text-base text-ink underline-offset-8 decoration-2 decoration-gold hover:underline';
+const navLink = 'text-base font-semibold text-ink underline-offset-8 decoration-2 decoration-accent hover:underline';
 
 export function Header({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
@@ -52,8 +52,8 @@ export function Header({ categories }: { categories: Category[] }) {
   const more = categories.filter((c) => c.group === 'more');
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:h-18 sm:px-8">
+    <header className="sticky top-0 z-40 bg-paper">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-5 sm:h-18 sm:px-8">
         <button
           type="button"
           onClick={() => setMobileOpen((value) => !value)}
@@ -187,7 +187,7 @@ export function Header({ categories }: { categories: Category[] }) {
             </svg>
             {hydrated && totals.itemCount > 0 ? (
               <span
-                className="absolute right-1.5 top-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-ink"
+                className="absolute right-1.5 top-1.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-accent px-1 text-xs font-semibold text-paper"
                 aria-hidden="true"
               >
                 {totals.itemCount}

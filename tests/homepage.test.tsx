@@ -11,21 +11,21 @@ import { formatINR } from '@/lib/utils/format';
 
 describe('Hero', () => {
   it('carries the single page h1, which says what is sold and where from', () => {
-    render(<Hero productCount={products.length} />);
+    render(<Hero productCount={products.length} featured={products.slice(0, 4)} />);
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent(/saffron.*from Kashmir/i);
   });
 
   it('leads to the shop with the real number of products', () => {
-    render(<Hero productCount={products.length} />);
+    render(<Hero productCount={products.length} featured={products.slice(0, 4)} />);
     expect(
       screen.getByRole('link', { name: `Shop all ${products.length} products` }),
     ).toHaveAttribute('href', '/shop');
   });
 
   it('gives the hero image real alt text', () => {
-    render(<Hero productCount={products.length} />);
+    render(<Hero productCount={products.length} featured={products.slice(0, 4)} />);
     expect(screen.getByRole('img').getAttribute('alt')!.length).toBeGreaterThan(20);
   });
 });

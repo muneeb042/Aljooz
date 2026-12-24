@@ -12,7 +12,7 @@ export function Container({
 }) {
   const widths = {
     narrow: 'max-w-3xl',
-    default: 'max-w-7xl',
+    default: 'max-w-[1600px]',
     wide: 'max-w-[1600px]',
   } as const;
   return <div className={cn('mx-auto w-full px-5 sm:px-8', widths[size], className)}>{children}</div>;

@@ -3,6 +3,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { articles, getArticle } from '@/content/journal';
 import { articleProducts } from '@/lib/journal';
+import { PageBand } from '@/components/ui/PageBand';
+import { toneFor } from '@/content/tones';
+import { repo } from '@/lib/commerce/local';
 import { Container } from '@/components/ui/Container';
 import { ProductGrid } from '@/components/products/ProductGrid';
 import { formatDate } from '@/lib/utils/format';
@@ -53,33 +56,31 @@ export default async function ArticlePage({ params }: { params: Params }) {
         ]}
       />
 
-      <Container size="narrow" className="py-8 sm:py-12">
-        <nav aria-label="Breadcrumb">
-          <Link href="/journal" className="text-sm text-muted hover:text-ink hover:underline">
-            Guides
-          </Link>
-        </nav>
+      <PageBand
+        title={article.title}
+        tone={toneFor(repo.getProduct(article.imageFrom)?.categoryId ?? '')}
+        above={
+          <nav aria-label="Breadcrumb" className="mb-5">
+            <Link href="/journal" className="font-medium text-ink underline underline-offset-4">
+              Guides
+            </Link>
+          </nav>
+        }
+        description={<time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>}
+      />
 
-        <header className="mt-4">
-          <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
-            {article.title}
-          </h1>
-          <p className="mt-2 text-sm text-muted">
-            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-          </p>
-        </header>
-
+      <Container className="grid gap-x-14 pb-16 pt-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] sm:pb-24">
         <div className="mt-8 max-w-[66ch] space-y-8 text-lg leading-relaxed text-text">
           {article.blocks.map((block, index) => (
             <section key={block.heading ?? `block-${index}`} className="space-y-3">
               {block.heading ? (
-                <h2 className="font-display text-xl text-ink">{block.heading}</h2>
+                <h2 className="font-display text-2xl text-ink">{block.heading}</h2>
               ) : null}
               {block.paragraphs?.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
               {block.list ? (
-                <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">
                   {block.list.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -90,11 +91,11 @@ export default async function ArticlePage({ params }: { params: Params }) {
         </div>
 
         {products.length > 0 ? (
-          <section aria-labelledby="article-products" className="mt-14">
+          <section aria-labelledby="article-products" className="mt-14 lg:mt-8">
             <h2 id="article-products" className="font-display text-2xl text-ink">
               In the shop
             </h2>
-            <ProductGrid products={products} columns={3} className="mt-5" />
+            <ProductGrid products={products} columns={2} className="mt-5" />
           </section>
         ) : null}
       </Container>

@@ -1,37 +1,51 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import type { Product } from '@/lib/commerce/types';
 import { Button } from '@/components/ui/Button';
+import { toneFor } from '@/content/tones';
+import { formatINR } from '@/lib/utils/format';
+import { cn } from '@/lib/utils/cn';
 
-/**
- * The packs themselves on the yellow of their own labels. The picture is a cut
- * of the real pack photographs side by side; it is the page's largest element,
- * so it alone loads with priority.
- */
-export function Hero({ productCount }: { productCount: number }) {
+/** The headline, and the four products it names, each on its own colour. */
+export function Hero({ productCount, featured }: { productCount: number; featured: Product[] }) {
   return (
-    <section className="overflow-hidden bg-gold">
-      <div className="mx-auto grid max-w-7xl items-end gap-8 px-5 pt-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-6 lg:pt-14">
-        <div className="lg:self-center lg:pb-16">
-          <h1 className="font-display text-[2.6rem] leading-[1.02] text-ink sm:text-6xl">
-            Walnuts, saffron, honey and kahwa from Kashmir
-          </h1>
-          <p className="mt-5 max-w-md text-lg text-ink">
+    <section>
+      <div className="mx-auto max-w-[1600px] px-5 pb-7 pt-6 sm:px-8 lg:pb-9 lg:pt-8">
+        <h1 className="poster text-[clamp(3.9rem,11.2vw,10.6rem)] text-ink">
+          Walnuts, saffron, honey and kahwa from Kashmir
+        </h1>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+          <p className="text-lg font-medium text-text sm:text-xl">
             Packed in Chadoora, Budgam. Delivered across India.
           </p>
-          <Button href="/shop" size="lg" className="mt-7">
+          <Button href="/shop" size="lg">
             Shop all {productCount} products
           </Button>
         </div>
-        <Image
-          src="/hero/lineup.webp"
-          alt="AL-JOOZ almond oil, Mamra almonds, saffron, Shahi Kahwa, Black Forest honey and gulkand"
-          width={1600}
-          height={1000}
-          priority
-          fetchPriority="high"
-          sizes="(min-width: 1280px) 720px, (min-width: 1024px) 56vw, 100vw"
-          className="h-auto w-full"
-        />
       </div>
+
+      <ul className="grid grid-cols-2 lg:grid-cols-4">
+        {featured.map((product, index) => (
+          <li key={product.id} className={toneFor(product.categoryId)}>
+            <Link href={`/product/${product.slug}`} className="group block">
+              <span className="relative block aspect-4/5 overflow-hidden">
+                <Image
+                  src={product.images[0].src}
+                  alt={index === 0 ? product.images[0].alt : ''}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  className="object-cover transition-transform duration-500 ease-out-soft group-hover:scale-104"
+                />
+              </span>
+              <span className="flex flex-wrap items-baseline justify-between gap-x-3 px-4 pb-4 font-semibold text-ink sm:px-6 sm:pb-6 sm:text-lg">
+                <span className={cn('underline-offset-4 group-hover:underline')}>{product.name}</span>
+                <span className="tabular-nums">{formatINR(product.variants[0].price)}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

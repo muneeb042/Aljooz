@@ -47,7 +47,7 @@ export function Newsletter() {
           </div>
 
           {status === 'done' ? (
-            <p className="text-sm text-gold-light lg:justify-self-end" role="status">
+            <p className="text-sm text-rose lg:justify-self-end" role="status">
               Thank you — you&apos;re on the list.
             </p>
           ) : (
@@ -69,10 +69,10 @@ export function Newsletter() {
                   placeholder="Email address"
                   aria-invalid={status === 'error' || undefined}
                   aria-describedby={status === 'error' ? 'newsletter-error' : undefined}
-                  className="h-12 w-full border border-paper/25 bg-transparent px-4 text-sm text-paper placeholder:text-paper/40 focus:border-gold focus:outline-none"
+                  className="h-12 w-full border border-paper/25 bg-transparent px-4 text-sm text-paper placeholder:text-paper/40 focus:border-rose focus:outline-none"
                 />
                 {status === 'error' ? (
-                  <p id="newsletter-error" className="mt-2 text-sm text-gold-light">
+                  <p id="newsletter-error" className="mt-2 text-sm text-rose">
                     Please enter a valid email address.
                   </p>
                 ) : null}

@@ -4,7 +4,7 @@
  * Seven products have no AL-JOOZ photography. Rather than leave them on a
  * typographic placeholder, each shows a freely-licensed photograph of the
  * ingredient — sourced from Wikimedia Commons, cropped to the catalogue's 2:3
- * portrait, and stored in `assets/stock/<slug>.jpg`.
+ * portrait or cut out, and stored in `assets/stock/<slug>`.
  *
  * These are NOT pictures of the AL-JOOZ pack, and the site says so: the alt
  * text says it, the product gallery captions it, and /credits lists every one
@@ -20,7 +20,7 @@
  * ------------------------------------------------------------------------- */
 
 export interface ImageCredit {
-  /** Product slug. Must match a file at `assets/stock/<slug>.jpg`. */
+  /** Product slug. Must match a file at `assets/stock/<slug>`. */
   slug: string;
   /** Describes the photograph itself, never the pack it stands in for. */
   alt: string;
@@ -44,7 +44,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Honey_miele.jpg',
-    changes: 'Cropped',
+    changes: 'Cropped, and its colour made a little stronger',
   },
   {
     slug: 'saffron-honey',
@@ -54,7 +54,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'Public domain',
     licenceUrl: '',
     source: 'https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg',
-    changes: 'Background removed and replaced with a plain one',
+    changes: 'Background removed',
   },
   {
     slug: 'kashmiri-shahi-kahwa-sugar-free',
@@ -64,7 +64,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Kashmiri_Kahwa_2.jpg',
-    changes: 'Background removed and replaced with a plain one',
+    changes: 'Background removed',
   },
   {
     slug: 'kashmiri-whole-chilli',
@@ -74,7 +74,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC BY-SA 3.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0',
     source: 'https://commons.wikimedia.org/wiki/File:A_aesthetic_chilly.JPG',
-    changes: 'Cropped',
+    changes: 'Cropped, and its colour made a little stronger',
   },
   {
     slug: 'kashmiri-chilli-powder',
@@ -84,7 +84,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC BY-SA 4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Byadgi_chili_powder.jpg',
-    changes: 'Cropped',
+    changes: 'Cropped, and its colour made a little stronger',
   },
   {
     slug: 'kashmiri-rajma',
@@ -94,7 +94,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC0',
     licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
     source: 'https://commons.wikimedia.org/wiki/File:Red_kidney_beans.jpg',
-    changes: 'Cropped',
+    changes: 'Cropped, and its colour made a little stronger',
   },
   {
     slug: 'rose-water',
@@ -104,7 +104,7 @@ export const imageCredits: ImageCredit[] = [
     licence: 'CC BY 2.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/2.0',
     source: 'https://commons.wikimedia.org/wiki/File:Red_Rose_Petals_(4386388455).jpg',
-    changes: 'Cropped',
+    changes: 'Cropped, and its colour made a little stronger',
   },
 ];
 

@@ -65,7 +65,7 @@ export function CartSummary({
         // only found by a customer who happens to look here.
         <p
           role="status"
-          className="mt-4 rounded-md bg-gold/20 px-3 py-2 text-sm leading-relaxed text-ink"
+          className="mt-4 rounded-md bg-tint px-3 py-2 text-sm leading-relaxed text-ink"
         >
           Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}. Add{' '}
           {formatINR(shortfall)} more to check out.
@@ -73,7 +73,7 @@ export function CartSummary({
       ) : null}
 
       {provisionalPricing ? (
-        <p className="mt-4 rounded-md bg-gold/20 px-3 py-2 text-sm leading-relaxed text-muted">
+        <p className="mt-4 rounded-md bg-tint px-3 py-2 text-sm leading-relaxed text-muted">
           One price here is provisional. AL-JOOZ has not yet confirmed it.
         </p>
       ) : null}

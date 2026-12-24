@@ -18,6 +18,7 @@ import { business, siteUrl } from '@/content/business';
 
 const anek = Anek_Latin({
   subsets: ['latin'],
+  axes: ['wdth'],
   variable: '--font-anek',
   display: 'swap',
 });
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#15120F',
+  themeColor: '#4A0D2B',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

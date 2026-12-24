@@ -1,9 +1,9 @@
 import { cn } from '@/lib/utils/cn';
 
-/** A flat yellow tag, the same yellow as the pack labels. */
+/** A flat tag. */
 export function Badge({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn('inline-block bg-gold px-2 py-0.5 text-sm font-medium text-ink', className)}>
+    <span className={cn('inline-block rounded-full bg-ink px-2.5 py-0.5 text-sm font-semibold text-paper', className)}>
       {children}
     </span>
   );

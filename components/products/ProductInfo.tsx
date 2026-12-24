@@ -25,14 +25,14 @@ export function ProductInfo({ product, className }: { product: Product; classNam
 
   return (
     <div className={cn('flex flex-col', className)}>
-      <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl">{product.name}</h1>
-      <p className="mt-1 text-lg text-muted">
+      <h1 className="poster text-6xl text-ink sm:text-7xl xl:text-8xl">{product.name}</h1>
+      <p className="mt-4 text-lg text-text">
         {product.subtitle}
         {single ? `, ${variant.label}` : null}
       </p>
 
       <div data-testid="product-price" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <span className="text-3xl font-semibold tabular-nums text-ink">
+        <span className="font-display text-4xl tabular-nums text-ink">
           {formatINR(variant.price)}
         </span>
         {variant.compareAtPrice ? (
@@ -45,7 +45,7 @@ export function ProductInfo({ product, className }: { product: Product; classNam
       <p className="mt-1 text-sm text-muted">Inclusive of all taxes</p>
 
       {variant.isDemoPricing ? (
-        <p className="mt-3 rounded-md bg-gold/20 px-3 py-2 text-sm text-ink">
+        <p className="mt-3 rounded-md bg-tint px-3 py-2 text-sm text-ink">
           This price is provisional. AL-JOOZ has not yet confirmed it for this size.
         </p>
       ) : null}
@@ -89,7 +89,7 @@ export function ProductInfo({ product, className }: { product: Product; classNam
       </p>
 
       {product.warning ? (
-        <p role="note" className="mt-5 border-l-4 border-gold bg-paper-deep px-4 py-3 text-ink">
+        <p role="note" className="mt-5 border-l-4 border-accent bg-paper-deep px-4 py-3 text-ink">
           {product.warning}
         </p>
       ) : null}
@@ -99,7 +99,7 @@ export function ProductInfo({ product, className }: { product: Product; classNam
           <p key={paragraph}>{paragraph}</p>
         ))}
         {product.highlights.length > 0 ? (
-          <ul className="list-disc space-y-1 pl-5 marker:text-gold">
+          <ul className="list-disc space-y-1 pl-5 marker:text-accent">
             {product.highlights.map((highlight) => (
               <li key={highlight}>{highlight}</li>
             ))}

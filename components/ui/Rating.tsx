@@ -25,8 +25,8 @@ export function Rating({
           <svg key={star} width={dimension} height={dimension} viewBox="0 0 20 20">
             <defs>
               <linearGradient id={`star-${star}-${Math.round(value * 10)}`}>
-                <stop offset={`${Math.max(0, Math.min(1, value - star + 1)) * 100}%`} stopColor="#ECB22E" />
-                <stop offset="0%" stopColor="#DCD9D3" />
+                <stop offset={`${Math.max(0, Math.min(1, value - star + 1)) * 100}%`} stopColor="#B0144A" />
+                <stop offset="0%" stopColor="#E6D3DA" />
               </linearGradient>
             </defs>
             <path

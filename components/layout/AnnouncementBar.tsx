@@ -19,7 +19,7 @@ export function AnnouncementBar() {
     // navigation and axe reports the content as orphaned.
     <aside
       aria-label="Store notice"
-      className="bg-ink px-5 py-2 text-center text-sm text-paper"
+      className="bg-ink px-5 py-2 text-center text-sm font-medium text-paper"
     >
       Minimum order {formatINR(MINIMUM_ORDER_VALUE)}. {formatINR(DELIVERY_CHARGE)} delivery across India.
       {IS_DEMO_STORE

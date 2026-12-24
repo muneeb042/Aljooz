@@ -46,9 +46,9 @@ export function CartView() {
 
   if (view.length === 0) {
     return (
-      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
+      <div className="bg-rose px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">Your cart is empty</h2>
-        {notice ? <p className="mx-auto mt-3 max-w-md text-sm text-muted">{notice}</p> : null}
+        {notice ? <p className="mx-auto mt-3 max-w-md text-sm text-ink">{notice}</p> : null}
         <Button href="/shop" size="lg" className="mt-7">
           Continue shopping
         </Button>

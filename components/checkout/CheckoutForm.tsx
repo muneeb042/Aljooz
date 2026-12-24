@@ -173,9 +173,9 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
   if (view.length === 0) {
     return (
-      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
+      <div className="bg-rose px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">There is nothing to check out</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink">
           Your cart is empty. Add something from the range and it will appear here.
         </p>
         <Button href="/shop" size="lg" className="mt-7">
@@ -191,11 +191,11 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
   if (!meetsMinimumOrder(totals)) {
     const shortfall = amountToMinimumOrder(totals.subtotal - totals.discount);
     return (
-      <div className="rounded-md bg-paper-deep px-6 py-20 text-center">
+      <div className="bg-rose px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">
           Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}
         </h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink">
           {shortfall === null
             ? 'Your cart is below the minimum for checkout.'
             : `Your cart comes to ${formatINR(totals.subtotal - totals.discount)}. Add ${formatINR(shortfall)} more and you can place the order.`}

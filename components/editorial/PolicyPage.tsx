@@ -42,7 +42,7 @@ export function PolicyPage({
       </p>
 
       {provisional ? (
-        <div role="note" className="mt-6 rounded-md bg-gold/20 px-5 py-4">
+        <div role="note" className="mt-6 rounded-md bg-tint px-5 py-4">
           <p className="font-semibold text-ink">Draft policy</p>
           <p className="mt-1 text-text">
             A lawyer has not reviewed this page yet, and it may not match AL-JOOZ&apos;s final terms.
@@ -54,13 +54,13 @@ export function PolicyPage({
       <div className="mt-10 space-y-9">
         {sections.map((section) => (
           <section key={section.heading}>
-            <h2 className="font-display text-xl text-ink">{section.heading}</h2>
+            <h2 className="font-display text-2xl text-ink">{section.heading}</h2>
             <div className="mt-3 space-y-3 text-text">
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
               {section.list ? (
-                <ul className="list-disc space-y-1.5 pl-5 marker:text-gold">
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-accent">
                   {section.list.map((item) => (
                     <li key={item}>{item}</li>
                   ))}

@@ -16,13 +16,13 @@ export function SectionHeading({
     <div className={cn(Heading === 'h1' && 'mb-8', className)}>
       <Heading
         className={cn(
-          'font-display leading-[1.1] text-ink',
-          Heading === 'h1' ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl',
+          'poster text-ink',
+          Heading === 'h1' ? 'text-6xl sm:text-8xl' : 'text-5xl sm:text-7xl',
         )}
       >
         {title}
       </Heading>
-      {description ? <p className="mt-2 max-w-2xl text-muted">{description}</p> : null}
+      {description ? <p className="mt-4 max-w-2xl text-muted">{description}</p> : null}
     </div>
   );
 }

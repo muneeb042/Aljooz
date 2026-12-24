@@ -16,7 +16,7 @@ export function CategoryRail({
   className?: string;
 }) {
   const pill =
-    'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-md border px-3.5 text-sm transition-colors';
+    'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border-2 px-4 text-sm font-semibold transition-colors';
 
   return (
     // Scrolls sideways on a phone, where ten pills will never fit; wraps from
@@ -30,7 +30,7 @@ export function CategoryRail({
             className={cn(
               pill,
               activeSlug
-                ? 'border-line text-muted hover:border-ink hover:text-ink'
+                ? 'border-ink/20 text-ink hover:border-ink'
                 : 'border-ink bg-ink text-paper',
             )}
           >
@@ -48,7 +48,7 @@ export function CategoryRail({
                   pill,
                   active
                     ? 'border-ink bg-ink text-paper'
-                    : 'border-line text-muted hover:border-ink hover:text-ink',
+                    : 'border-ink/20 text-ink hover:border-ink',
                 )}
               >
                 {category.name}

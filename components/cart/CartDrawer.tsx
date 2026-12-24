@@ -69,7 +69,7 @@ export function CartDrawer() {
           {shortfall !== null ? (
             <p
               role="status"
-              className="mb-2 rounded-md bg-gold/20 px-3 py-2 text-sm text-ink"
+              className="mb-2 rounded-md bg-tint px-3 py-2 text-sm text-ink"
             >
               Minimum order value is {formatINR(MINIMUM_ORDER_VALUE)}. Add {formatINR(shortfall)}{' '}
               more to check out.
@@ -77,7 +77,7 @@ export function CartDrawer() {
           ) : null}
 
           {provisionalPricing ? (
-            <p className="mb-2 rounded-md bg-gold/20 px-3 py-2 text-sm text-muted">
+            <p className="mb-2 rounded-md bg-tint px-3 py-2 text-sm text-muted">
               One price is provisional. AL-JOOZ has not yet confirmed it.
             </p>
           ) : null}

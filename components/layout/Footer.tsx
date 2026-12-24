@@ -24,7 +24,7 @@ const linkClass = 'underline-offset-4 hover:underline';
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="mb-3 font-semibold text-gold">{title}</h2>
+      <h2 className="mb-3 font-semibold text-rose">{title}</h2>
       <ul className="space-y-2">
         {links.map((link) => (
           <li key={link.href}>
@@ -47,10 +47,10 @@ export function Footer({ categories }: { categories: Category[] }) {
       {/* Read when the site is built: set it on the host, then deploy again. */}
       {process.env.NEWSLETTER_ENDPOINT ? <Newsletter /> : null}
 
-      <Container className="py-12">
+      <Container className="py-14 lg:py-20">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1.6fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            <p className="text-2xl font-bold tracking-[0.02em]">AL-JOOZ</p>
+            <p className="poster text-7xl text-rose">AL-JOOZ</p>
             <address className="mt-3 not-italic leading-relaxed">
               {address.line1}, {address.line2}
               <br />
@@ -83,7 +83,7 @@ export function Footer({ categories }: { categories: Category[] }) {
           </div>
 
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="mb-3 font-semibold text-gold">Shop</h2>
+            <h2 className="mb-3 font-semibold text-rose">Shop</h2>
             <ul className="columns-2 gap-x-6 space-y-2">
               {shopLinks.map((link) => (
                 <li key={link.href}>

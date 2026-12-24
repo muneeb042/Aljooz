@@ -18,7 +18,7 @@ export function DemoModeNotice({
   return (
     <div
       role="note"
-      className={cn('rounded-md bg-gold/20 px-5 py-4', className)}
+      className={cn('rounded-md bg-tint px-5 py-4', className)}
     >
       <p className="font-semibold text-ink">Demo mode</p>
       <p className="mt-1 text-text">

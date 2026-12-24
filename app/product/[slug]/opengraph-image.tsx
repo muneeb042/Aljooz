@@ -44,7 +44,7 @@ export default async function ProductOpengraphImage({
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#15120F',
+          backgroundColor: '#4A0D2B',
           color: '#FFFFFF',
           fontFamily: 'Geist, sans-serif',
         }}
@@ -62,7 +62,7 @@ export default async function ProductOpengraphImage({
             style={{
               display: 'flex',
               fontSize: 28,
-              color: '#ECB22E',
+              color: '#FFB3C6',
             }}
           >
             {business.name}
@@ -87,7 +87,7 @@ export default async function ProductOpengraphImage({
               marginTop: 28,
               width: 96,
               height: 1,
-              backgroundColor: '#ECB22E',
+              backgroundColor: '#FFB3C6',
             }}
           />
 

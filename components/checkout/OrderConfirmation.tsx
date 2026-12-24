@@ -161,9 +161,9 @@ function Loading() {
 
 function NoOrder() {
   return (
-    <div className="mx-auto max-w-xl rounded-md bg-paper-deep px-6 py-20 text-center">
+    <div className="mx-auto max-w-xl bg-rose px-6 py-20 text-center">
       <h1 className="font-display text-2xl text-ink">We can&apos;t find that order</h1>
-      <p className="mx-auto mt-3 text-sm leading-relaxed text-muted">
+      <p className="mx-auto mt-3 text-sm leading-relaxed text-ink">
         Order details are held only in the browser tab that placed the order, so a new tab or a
         cleared session will not have them. If you need help with an order, contact us.
       </p>

@@ -3,9 +3,9 @@
  *
  * Reads two committed folders and writes what the site serves:
  *
- *   assets/studio/<slug>/<n>.jpg   AL-JOOZ's own packs, each cut out of its
- *                                  original photograph and set on one plain
- *                                  ground. The pack itself is not retouched.
+ *   assets/studio/<slug>/<n>.webp  AL-JOOZ's own packs, each cut out of its
+ *                                  original photograph and left on a
+ *                                  transparent ground. The pack is not recoloured.
  *   assets/stock/<slug>.jpg        Freely-licensed ingredient photographs for
  *                                  products with no pack photography. Each needs
  *                                  a row in content/image-credits.ts.
@@ -36,8 +36,9 @@ const MANIFEST = path.join(ROOT, 'content', 'image-manifest.json');
 const MAX_WIDTH = 1200;
 /** Height of a social card, and so of the photo column inside it. */
 const OG_SIZE = 630;
-/** The ground the studio photographs are set on, and --color-paper-deep. */
-const GROUND = '#f3f2ef';
+/** What the social cards set the cut-out packs on: --color-rose. */
+const GROUND = '#ffb3c6';
+const GRADE = { brightness: 1.04, saturation: 1.12 };
 
 const isImage = (file) => /\.(jpe?g|png|webp)$/i.test(file);
 const listImages = async (dir) => (await readdir(dir)).filter(isImage).sort();
@@ -51,6 +52,8 @@ async function writeSocialCrop(input, outDir, index, whole) {
   await input
     .clone()
     .resize({ width: OG_SIZE, height: OG_SIZE, fit: whole ? 'contain' : 'cover', background: GROUND })
+    
+    .flatten({ background: GROUND })
     .jpeg({ quality: 82, mozjpeg: true })
     .toFile(path.join(outDir, `og-${index}.jpg`));
 }
@@ -62,7 +65,9 @@ async function processProduct(slug, files, { stock }) {
 
   const images = [];
   for (const [index, file] of files.entries()) {
-    const input = sharp(file).rotate();
+    let input = sharp(file).rotate();
+    // Ingredient photographs share one grade. Packs are never recoloured.
+    if (stock && !(await input.metadata()).hasAlpha) input = input.modulate(GRADE);
     const { data, info } = await input
       .clone()
       .resize({ width: MAX_WIDTH, withoutEnlargement: true })

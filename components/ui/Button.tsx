@@ -6,13 +6,13 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'onDark';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium ' +
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold ' +
   'transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-45 ' +
   'whitespace-nowrap select-none';
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'bg-ink text-paper hover:bg-ink-soft',
-  secondary: 'border border-ink text-ink hover:bg-ink hover:text-paper',
+  secondary: 'border-2 border-ink text-ink hover:bg-ink hover:text-paper',
   ghost: 'text-ink underline-offset-4 hover:underline',
   onDark: 'border border-paper/40 text-paper hover:bg-paper hover:text-ink',
 };

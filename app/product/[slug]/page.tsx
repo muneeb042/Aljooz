@@ -8,6 +8,8 @@ import { ProductInfo } from '@/components/products/ProductInfo';
 import { ProductDetails } from '@/components/products/ProductDetails';
 import { ReviewSection } from '@/components/products/ReviewSection';
 import { RelatedProducts } from '@/components/products/RelatedProducts';
+import { toneFor } from '@/content/tones';
+import { cn } from '@/lib/utils/cn';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema, productSchema } from '@/lib/seo/schema';
@@ -61,11 +63,12 @@ export default async function ProductPage({ params }: { params: Params }) {
     <>
       <JsonLd data={[productSchema(product, reviewSummary), breadcrumbSchema(trail)]} />
 
-      <Container className="py-6 sm:py-10">
+      <div className={cn('grid lg:grid-cols-2', toneFor(product.categoryId))}>
+      <div className="px-5 pt-5 sm:px-8 lg:col-start-1 lg:row-start-1">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-ink">
             <li>
-              <Link href="/shop" className="hover:text-ink hover:underline">
+              <Link href="/shop" className="underline-offset-4 hover:underline">
                 Shop
               </Link>
             </li>
@@ -75,7 +78,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <li>
                   <Link
                     href={`/shop/${category.slug}`}
-                    className="hover:text-ink hover:underline"
+                    className="underline-offset-4 hover:underline"
                   >
                     {category.name}
                   </Link>
@@ -89,15 +92,17 @@ export default async function ProductPage({ params }: { params: Params }) {
           </ol>
         </nav>
 
-        <div className="mt-5 grid gap-8 lg:grid-cols-2 lg:items-start lg:gap-14">
-          <div className="lg:sticky lg:top-24">
-            <ProductGallery images={product.images} />
-          </div>
-          <ProductInfo product={product} />
-        </div>
-      </Container>
+      </div>
+      <div className="lg:col-start-1 lg:row-start-1 lg:pt-16">
+        <ProductGallery images={product.images} tone={toneFor(product.categoryId)} />
+      </div>
+      <ProductInfo
+        product={product}
+        className="bg-paper px-5 pb-10 pt-7 sm:px-8 lg:col-start-2 lg:row-start-1 lg:px-14 lg:py-14"
+      />
+      </div>
 
-      <Container className="pb-16 sm:pb-20">
+      <Container size="wide" className="py-14 sm:py-20">
         <ProductDetails product={product} />
       </Container>
 
@@ -107,7 +112,7 @@ export default async function ProductPage({ params }: { params: Params }) {
         </Container>
       ) : null}
 
-      <Container className="pb-20 sm:pb-24">
+      <Container size="wide" className="pb-20 sm:pb-24">
         <RelatedProducts products={related} />
       </Container>
     </>

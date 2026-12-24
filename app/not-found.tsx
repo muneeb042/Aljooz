@@ -16,12 +16,13 @@ export const metadata: Metadata = buildMetadata({
 /** A dead end is where a visitor most needs somewhere to go. */
 export default function NotFound() {
   return (
-    <Container size="narrow" className="py-16 text-center sm:py-24">
-      <h1 className="font-display text-3xl text-ink sm:text-4xl">
+    <div className="bg-apricot">
+    <Container className="py-16 text-center sm:py-28">
+      <h1 className="poster text-6xl text-ink sm:text-8xl">
         We could not find that page
       </h1>
 
-      <p className="mt-3 text-muted">It may have moved, or the link may be mistyped.</p>
+      <p className="mt-5 text-lg font-medium text-ink">It may have moved, or the link may be mistyped.</p>
 
       <div className="mt-7 flex flex-wrap justify-center gap-3">
         <Button href="/shop" size="lg">
@@ -38,7 +39,7 @@ export default function NotFound() {
             <li key={category.id}>
               <Link
                 href={`/shop/${category.slug}`}
-                className="text-ink underline underline-offset-4 hover:text-accent"
+                className="text-ink underline underline-offset-4"
               >
                 {category.name}
               </Link>
@@ -47,5 +48,6 @@ export default function NotFound() {
         </ul>
       </nav>
     </Container>
+    </div>
   );
 }

@@ -18,9 +18,12 @@ import { cn } from '@/lib/utils/cn';
  */
 export function ProductGallery({
   images,
+  tone = 'bg-paper-deep',
   className,
 }: {
   images: ProductImage[];
+  /** The ground the packs stand on. */
+  tone?: string;
   className?: string;
 }) {
   const [active, setActive] = useState(0);
@@ -49,7 +52,7 @@ export function ProductGallery({
   const landscape = isLandscape(images[0]);
 
   return (
-    <div className={cn('lg:flex lg:gap-5', className)}>
+    <div className={cn('lg:flex lg:gap-5 lg:px-8 lg:pb-10', className)}>
       {many ? (
         <div className="no-scrollbar hidden shrink-0 gap-3 lg:flex lg:max-h-[36rem] lg:flex-col lg:overflow-y-auto">
           {images.map((image, index) => (
@@ -60,9 +63,10 @@ export function ProductGallery({
               aria-current={index === active ? 'true' : undefined}
               aria-label={`Show photograph ${index + 1} of ${images.length}`}
               className={cn(
-                'relative shrink-0 overflow-hidden rounded-md border bg-paper-deep transition-colors',
+                'relative shrink-0 overflow-hidden border transition-colors',
+                tone,
                 landscape ? 'h-14 w-20' : 'h-20 w-16',
-                index === active ? 'border-ink' : 'border-line hover:border-muted',
+                index === active ? 'border-2 border-ink' : 'border-ink/25 hover:border-ink',
               )}
             >
               <Image
@@ -89,7 +93,8 @@ export function ProductGallery({
           role={many ? 'group' : undefined}
           aria-label={many ? `Product photographs, ${images.length} in total` : undefined}
           className={cn(
-            'no-scrollbar relative flex overflow-x-auto rounded-md bg-paper-deep',
+            'no-scrollbar relative flex overflow-x-auto',
+            tone,
             'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink',
             many && 'snap-x snap-mandatory',
           )}
@@ -99,7 +104,7 @@ export function ProductGallery({
               key={image.src}
               className={cn(
                 'relative w-full shrink-0 snap-center',
-                landscape ? 'aspect-3/2' : 'aspect-4/5',
+                landscape ? 'aspect-3/2' : 'aspect-square lg:aspect-4/5 lg:max-h-[46rem] lg:w-full',
               )}
             >
               <Image
@@ -117,13 +122,13 @@ export function ProductGallery({
         </div>
 
         {images[0]?.isPlaceholder ? (
-          <p className="mt-3 text-sm text-muted">
+          <p className="px-5 py-3 text-sm text-ink lg:px-0">
             Photograph to follow.
           </p>
         ) : null}
 
         {images[0]?.isStock ? (
-          <p className="mt-3 text-sm text-muted">
+          <p className="px-5 py-3 text-sm text-ink lg:px-0">
             This photograph shows the ingredient, not the AL-JOOZ pack.{' '}
             <Link href="/credits" className="underline underline-offset-4 hover:text-ink">
               Image credit
@@ -133,7 +138,7 @@ export function ProductGallery({
         ) : null}
 
         {many ? (
-          <div className="mt-4 flex justify-center gap-2 lg:hidden">
+          <div className="flex justify-center gap-2 pb-3 lg:hidden">
             {images.map((image, index) => (
               <button
                 key={image.src}
@@ -146,7 +151,7 @@ export function ProductGallery({
                 <span
                   className={cn(
                     'block h-1.5 w-1.5 rounded-full transition-colors',
-                    index === active ? 'bg-ink' : 'bg-line',
+                    index === active ? 'bg-ink' : 'bg-ink/30',
                   )}
                 />
               </button>

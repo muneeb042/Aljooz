@@ -110,11 +110,12 @@ describe('palette contrast', () => {
     expect(contrast(token('accent'), paper)).toBeGreaterThanOrEqual(4.5);
     expect(contrast(token('accent'), token('paper-deep'))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(token('muted'), token('paper-deep'))).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(ink, token('gold'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(token('muted'), token('tint'))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('keeps yellow as a block of colour, never as text on white', () => {
-    // If this ever passes 4.5 the palette changed and the rule can relax.
-    expect(contrast(token('gold'), paper)).toBeLessThan(4.5);
+  it('reads berry text on every category colour', () => {
+    for (const tone of ['pistachio', 'lilac', 'apricot', 'rose', 'tomato', 'sky']) {
+      expect(contrast(ink, token(tone)), tone).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

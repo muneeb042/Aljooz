@@ -18,8 +18,8 @@ export function RelatedProducts({
 
   return (
     <section aria-label="You may also like" className={cn(className)}>
-      <h2 className="font-display text-2xl text-ink sm:text-3xl">You may also like</h2>
-      <ProductGrid products={products} columns={4} className="mt-6" />
+      <h2 className="poster text-5xl text-ink sm:text-7xl">You may also like</h2>
+      <ProductGrid products={products} columns={4} className="mt-8" />
     </section>
   );
 }

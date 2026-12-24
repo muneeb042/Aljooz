@@ -11,7 +11,7 @@ export function ProductDetails({ product, className }: { product: Product; class
     rows.push({
       title: 'How to use',
       content: (
-        <ul className="list-disc space-y-1 pl-5 marker:text-gold">
+        <ul className="list-disc space-y-1 pl-5 marker:text-accent">
           {product.howToUse.map((step) => (
             <li key={step}>{step}</li>
           ))}
@@ -61,7 +61,7 @@ export function ProductDetails({ product, className }: { product: Product; class
       <div className="divide-y divide-line border-y border-line">
         {rows.map((row) => (
           <div key={row.title} className="grid gap-2 py-5 sm:grid-cols-[14rem_1fr] sm:gap-8">
-            <h2 className="font-display text-lg text-ink">{row.title}</h2>
+            <h2 className="font-display text-2xl leading-tight text-ink">{row.title}</h2>
             <div className="max-w-2xl text-text">{row.content}</div>
           </div>
         ))}

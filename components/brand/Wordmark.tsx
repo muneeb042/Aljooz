@@ -6,7 +6,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <Link
       href="/"
-      className={cn('text-2xl font-bold leading-none tracking-[0.02em] text-ink', className)}
+      className={cn('poster text-[2.1rem] text-ink', className)}
       aria-label={`${business.name} home`}
     >
       AL-JOOZ

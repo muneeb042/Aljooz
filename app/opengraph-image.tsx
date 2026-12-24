@@ -19,7 +19,7 @@ export const contentType = 'image/png';
 export default async function OpengraphImage() {
   // Satori cannot decode WebP, so the picture is converted here at build time.
   const source = await readFile(path.join(process.cwd(), 'public', 'hero', 'lineup.webp'));
-  const packs = await sharp(source).resize({ width: 800 }).flatten({ background: '#ECB22E' }).jpeg({ quality: 88 }).toBuffer();
+  const packs = await sharp(source).resize({ width: 800 }).flatten({ background: '#FFB3C6' }).jpeg({ quality: 88 }).toBuffer();
 
   return new ImageResponse(
     (
@@ -29,8 +29,8 @@ export default async function OpengraphImage() {
           height: '100%',
           display: 'flex',
           alignItems: 'center',
-          backgroundColor: '#ECB22E',
-          color: '#15120F',
+          backgroundColor: '#FFB3C6',
+          color: '#4A0D2B',
           fontFamily: 'Geist, sans-serif',
         }}
       >

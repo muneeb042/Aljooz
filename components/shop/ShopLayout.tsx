@@ -114,9 +114,9 @@ export function ShopLayout({
 
 function NoResults({ onClear }: { onClear: () => void }) {
   return (
-    <div className="rounded-md bg-paper-deep px-6 py-16 text-center">
+    <div className="bg-rose px-6 py-16 text-center">
       <h2 className="font-display text-2xl text-ink">Nothing matches those filters</h2>
-      <p className="mt-2 text-muted">Try a wider price range, or clear a filter.</p>
+      <p className="mt-2 text-ink">Try a wider price range, or clear a filter.</p>
       <Button variant="secondary" size="md" onClick={onClear} className="mt-6">
         Clear all filters
       </Button>

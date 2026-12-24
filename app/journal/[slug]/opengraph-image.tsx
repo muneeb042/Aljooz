@@ -38,7 +38,7 @@ export default async function ArticleOpengraphImage({
           width: '100%',
           height: '100%',
           display: 'flex',
-          backgroundColor: '#15120F',
+          backgroundColor: '#4A0D2B',
           color: '#FFFFFF',
           fontFamily: 'Geist, sans-serif',
         }}
@@ -56,7 +56,7 @@ export default async function ArticleOpengraphImage({
             style={{
               display: 'flex',
               fontSize: 26,
-              color: '#ECB22E',
+              color: '#FFB3C6',
             }}
           >
             {business.name} guides
@@ -80,7 +80,7 @@ export default async function ArticleOpengraphImage({
               marginTop: 26,
               width: 96,
               height: 1,
-              backgroundColor: '#ECB22E',
+              backgroundColor: '#FFB3C6',
             }}
           />
 

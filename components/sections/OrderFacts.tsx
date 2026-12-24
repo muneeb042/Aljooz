@@ -23,13 +23,13 @@ export function OrderFacts() {
   ];
 
   return (
-    <section aria-label="Before you order" className="border-t border-line bg-paper-deep py-10">
-      <Container>
+    <section aria-label="Before you order" className="bg-paper py-12 sm:py-16">
+      <Container size="wide">
         <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-muted">{fact.label}</dt>
-              <dd className="mt-0.5 text-lg font-semibold text-ink">{fact.value}</dd>
+              <dd className="font-display mt-0.5 text-2xl leading-tight text-ink">{fact.value}</dd>
             </div>
           ))}
         </dl>

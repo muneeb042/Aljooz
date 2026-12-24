@@ -54,14 +54,14 @@ export default function AboutPage() {
         </div>
 
         {photo ? (
-          <div className="relative aspect-4/3 overflow-hidden rounded-md bg-paper-deep">
+          <div className="relative aspect-4/3 overflow-hidden bg-lilac">
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
               priority
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover object-[50%_72%]"
+              className="object-cover"
             />
           </div>
         ) : null}
@@ -70,8 +70,8 @@ export default function AboutPage() {
       <div className="mt-14 divide-y divide-line border-y border-line">
         {FACTS.map((fact) => (
           <section key={fact.title} className="grid gap-2 py-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-            <h2 className="font-display text-xl text-ink">{fact.title}</h2>
-            <p className="max-w-2xl text-text">{fact.body}</p>
+            <h2 className="font-display text-2xl leading-tight text-ink">{fact.title}</h2>
+            <p className="max-w-2xl text-lg text-text">{fact.body}</p>
           </section>
         ))}
       </div>

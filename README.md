@@ -89,14 +89,14 @@ Three committed folders:
 | Folder | What it holds |
 | --- | --- |
 | `assets/originals/<slug>/` | The photographs as supplied. Nothing reads it; it is there so any edit can be undone. |
-| `assets/studio/<slug>/<n>.jpg` | Each pack cut out of its original and set on one plain ground, `#f3f2ef`. The pack itself is not retouched. |
-| `assets/stock/<slug>.jpg` | Freely licensed ingredient photographs for the seven products with no pack photograph, credited in `content/image-credits.ts`. |
+| `assets/studio/<slug>/<n>.webp` | Each pack cut out of its original on a transparent 4:5 frame, with a soft shadow. The page supplies the colour behind it. The pack itself is not recoloured. |
+| `assets/stock/<slug>` | Freely licensed ingredient photographs for the seven products with no pack photograph, credited in `content/image-credits.ts`. |
 
 `npm run images` turns them into one WebP per photograph in `public/products`, named by a hash
 of its content, plus a JPEG for social cards and `content/image-manifest.json`. Next.js makes
 the sizes and the AVIF versions on request.
 
-To give a product new photographs, put 4:5 JPEGs in `assets/studio/<slug>/`, one line for each
+To give a product new photographs, put transparent 4:5 WebP files in `assets/studio/<slug>/`, one line for each
 in that product's `imageAlts`, delete its stock file and credit if it had one, and run
 `npm run images`.
 
@@ -206,8 +206,9 @@ npm run check:keyboard
 a box are switched off there — jsdom computes no layout — and checked by `check:a11y`
 instead.
 
-One palette rule: **yellow (`--color-gold`) is a block of colour, never text on white**, where it
-fails AA. Black text sits on it; links use `--color-accent`.
+One palette rule: **the six category colours are grounds, never text**. Berry (`--color-ink`) is the
+only text colour on them; links on white use `--color-accent`. `content/tones.ts` says which
+category stands on which colour.
 
 ---
 

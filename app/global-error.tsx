@@ -24,15 +24,15 @@ export default function GlobalError({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#15120F',
-          color: '#F7F4EE',
+          backgroundColor: '#4A0D2B',
+          color: '#FFFFFF',
           fontFamily: 'system-ui, sans-serif',
           textAlign: 'center',
           padding: '2rem',
         }}
       >
         <main>
-          <p style={{ fontWeight: 700, fontSize: '1.25rem', color: '#ECB22E' }}>AL-JOOZ</p>
+          <p style={{ fontWeight: 700, fontSize: '1.25rem', color: '#FFB3C6' }}>AL-JOOZ</p>
           <h1 style={{ fontSize: '1.75rem', fontWeight: 600, margin: '1.25rem 0 0' }}>
             The site failed to load
           </h1>
@@ -47,7 +47,7 @@ export default function GlobalError({
               padding: '0.9rem 2rem',
               border: '1px solid rgba(247,244,238,0.4)',
               background: 'transparent',
-              color: '#F7F4EE',
+              color: '#FFFFFF',
               font: 'inherit',
               cursor: 'pointer',
             }}

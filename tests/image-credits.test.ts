@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 
@@ -9,7 +8,7 @@ import manifest from '@/content/image-manifest.json';
 
 const STOCK_DIR = path.join(process.cwd(), 'assets', 'stock');
 const stockSlugs = readdirSync(STOCK_DIR)
-  .filter((file) => /\.(jpe?g|png)$/i.test(file))
+  .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
   .map((file) => file.replace(/\.[^.]+$/, ''))
   .sort();
 
@@ -49,7 +48,7 @@ describe('stock image credits', () => {
   it('points every credit at a real product with a real file and manifest entry', () => {
     for (const credit of imageCredits) {
       expect(products.some((product) => product.slug === credit.slug), credit.slug).toBe(true);
-      expect(existsSync(path.join(STOCK_DIR, `${credit.slug}.jpg`)), credit.slug).toBe(true);
+      expect(stockSlugs, credit.slug).toContain(credit.slug);
       expect(Object.keys(manifest), credit.slug).toContain(credit.slug);
     }
   });

@@ -72,7 +72,7 @@ describe('homepage', () => {
   it('has no axe violations', async () => {
     const { container } = renderPage(
       <>
-        <Hero productCount={products.length} />
+        <Hero productCount={products.length} featured={products.slice(0, 4)} />
         <OrderFacts />
         <FeaturedCategories categories={categories} products={products} />
         <Bestsellers products={repo.getBestsellers().slice(0, 4)} />

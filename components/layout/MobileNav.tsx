@@ -72,7 +72,7 @@ export function MobileNav() {
                 {item.label}
                 {item.icon === 'cart' && hydrated && totals.itemCount > 0 ? (
                   <span
-                    className="absolute right-[22%] top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-xs font-semibold text-ink"
+                    className="absolute right-[22%] top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-xs font-semibold text-paper"
                     aria-hidden="true"
                   >
                     {totals.itemCount}
