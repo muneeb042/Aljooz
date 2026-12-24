@@ -1,766 +1,288 @@
 {
   "almond-oil": [
     {
-      "src": "/products/almond-oil/0-1024.webp",
-      "srcAvif": "/products/almond-oil/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoAlvxW+I6IXYGxJHp7gAPzGj0zidvCvXVKs8ZqJTwIELr5cQYMsCAzAMgy3xFqm80Vk5/qDwhIaDMcgJHhx3Yl5gJ73vgWX7cykd8QfmkzUiKeL3O9CgTqxEpFwe1aXJFcfvu3Nuls3jrbT6rM0bT6k4sX/c40l/0ZG0udXg+appzJZLoAAAA=="
-    },
-    {
-      "src": "/products/almond-oil/1-1024.webp",
-      "srcAvif": "/products/almond-oil/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoAlxRedcnspi2IuVDqWAPzGBEf1zsQDsFHXPVt49O6uWjnlZHO2pLY93WCtny+TrqxS72suz9tg3bSvzRxpOuoWf990ugja2oHlVRySGpPT9LIu+vlA2qhKxxkxbLhO+0G+L6333Vh2NR99haSWYDDnvOLEieZ0cZ9PWNM3tjv+IWN+covP6GkamLAAAA=="
-    },
-    {
-      "src": "/products/almond-oil/2-1024.webp",
-      "srcAvif": "/products/almond-oil/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdAYxixXIuwu2XgAFQAPzG7yZsYIDd94ntmm62uP8DtMlUGePbzKE2p0g7mPKu3aJaN+GbOHM4FCI0uLjfuatwfVzd+/Awd7Txw8UxKqMXetFwVs/0KzjNTmUVrvUgzXAsqm9jHgCCcQeM4nzc+K/x+rL3egNRcFtO4O2nI5+o32JWkUpRAAA="
+      "src": "/products/almond-oil/0-89a7adfa.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYwAAXBusB2Pd9iiGdMAA/u/DBN8bslqYd0bUMQPC/CILAi9tWcn1v2bSCyLD65VkKKdXvuRLUeNH8/opKEGxwi9ThYAA"
     }
   ],
   "apricot-oil": [
     {
-      "src": "/products/apricot-oil/0-1024.webp",
-      "srcAvif": "/products/apricot-oil/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAADwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC7MoMYGWVkR4LJ6URSL/1SrP4xITAA+3PpZ1EB3em/Yjnh4QUMLT+H2hhyXYs1J1IPxbxOj0I9/PNl9JYiA4SCKUUugajG2z2+WwjB2kLT7ulvwfJlpqTTssQvuuow2IrGHQP8tZdYuxJuEQajsf2qY9KFd5PbsZPgOj4SWzEV4BUwjuKq9XUooCi2iwFgc0jAePyHPcTEmqoMxJJ4mR/09w0zpix0VF1KExiGiQAA"
-    },
-    {
-      "src": "/products/apricot-oil/1-1024.webp",
-      "srcAvif": "/products/apricot-oil/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC7MoAluQ7s13uzc/GAAPt1T7GH4XiudVT+FBMyZxXh6tYpPgxwlt22EPxYg4WEfnQI9k3kGLRnhzCN4ZAYwdd/0R3OvFx89ymH2HHfl4OkCIZfPfORoKcbW42yIL78hLgKUzt3Z2EVO09kNJwc88qYFIVcIORsw8LoWxf4gVupEKHi3iEipDBqjjWLcpSy1UGKuncOPZ5ZdAA="
-    },
-    {
-      "src": "/products/apricot-oil/2-1024.webp",
-      "srcAvif": "/products/apricot-oil/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaAB3Ac5nvHiNAEe0inWBGBIFO5+EkAAA+3Swg2NALLm9ue7GHDcR3qaBzl8+aD7szOwRBOK0ToCeYnWRNDCS+J5QnZsz+34BpxzF5E7BQ9zdBMv4YTSpi67pP5PsW1oREGwbAeo0Hfy53vDqYWThNxeuBedeEXkQLEIU3xZ4TFwnwO2hHDCjBItxfLOEgd36fvGmvL8LDsg2uMe+AIOkOpScAAAA"
+      "src": "/products/apricot-oil/0-aac468d9.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoQABQAPu1iqU2ppaQiMAgBMB2JQBfnBDwADusgcTxegAD+77X7swO4TCFNjyNKh9fbLliIwop0E3Wa1tYMFW+GCI05a11swMGUM4tKEcLBIMfOYJ/1h1aO2ROxKt0N0/vVeGAA"
     }
   ],
   "black-forest-honey-500g": [
     {
-      "src": "/products/black-forest-honey-500g/0-1024.webp",
-      "srcAvif": "/products/black-forest-honey-500g/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZgC7AywTmYfrkAW+Ba9eolAA/tJTcmtc6TMRLmRmn34iMadQIzjd/XxdkbvTokqY1tOTxLkj7JqPCSs0mkwEMwn24xIsbqlinYZ8YhMOBaeWUo3SBj9aG74AEdlaB67e3pewlDZyJrq/382PQAtPH1kSo1XSKjBf8ORuwNDyXx4LF/m3sMJo/haPe/eGBDxMngVY3Hi3iBX0yc7Q2QZsCm/MhmEE0QFtYhAA"
+      "src": "/products/black-forest-honey-500g/0-4e0f9db9.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgBDv71opoW+LGeE54AP7vtex9s1Y4475WawueM5ZF28nfpvodPXL1tcVhIc330RH8G/Lb4LOfNaubTrycwDg3tiWJQdL4szm+V26sWcypKZI4xARkQPQgnZeGPXAAAA=="
     },
     {
-      "src": "/products/black-forest-honey-500g/1-1024.webp",
-      "srcAvif": "/products/black-forest-honey-500g/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwCdACGWIQ0nQlFCFu1OoAD+8dCVmNnvxFyNKu7/a7stVjBLPmYlot6h/QQwa27MpG0tZLtxgX1RV1QvimN8hNtyU6pfwa8VfAdOyuKy1QxSgZc6wqli0/EgP0U9Md130w9BuWZkGi2TRPHKX7id44xc4IfSy2NkGA4wkGccGy3IAAA="
+      "src": "/products/black-forest-honey-500g/1-894cb88c.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZQC7ACHf35BNDuSmJa7AAP7vtf3bbFHobNZdfE6Q+S97rtkBfjpjnL/ZdT60KLS1/xrUXf3iEc66Cjgl5ivZ3d7vtWQBZjn7lwVQAAA="
     }
   ],
   "gulkand": [
     {
-      "src": "/products/gulkand/0-1024.webp",
-      "srcAvif": "/products/gulkand/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACw7CIZV/vc+shaZtfowpmkUAD+wCKJCAsnq9o60ORfjmFZaa3BlrPoG4jLjYoQPE/vOex0/zzShZeSlxpEztQf20q4Az0yoOm5DjCchoQLPLletIoC8e9Y3Y1x8ftPZmJJFZAs8HwuVYOpPeNDQAIo9vngdVwcTM8IwAA="
+      "src": "/products/gulkand/0-1a4d4051.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoQABQAPu1kq04ppaQiMAgBMB2JZwC7ACFrySSQIcaeAAD+78RzqGQFHJLR1EsDr34eYLs0O1ASZlVykCBCP6vwtvcnRSVXlaC10yKQcBB6hUt58bXOgLvkgAA="
     },
     {
-      "src": "/products/gulkand/1-1024.webp",
-      "srcAvif": "/products/gulkand/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdAA6dg81iN9yqVS9gAP7QORauwqaYmhJaoDKPGeAlHW0sVyfzNhf77GSZ5wtduqojnfWek7oG+4Tl1258MK3T4TzNG3y0f3DRZMFtrWVE87KEitaJ48qMcIE1gFYBTch6AJMc9upaWZVirOJCcY9PEAAA"
+      "src": "/products/gulkand/1-ea2b7578.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoQABQAPu1iqk4ppaQiMAgBMB2JZwDCgCHfjnvNmGhyMAD+78RzpuZFH9+TNWG7C8E4QC456m7DBU4ngg+S+IcOJC+7Ce872BmWe2Tr0UAvtLuLchpwmQopvGKbHbMHSK0Ww9Y8AAA="
     },
     {
-      "src": "/products/gulkand/2-1024.webp",
-      "srcAvif": "/products/gulkand/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC06Bl0e0IRc9dFCEY4AP7QNiWvvXhXCPa3btUbFNRIP1c7cXbGmJR9pcG75gBuP1evC45ACEp+tva4LKNGsLlZMMsW219MsPft+N3MQlD9pjuPfrrPwz+qJpDtSlIdZk9KPTaBWEiALfnSGDE2HsQ5tvbxxYAAAA=="
+      "src": "/products/gulkand/2-1abc5a14.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwDCgCFsF0tJMFiIAP7vxHOoZAUePu5kIkLxiXcxxHchJlu2Uly6kifnOJJR6KAlKOMXuvJHwqCXWbNT7bNx2fcl+PGvXTMYG0CgAAA="
     }
   ],
   "himalayan-shilajit": [
     {
-      "src": "/products/himalayan-shilajit/0-1024.webp",
-      "srcAvif": "/products/himalayan-shilajit/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 935,
-      "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQAgCdASoQAA8AA4BaJZACdADwRZls/nwgAP64TPxcmFcXvI+M7JSehOfzsVCIL27OmDSEvocvFoahLAH59sxrhiwlxuwzdByHUNVfL/9u7PggzLOQT0vU3N/W11WxbOa8FB5QrVkp/8g9NnQAUSQAAAA="
+      "src": "/products/himalayan-shilajit/0-2b00a5f5.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoQABQAPu1kqU4ppaOiMAgBMB2JZwAD49oN+NZB15hPtGSYAP7vtf7m49zMmqxHmbdmwV9uOE0BgAPC91cU++lCLac6gVjruOwBvzuDVLhyM59APkWBBlQrJzEazkk7oUfQqNruyN5AAAAA"
     },
     {
-      "src": "/products/himalayan-shilajit/1-1024.webp",
-      "srcAvif": "/products/himalayan-shilajit/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBWGUAXoJogYi/1r2p8nWftTTBaAAP4KhEGFCKKJlL59EVni9pnqlAknng3jk8ZHdA0jA6WPW/qcKVP3/YwGP7nWRY8w7cpMOxBhIjDI92x24T+y0/8AOSDEcHeBFmhPb71Ak7cYQYCuluPaOIoyp7z4gcqE7OlB2llRseByJUsV3tuw/nPlhASKcAAA"
+      "src": "/products/himalayan-shilajit/1-c5deeb42.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAAW+t4GII2AHUxHeAA/u+1/6ghj8hIB9iuD1RBF0xcunhTETDeLMGo/yY6cUSZmnNP7/H7iOcPJeOq0zcf9+acQmSKrMPKQAX4+pW/tJZTCQAP0wqgAAA="
     },
     {
-      "src": "/products/himalayan-shilajit/2-1024.webp",
-      "srcAvif": "/products/himalayan-shilajit/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgBCv7IC2VgLhw+GftQAD+51Yjb+vu/2Asf4lHpIju8wIuBoxtZI8jXN9FznvvfCUGftmPpkGsO6tImQ33qbx0of43NTZcPvO23mm2f9Mm2U2KtBiUFK9EILYxtACVubFVgBYZiiSsbU4AAA=="
-    },
-    {
-      "src": "/products/himalayan-shilajit/3-1024.webp",
-      "srcAvif": "/products/himalayan-shilajit/3-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBadBFUkz+VxNQOL6DoAAP64IYmiKj+jQ9BxTTj2Cp4jiSdvAwcffkSIlvtLGKhiVZ1qRXp47qEgBWFMWarseAV7f6FXsa4ZJJ5m2WBivSAF1/RUoW+gyseYno1JRUC4422te2TGHik5RLRtDya0WwI9bBwfXSl+COgA"
+      "src": "/products/himalayan-shilajit/2-ed305df1.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoQABQAPu1iqk2ppaQiMAgBMB2JZwAAW9ac82FTzY/gAP7vtu/L8H5MaXLRBoiydq8BRPJ/r4aLsWgPg2gDQ7hc5Dr0Zf5c7d7dAg6VUrqIKRfeJ3CAD/reLgAAAA=="
     }
   ],
   "hing-asafoetida": [
     {
-      "src": "/products/hing-asafoetida/0-1024.webp",
-      "srcAvif": "/products/hing-asafoetida/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdMoAC8bq6GxpCyNsj3AAA/tD9iEuIN7jEF9I1ZNUSstdkf11/s1bqfI0SpyipLXVxyWMotzGRSxtQ8pn8s9GUILkEjcXlu0h6WnwxEdKg8I3E6ciaosKRjDSAaV5jjYrMtDCVwgfRa+22TzVcyXU0QYeMglXsh+8uE43DBiMqpLkcT6jYAAA="
+      "src": "/products/hing-asafoetida/0-f3072fd8.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABQAPu1iqU2ppaQiMAgBMB2JQBdgBDvx0+ToPhcGkcAA/u+1/2ZDgrE61aVQEfWvEDBA8uJ/Gn9zOgJOqcmqA1nYz2TQtd4hME1craCszstgNR5j+QPbAQYAfFXxdYAAAA=="
     },
     {
-      "src": "/products/hing-asafoetida/1-1024.webp",
-      "srcAvif": "/products/hing-asafoetida/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoQABgAPu1iqk4ppaQiMAgBMB2JYwAAW+uMHWjf9kiqx1wIAP7xzUj6HXdMcPaHTofUIg0bgihAquyVrAUsepQzDVDHvcfxnKQHpdTSx9zK5JP2b0FM//Z+zFLm3d1vidDP/cco87jZE2Mbaj1aYqBVCGdi1++xd+OLdavqAAA="
-    },
-    {
-      "src": "/products/hing-asafoetida/2-1024.webp",
-      "srcAvif": "/products/hing-asafoetida/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JYwC7ACHf3/5g9Fj85cqF1wAA/vHE77aun4s4bs5ImMbgp6RqESzctswbrEGAnqOPsFlO7/1/hotCEN4cIfLIW0af5p5hzdCFB6t2aSnH447nblPO/przltpJXKWSiOPl9EzS4TTzwgU4aAA="
+      "src": "/products/hing-asafoetida/1-e6219884.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoQABQAPu1kqk4ppaQiMAgBMB2JZQAAW+qZUulFEjMQAP7vtf8vJq469sw6HZN/fdj/TZGPCVYi/tdJm3YegRzqyfvz1OTUL+QldCbZOdr1+qw81uWTNoEDQfQXAAAA"
     }
   ],
   "kashmiri-mamra-badam": [
     {
-      "src": "/products/kashmiri-mamra-badam/0-1024.webp",
-      "srcAvif": "/products/kashmiri-mamra-badam/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBdmUBDAAwpYdCPk/QZB5FDiAAD4oleH9N94cbQpuCQlLdWOAeD+oVf8V1xG0wiAsRD/jWRBcsetq4t3i9UtM54yToborNeEOtKXG8tnIFp91tDvcuDev3y54NmI/WbvgNcT4YhkW257Bg1nlYAA"
-    },
-    {
-      "src": "/products/kashmiri-mamra-badam/1-1024.webp",
-      "srcAvif": "/products/kashmiri-mamra-badam/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JQBdmUABJAw1rE/QZB1jJowAA/hlgwPmd7p/3Bey+aJDEWuMLWfYtz8LKYP9UYhhfCbgGsWF1hjh11yPG3PWAbB93mxU6G6Kz5dMcf5UpMPmU4Kr8L4ji/7Q0dM0bItvkLgJ9RWU8x91FHDGmJAAA"
-    },
-    {
-      "src": "/products/kashmiri-mamra-badam/2-1024.webp",
-      "srcAvif": "/products/kashmiri-mamra-badam/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JQBdmUABHmuedIqbjeD/69AAA+KJXsfkbv8r00yC/URAcjAP55/qkWhoYVHOHbxEieHwlRr+WrZHTkGNzQOmLl5MhxFxPh5A0q+j4lDfddJWuqmSRs9h1hTm+ioJGtmgl9kNhJyaAjodJFQAAAA=="
+      "src": "/products/kashmiri-mamra-badam/0-b63eae22.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JQBdgBDv7+uabWx9aI/8AAP7vtf0lQ6RDPKBJScdcHW0EwT1uxAs9ae1SK86/Yc3bfFOm4oASP8ddCHlmlnDKvsxFgLxfMUoAjVgAAAA="
     }
   ],
   "kashmiri-saffron": [
     {
-      "src": "/products/kashmiri-saffron/0-1024.webp",
-      "srcAvif": "/products/kashmiri-saffron/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBadMY7b2GH9Tc3F6CTAAP7gBip5PFhFwdaGJt+SBfpNqhzfrpOZRZcbypzMz4v6B1JiobvyETvHRefZnl0CAAMc7G01axTTw7xCug9sdga8Gx9FGLpngYOJ0dkgKPeJU53bbp8MJaoQdnyqCF5fJhyFfVoAAAA="
+      "src": "/products/kashmiri-saffron/0-14be777e.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoQABQAPu1yrU+pp6QiMAgBMB2JYwDImYv+32vUGj9hyWCIeAD+77LnFa2iDXmG2efIPaVSvtrM6Y8JKYrtodeKgRvm92ynD9vP14AaA7PYAD9D7x/eYBYuDB6HGQf1HdvvubCQCbPUAAAA"
     },
     {
-      "src": "/products/kashmiri-saffron/1-1024.webp",
-      "srcAvif": "/products/kashmiri-saffron/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASoQABgAPu1iqU2ppaQiMAgBMB2JQBOgkqq0Sl0NRA0+84okl9HHhKFYAAD+1LDDCX97Z/vzMexHaJn7wazZiH2162VE8hAQW52RZXOWd4bO73wU5XrrQgRYxIK5IKJJGre1dRALh61K49RqYHe2RZWn3/SGZwu4GoGd+tCwFWiO9Bg4LQym2t0QkhfG+mHz7rJT0wSYOUyflOkXwAA="
+      "src": "/products/kashmiri-saffron/1-c37876bd.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAD4qIN+OvqepnJsqVswAD+77XlJH4yK7ByHsJah0AUsfX0rzFy96AjA/WNHb5sxTPswzbNieUYlqQy25dzu/crlsoffTmtgCSXaA6FmTctpZgAAA=="
     },
     {
-      "src": "/products/kashmiri-saffron/2-1024.webp",
-      "srcAvif": "/products/kashmiri-saffron/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgtQAq4L17+QknFt6aF7XrsQAA/t8mLTy20ubWofBs7MZR/BcfKHwNiS9st77A+Bu0urNMvSYKooVJrzpbdjFuobIP0Nm7zZQ3+Qx4tZVBQKWKY6hy8spDTrUvtzZit8Rsbu6ey8Tn2xBPCc/kTnKNeZyjPATI4AAA"
+      "src": "/products/kashmiri-saffron/2-e04fe7af.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABQAPu1iqk2ppaQiMAgBMB2JaQDImYxO32jfW6AfWlUMNpMAAP7vtf0gDHlc87o4WGqnWLWrRqTrjWxayUp2XaNXFrtIhf0OH409O+Am8QIV4fweS1xFWdjxd+76GRwS93tyFLcSeB48yxhQF328r64zmf3CUIoE+qwAAAA="
     }
   ],
   "kashmiri-saffron-cream": [
     {
-      "src": "/products/kashmiri-saffron-cream/0-1024.webp",
-      "srcAvif": "/products/kashmiri-saffron-cream/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZACdMoR4GCkwYOAllRRm5EFV6gAA/rVjO7UFnxPIKmnVDgFkpSbiHLoHIzEmoA3+ZVVClAAspD3MKLWiK+bhYC4hgCiAqYTGCId0Ofo+z2TEiZyfqj5SgS5GqvZ7I+vEePj/MpAqQPMWmYZnFbbld8sV5hGYs2gKOSN/iy3QGnrBEbPq3fNARt9LlaxHMAAAAA=="
+      "src": "/products/kashmiri-saffron-cream/0-36a635ee.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoQABQAPu1kq04ppaQiMAgBMB2JYwAAW+tMYnkqJsEKzEAA/u+yzsoTPUPOXTIFV3Ks9/cx2doN3yMBUxKvlJL90ADAKABCGVd8GqPCHj0nKy16b6uhT1f7zRiIrHakI+gAAA=="
     },
     {
-      "src": "/products/kashmiri-saffron-cream/1-1024.webp",
-      "srcAvif": "/products/kashmiri-saffron-cream/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACwBACdASoQABgAPu1iqU2ppaQiMAgBMB2JZgCdMoMlj0jZvmA7QcvNSTbRCwaAAP6XFvhQnGtuvMaGQiMSBfD07cqb9GlkMa9/8ZImzARCWSIpsmHqVPBzr7rw0FU/x5Q0iDM5RZ+EOny8hx8htxmGN/HUbf5nTqB2ptTWWhecHm+sPH32XSjp5m44BNQF/EgCU1XWfKUKAGzI6W4AAA=="
+      "src": "/products/kashmiri-saffron-cream/1-a111dac3.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAwCdASoQABQALrV2u12jqampiYC0SgC7AEO/fxEcZE3JcAD+9wB9nEw4yz+L15Y094vd7YCnDk3Nb7DULWzRe7WxfJAu0yqNV7t1jWMl8m1vpUIrWhxGy6BuzKi3QH+HW4AA"
     }
   ],
   "kashmiri-shahi-kahwa": [
     {
-      "src": "/products/kashmiri-shahi-kahwa/0-1024.webp",
-      "srcAvif": "/products/kashmiri-shahi-kahwa/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JaACdMoAlvhA7hZ24NqZm2HKlIAD+6O/sOG/rB+5n2iLRP/v5z8Us/X/0SkxFLlIUNO/VGYo8UucGaxp3P3zefziZQieBsjTnYU/jB9vVgiL/807KIZYyeFu9TwST2R90LtTtDYb9Q/1/kwv5e7fFRtIsF5Po2Vz+LlFG7JRZISC1poymus+llGxLH/EZvs9EYXah3whA0AAA"
+      "src": "/products/kashmiri-shahi-kahwa/0-d0897127.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoQABQAPu1kqU2ppaOiMAgBMB2JZQAD4lnTG/XYv0a8TAAA/u/WVEXxQUlKLQOs1SxD6vUh2LncX2HQmO3W1nGZezWWYH3Zb2E+jQCCMb1U9yrQehVM7pl7atADeV6gzFE23TckbNAAAA=="
     },
     {
-      "src": "/products/kashmiri-shahi-kahwa/1-1024.webp",
-      "srcAvif": "/products/kashmiri-shahi-kahwa/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdMoAltBV3Ow69UCWqv4AA/uTUH1kinytlFwChj24dohFJzRHEZ47YMLCs2gPey1VjNJ/ySD+hrUI0BwZZWswp6F/z70zNiZaB6jcidWNZAk3mkrdkOiwOz9H9j2oyL/yrikQRIlnYtKZnvQe3zQG9TRGBhFugn5cMf7YtAgPgHegpYABT8g7fbpgA"
+      "src": "/products/kashmiri-shahi-kahwa/1-3bb0261a.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABQAPu1kq04ppaQiMAgBMB2JaQAAUWIlCNa+hK0NgAD+79ZURfFFo5+KcqNQas97bzbdtlQogtqhyg2XHLD4HMm7aIOg6d/xNNu4/HLOpMOhUO5uv3nJlkBc3i4AAAA="
     },
     {
-      "src": "/products/kashmiri-shahi-kahwa/2-1024.webp",
-      "srcAvif": "/products/kashmiri-shahi-kahwa/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JaQAAXAkGZOrSN7Z6l/gA/vBB+cBZnnJ5zVY/hGM5Ib61x6EZNmxDwCMJs3rViLKBCeOO+qcq3L/LW9g39Tkand3nl/rRT4uEY0gj0Ksv1q3hXn9E7N9TqFHlVfDrk6kDVrKBWS959nJ9r4JlIAAA"
-    },
-    {
-      "src": "/products/kashmiri-shahi-kahwa/3-1024.webp",
-      "srcAvif": "/products/kashmiri-shahi-kahwa/3-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoQABgAPu1kqU4ppaOiMAgBMB2JaQAAXfNGMVv2WbGDGqXAAP7wi9vySVFXKnNVj+DU7Pf5Y7fQK6yDY82nyYk1MvuAWWDfxH2C/S4qwBYZQXfu0XXeTfkz+3f8f598adByESZoF//Jv0X0+MHIx6L7et2xaZfitTvQgAAA"
+      "src": "/products/kashmiri-shahi-kahwa/2-13a3851c.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZwAAUV/RO5wrVcwAAP7v1lRF8UWjoWa5sK8lnxWY+ZRUf25pAV+wlVxF1/6Jy9pOd7/MPvkd23D9ifNn2JcNp5E76V0swAA="
     }
   ],
   "kashmiri-walnut-kernels": [
     {
-      "src": "/products/kashmiri-walnut-kernels/0-1024.webp",
-      "srcAvif": "/products/kashmiri-walnut-kernels/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgBCsoII2RWcZI8ggcgAD+jheY4HOP3WHv/Xsox0072HEvUFMPuTtxwZHfZpE6xRVebBK1ZpST9IU08NYjHYRGxD6BuVfPhGCPqYvFSHJYkhtWiuco0QUrSsZov45ZzEobqQViGZl8A3VmBNa4wAA="
+      "src": "/products/kashmiri-walnut-kernels/0-6632ff40.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoQABQAPu1iqU2ppaQiMAgBMB2JQAALfVWjRFfqGWtrQAD+77X/IYJpbPOUkprdjrhLwr4+yORqVPyC5GQouaMkL60xsNSGDd5HeH19cjm/OMebGKoXtVrVDgSksYdQgkPA2WEekdRAAA=="
     },
     {
-      "src": "/products/kashmiri-walnut-kernels/1-1024.webp",
-      "srcAvif": "/products/kashmiri-walnut-kernels/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgBD6LRrZR+fRLSzAA/o+ghqNZ3HhWAALYr5tXhjqjg0zuiYrm6ucuHkpAPTmycgTRWHzKM/CTxHTFGIEqjbVaBk8wH77dG+a9I3F6vpU6NAhEWxA/eGA3NIDXGHfFhPM64EQAAA=="
+      "src": "/products/kashmiri-walnut-kernels/1-e608d770.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABQAPu1krU2ppaSiMAgBMB2JQAALfVV9KM1T6q3Y8AD+77X+AGm9Zs4ypwtuZzKEgX1jKrDHA49P3+dV1xcYgA0EcVx6kMHsnAD44dFteHv5PDOTn54MnCLBPGLRoAA="
     }
   ],
   "lavender-oil": [
     {
-      "src": "/products/lavender-oil/0-1024.webp",
-      "srcAvif": "/products/lavender-oil/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JYgC06CKdhw+pRafk/twAAP6YKCsWZsN6qUns2EOwxpAX44D8fQ1jBRC2iXoiEab2xFzI0+mHVeUs9SgOlRurg9rSXmVwLBxYuJcuw0zP4TCKJCNabrgz+03Ec8LxEZoibeRy4YcaD3J2thNEmAAA"
+      "src": "/products/lavender-oil/0-c0b26198.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoQABQAPu1krU6ppaSiMAgBMB2JZwAAW+vrSXMSyyyzMAD+77W6wR4qOQynIKh0LSAPH1apbwxX26fVTBIkjymPeLgAAA=="
     },
     {
-      "src": "/products/lavender-oil/1-1024.webp",
-      "srcAvif": "/products/lavender-oil/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABgAPu1krU2ppaSiMAgBMB2JaQABHu9u2FDkZJeEAAD+/fl/x8Uiyhe6xbzIHZkp6Gkfuh4DBPzPWhYKeyKisKW/fW+qun6eHHkJMJqzESDsM4AAAA=="
-    },
-    {
-      "src": "/products/lavender-oil/2-1024.webp",
-      "srcAvif": "/products/lavender-oil/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoQABgAPu1orU6ppiSiMAgBMB2JaQABHuoHyIsVkxfpRAAA/v27r+vevgAbw8/RhKRWA6g/upNe/eH8DlEWLNjmj0kZUvnxmHJEpNppzpQAAA=="
+      "src": "/products/lavender-oil/1-1a3090e9.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoQABQAPu1qrU8ppiQiMAgBMB2JaQAAW+upTTMIcVOAAP7vtMcxXsjEZ5G8XJmrOe7kt0Lem/qPLa9lcwKSg72CRdDgAA=="
     }
   ],
   "masala-tikki": [
     {
-      "src": "/products/masala-tikki/0-1440.webp",
-      "srcAvif": "/products/masala-tikki/0-1440.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024,
-        1440
-      ],
-      "width": 1440,
-      "height": 960,
-      "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQAgCdASoQAAsAA4BaJZgCdAYvXlb8mNcrqIAA/tBm+ezUjpof1CcARzydoh0TTGe/73vOhRazINOGqbvERvWXd6noGvJL29NnQAw3HLC+wRHsPVYy6jIJM6Sr+CPb0DnopLXMAAA="
+      "src": "/products/masala-tikki/0-912b6790.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JZQAAW+s/KH+9/Jldp3UAAP7vsuYA1CnGr+qK7wtm51gn87a4TJp8G2h04lW2hYcFzjDPaCpvzKvlAhrwiwFRHd3EyzKn8Tm+PiicIeCUIghErUhuo/AA"
     },
     {
-      "src": "/products/masala-tikki/1-1440.webp",
-      "srcAvif": "/products/masala-tikki/1-1440.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024,
-        1440
-      ],
-      "width": 1440,
-      "height": 960,
-      "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAQAgCdASoQAAsAA4BaJQBOgCLKV3wezRxgAP6GoRHHBmcM2GmPlr/eflYVxkdOj6Qcl7kN2oZ5Q9ENYdesiRTjdnQDY7O+edgJQUSQGsfi32rpruJqhLjG//uwAAAA"
+      "src": "/products/masala-tikki/1-dc98ff88.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAwCdASoQABQAPu1oqk6ppiQiMAgBMB2JZwAAW+s69LxMRLPMAP7vss4F+5r6M1bcTrhda2foqzraOh8v+iXIYaDUx923iRaqA7JePhTdmW6v65ZM+1de9hJKcw2AkRbtcMKOwoAAAA=="
     },
     {
-      "src": "/products/masala-tikki/2-1440.webp",
-      "srcAvif": "/products/masala-tikki/2-1440.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024,
-        1440
-      ],
-      "width": 1440,
-      "height": 960,
-      "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQAgCdASoQAAsAA4BaJQBOgMX6wFdyOudUAP6GoLzb6bDk/F5GfX1MQWjsn6lCpXpGsULeh0kR86NEkWXwNQFuG7sximMmlljxywEodLCrZ+2IOjW0O9MD1mcQskS2gAA="
+      "src": "/products/masala-tikki/2-70f9c59c.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAwCdASoQABQAPu1yrU+pp6QiMAgBMB2JZwAAW+sunoz/W08AAP7vss4F+5r4/5gc8QtnPE5LRtm/h93SqWttR1ey37NSpLsZuTK218ZdOjrdGlLRlYzNaDcSO5187ODjTpOg7ptgAA=="
     }
   ],
   "royal-sabaya": [
     {
-      "src": "/products/royal-sabaya/0-1024.webp",
-      "srcAvif": "/products/royal-sabaya/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABQBACdASoQABgAPu1iqU2ppaQiMAgBMB2JbACdDBSwLa3BuKLvaRPo2DGAAP6RaoWLqxubT5b72U3JPIz+pneL7OY1bLv5BlkPJMNFSeUlo+TkyJ9L8XZwJijzyaA24ltoyOZqDtaZm7lXISaf4Md8Ig1bYQD+jqo+VSeYGAqUu8oJjRZLfg6Vs0kd7METTY32F96c5bp2G1OZSXzoFbwx1Kv8na54DPxl0h1AzQOpMSAA"
+      "src": "/products/royal-sabaya/0-d3859b23.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABQAPu1iqk2ppaQiMAgBMB2JYgDKACHZ0AoCbo1TXaIqAAD+77u7qXc/h1EBakoaF+izWnTW6lVfEybw2+Zgv+n54bJKrA6LgDasUP4FlUG4qSQU8tgl3xnphyahFLvahs/tL0dl8fQBEyAAAA=="
     },
     {
-      "src": "/products/royal-sabaya/1-1024.webp",
-      "srcAvif": "/products/royal-sabaya/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQABgAA4BaJZwAAuapJuwUzXxjli0AAP735oriUnOnvZzETpUZ9YLHPm89fDAvu5t6sq0S71oATAVXIj4QnOeO4SN4A/0YABnZuN4pbWPC0H5kQ44pUFqnSGMFJkutEKu8vQtYQAA="
+      "src": "/products/royal-sabaya/1-6e1cbe75.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JYgAAW+v/3aTDrRMTtgAA/u+1+7MDtyw1IOzsLl4KTfQx4cc/YqswW0vPu/f+HT1ewAeO8jVzILcZc5BqK0/w5GAAAA=="
     },
     {
-      "src": "/products/royal-sabaya/2-1024.webp",
-      "srcAvif": "/products/royal-sabaya/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdMoMljEtCYMPCsmW1DsegQAD+j7PncuLdoh6Ph+nVQ52JVOqmzO0pghbiuQwmTNCYwfAyY9ZyCSyfJWqF/AfvymF9sj9ZjsbFabJvFbMHbpwN5xkXuzpxFemrxapKZB1AaChAxEXyb83J4TL5IbLi7Wo2AAA="
+      "src": "/products/royal-sabaya/2-6919cc0a.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABQAPu1mqk4ppaOiMAgBMB2JZwAAUWIyoFWzTbNyggD+79cwOUJk89M3vShqOIV7kcgK/ua2GzAyVPtlR/elogPR6Uxf+s/j6hCY3CJ9r+hvFwAAAA=="
     }
   ],
   "saffron-face-wash": [
     {
-      "src": "/products/saffron-face-wash/0-1024.webp",
-      "srcAvif": "/products/saffron-face-wash/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoAlxBY8Nz8R1z6PY2b/gAD+0MThqkBX4tNQHqndm4uZ/2pAcKGaSxe4biI662JAomCcd6BWr0qYQyL1iS3PMR5Fl7wJko6ntOKfKKCfe5hv+9ln4u94Wvt0rco1EIssu5e1DAGTzyNGfy6OYSs1ed2+koLbq8kYPFEoM0+/r89Eulgf6igluCZ1CnoGD6mHUgVkvgAA"
-    },
-    {
-      "src": "/products/saffron-face-wash/1-1024.webp",
-      "srcAvif": "/products/saffron-face-wash/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZgCdMoAlug6qpSV+c//676AA/iVWGJPZsjyDbqZBImVcvAuUeXQMul514/i3T8/nggDTztZVlWYzjFigN50JFKdwG2ZSkwNLLBoDqgf0YQgDPOLLcbWopDbXlZzMkqGYhhDuAFmwzeXKGo/Bzs786o0zhh/vjOXY3NXelut8gQXaHeUzAzRm0kfEwVBNAAA="
-    },
-    {
-      "src": "/products/saffron-face-wash/2-1024.webp",
-      "srcAvif": "/products/saffron-face-wash/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JagCdMoAlvhGCLIy6z7p89AJ4AAD+3NNhtKFvOIhojThMQm17xhBa4JPsN57vpOtsSKela5KmSwOo/SJUBV9Jt3VdHg5o2cJADiFg5QWWrpX620Z0Z2PtckVv18mrH+BjTooeZ849jJby4VL1Y0FRHCmXc+BuThdoMAL9YK354KrTG1ixM44E4XbEDzoBEbJlUdAAAAA="
-    },
-    {
-      "src": "/products/saffron-face-wash/3-1024.webp",
-      "srcAvif": "/products/saffron-face-wash/3-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYwCdDBGAKGO+1lK3R+GVAkAA/tDD2RfBwq3yDNCQLgp4JayvHiO9mKd93nGHjPz1LXaF74EiH8qzwh+IHJWkfm6THKXgkf2Z7YRxVYJfgUOTsgbTwoq6+rvXhD92LlnBA0XyA4V/3t/s8E7x2JgKLUB8nnWzrIz0AAAA"
+      "src": "/products/saffron-face-wash/0-912256c5.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoQABQAPu1qrU8ppiQiMAgBMB2JaAC7IMgDBN0Yt8+yMJxMAP7v0i+V2gXqbqsdZhfMrYGspyd1zTaoBwuxbHEHeys7Z9l/vXjvqgdoTJfvhygU2sC+barfttgIg3HuOvrXAAAA"
     }
   ],
   "walnut-oil": [
     {
-      "src": "/products/walnut-oil/0-1024.webp",
-      "srcAvif": "/products/walnut-oil/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdEf/i2J0Y2cNsstxX/gfKxUAA/Yrg0Z1HlqdglnGxXSUptS5/6SxibsQq1o3yYCrYUyLjN9Gr+yRI0fqh6b8N5nsrVdErhDhAXdMpXSkdR8BXdi/dq7N8QAnL8flNaZTgLQe10tmechGQmPk45NpdRmbEVCsX87jwAFprzV5hAAA="
-    },
-    {
-      "src": "/products/walnut-oil/1-1024.webp",
-      "srcAvif": "/products/walnut-oil/1-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMrc8ABPiX3e9UL5+cqoJ3AAP5wDRb7A3fOj+UuGUWzbuDvzcfqSckgMrqGe9cblfJ50RQkBfDTzXzn8ieUAhvd7lCXNZgdRrLaXhh2DSbVqgH2zsmmswlnfKuleUujx1PY+jLc4ly/PfR8GQsSMwz+KBRc0aDbF2Rem4nK+oJCUCboyAAAAA=="
-    },
-    {
-      "src": "/products/walnut-oil/2-1024.webp",
-      "srcAvif": "/products/walnut-oil/2-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoADK5Z3bxodu8GPfAD9mDOSGJOVjIYRToGNW4maC+5onwIJVC8xjdcVszW9IH4i0z5OqyaNDhHudSrGHny+h893p1fRTmKpeJhSj1U+nvRDhem5gGN124RFPtNAEf/7PCe0rItnzSJpxKD3ojCpOT8IsNE7YDWfnYOAAAAA"
+      "src": "/products/walnut-oil/0-da965252.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoQABQAPu1kqU2ppaQiMAgBMB2JZACdACHf6nR/IxNDRQAA/u/RsKktFDfff7yixpt7p84tgsh8ZruhLTqIT4ezCNIOHiXzVeFDf/jx8+UvvHsB5hvqYP+wfa8fDvMRf8PgwgGyWAAAAA=="
     }
   ],
   "acacia-honey": [
     {
-      "src": "/products/acacia-honey/0-1024.webp",
-      "srcAvif": "/products/acacia-honey/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
+      "src": "/products/acacia-honey/0-a2d123f2.webp",
+      "width": 1200,
+      "height": 1800,
       "blurDataURL": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMYAE4c33E8RdsRKAAA+9C1DfaL4CyFuLYT+bB+eMCXO3YztNanQNYkCWInErTc6ScYueA3C+ZaCNY7xj3vUs7+8w3GPameL1kNVPVZMpvBUBWnu4WX4vyaQNrkm02U91ulhSf3s445Y7vxsAZD1u/LYzyAspcuevsAX9J6ya0agaJpKK6H3xxeIeHEjT4gAAA="
     }
   ],
   "kashmiri-chilli-powder": [
     {
-      "src": "/products/kashmiri-chilli-powder/0-1024.webp",
-      "srcAvif": "/products/kashmiri-chilli-powder/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
+      "src": "/products/kashmiri-chilli-powder/0-d0b620a9.webp",
+      "width": 1200,
+      "height": 1800,
       "blurDataURL": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoMjbEmjaeVqKZWuSZnB7wdMAAD+69vMhNGFpUl+ItUn8GjlQZOLi2pRWEPDPOja/2jOd3Yq+PvuAuFxijP4j8blTkcINvgtCzYgLCYS0vWDxdKwxQo5Iu0yTwAAAA=="
     }
   ],
   "kashmiri-rajma": [
     {
-      "src": "/products/kashmiri-rajma/0-1024.webp",
-      "srcAvif": "/products/kashmiri-rajma/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
+      "src": "/products/kashmiri-rajma/0-2ec32301.webp",
+      "width": 1200,
+      "height": 1800,
       "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgC7AYw6rC+ZukYPOUZjjAD+FpS8rItsLoLQVKQhLDRY5NeRvsxtTfpMAtGNCCraxNeSfzxU4/WAqx9vt55rfKvEd8NZLJ3xjb61BuK5BAiBvRPaj+aAGT7TcY3rbZ1euHrTz8o/ptVwuLY+MdDZoxWFvvwAAAA="
     }
   ],
   "kashmiri-shahi-kahwa-sugar-free": [
     {
-      "src": "/products/kashmiri-shahi-kahwa-sugar-free/0-1024.webp",
-      "srcAvif": "/products/kashmiri-shahi-kahwa-sugar-free/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdL1yBhNZGe23phddzquf9gAD84i2GlvOSOenUIqF0O61oVhOlVgMc8YBmDaLcgqmU9QBVEenBComskNctD9iG7NHczFMylLEQYRqPmnnsJ78K4ibWMJeN5w4Z/WiptbLlbLi52MiTrD1D3F90PKnp50lXFWyBboQeCMpPQdoAAAA="
+      "src": "/products/kashmiri-shahi-kahwa-sugar-free/0-e3a88338.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAACwAwCdASoQABQAPu1iqk4ppaQiMAgBMB2JYgDCgCHf+IguAyWFoAD+77aV2nqTzCDq6AAAauGXuR9cSNJ62Ozz/J+aKYpDudlmZgR8X0DBndr2yHEd2nHDGKGZUUAA"
     }
   ],
   "kashmiri-whole-chilli": [
     {
-      "src": "/products/kashmiri-whole-chilli/0-1024.webp",
-      "srcAvif": "/products/kashmiri-whole-chilli/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
+      "src": "/products/kashmiri-whole-chilli/0-bf4eca43.webp",
+      "width": 1200,
+      "height": 1800,
       "blurDataURL": "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JZACdMoAllxS791W3i4AwWe4zlAD+gZVwn0Mq3JpMMyGcOuQyt9Ro2ZCcmqBro9Gnt6jRzjtx/5/A2wp+DeaGIfu533Sgbd6XDaE2+nROwnMR3EYeogYukbY4ve9FDk8ZyMLWwwrsMDSF6V2ANlqL6S3/dTl9msx6TUlt4qLGmG//38VIvhI9He74/AV17kF2D0zJFbku9CA62n/6HxI0bOsH6llPq2zRirNAfoI7uQAqAb04AA=="
     }
   ],
   "rose-water": [
     {
-      "src": "/products/rose-water/0-1024.webp",
-      "srcAvif": "/products/rose-water/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
+      "src": "/products/rose-water/0-83aa2ba4.webp",
+      "width": 1200,
+      "height": 1800,
       "blurDataURL": "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAADwBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbAC7DBSyIh/ZMZg4I0Q1fUGfzkLRTfgA/re3Hp2ihvBqcIh3vtazVKRO9TM7C5wCCRSTgXkO3dCMMzKioFVgzHx6iiNfU/y3seH6tKl8pw/X5U8deHmiXh9GdpGVhxfPlz0Znc08PFzvgfOfGPJJ+y2TZTi/zNBxPtz2lxUIQ9kFmDpkvm1MrcxblDnzJlfp1z6IRapvjv3M3xO8o1lPOsUvdtMngdpvlyJKEy66RkMl395IKapxcx6CESt9L/T2AHn8k8XGvbWoErpEYN5Bhf3wJubvf+ro+aZaLkXD8yukDy4NbohXAAAAAA=="
     }
   ],
   "saffron-honey": [
     {
-      "src": "/products/saffron-honey/0-1024.webp",
-      "srcAvif": "/products/saffron-honey/0-1024.avif",
-      "widths": [
-        320,
-        480,
-        768,
-        1024
-      ],
-      "width": 1024,
-      "height": 1536,
-      "blurDataURL": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAADQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JbACdMoHgAKoFAB7tCycvjcroaYSkWAD7pUskLdaMGE8Ao4ZrevmnVlmfcru/mSVdpTqH6JCU2/qvUnCIaIraJvkPwqFduosIXZWc1/9UGc4l0CJnYxrRfXsDIaQFHAr+jPDyOodehRSSyYNzzu7InIrOQinuGZvv4EZ/Y4eIFZxuFWi2tWKxHRq+pWf/luRaf4glJW+iCPCV6ORQb59N6u5XN1m3RDLtVjJC2vkDhhWyuoG0aJxmyG6p2oghFKAAAA=="
+      "src": "/products/saffron-honey/0-990adac8.webp",
+      "width": 1200,
+      "height": 1500,
+      "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQAwCdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdAB0+jLYJGdc/25AA/u/XOoiTm5+03IqG69WdDv0Gu93lf8SxxnNBDTv5CTIhzYCcIk2HDDMVmrMEORXXs9jfLm8Lu/YHjnRzd7xS3ibnbUWx+z9txOzKKILTprTks+ObgC5TsAjHz3LgqgAA"
     }
   ]
 }

@@ -2,54 +2,49 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import manifest from '@/content/image-manifest.json';
+import { imageCredits } from '@/content/image-credits';
+import { products } from '@/content/products';
 
-const entries = Object.entries(manifest as Record<string, Array<{
-  src: string; srcAvif: string; widths: number[];
-  width: number; height: number; blurDataURL: string;
-}>>);
+const entries = Object.entries(manifest);
+const images = entries.flatMap(([, list]) => list);
 
 describe('image manifest', () => {
-  it('covers every photographed product', () => {
-    // Every product in the catalogue has imagery now: 16 built from AL-JOOZ's
-    // own source folders (18 minus Rose Water, whose folder holds duplicated
-    // Saffron Face Wash photography, and minus Black Forest Honey 1 kg, a SKU
-    // withdrawn on 2026-09-02 whose photography outlived the product), plus 7
-    // freely-licensed stock photographs from assets/stock.
-    expect(entries).toHaveLength(23);
-    expect(Object.keys(manifest)).toContain('rose-water');
+  it('has photographs for every product, and for nothing else', () => {
+    expect(Object.keys(manifest).sort()).toEqual(products.map((p) => p.slug).sort());
+    for (const [slug, list] of entries) expect(list.length, slug).toBeGreaterThan(0);
   });
 
-  it('gives every image a blur placeholder and intrinsic size', () => {
-    for (const [slug, images] of entries) {
-      expect(images.length, slug).toBeGreaterThan(0);
-      for (const img of images) {
-        expect(img.blurDataURL.startsWith('data:image/')).toBe(true);
-        expect(img.width).toBeGreaterThan(0);
-        expect(img.height).toBeGreaterThan(0);
-        expect(img.widths.length).toBeGreaterThan(0);
-      }
+  it('gives every image a small blur placeholder and an intrinsic size', () => {
+    for (const image of images) {
+      expect(image.blurDataURL.startsWith('data:image/')).toBe(true);
+      expect(image.blurDataURL.length).toBeLessThan(2000);
+      expect(image.width).toBeGreaterThan(0);
+      expect(image.height).toBeGreaterThan(0);
     }
   });
 
-  it('points at files that actually exist on disk', () => {
-    for (const [, images] of entries) {
-      for (const img of images) {
-        expect(existsSync(path.join(process.cwd(), 'public', img.src))).toBe(true);
-        expect(existsSync(path.join(process.cwd(), 'public', img.srcAvif))).toBe(true);
-      }
+  it('points at files that exist, named by their content so they can be cached for good', () => {
+    for (const image of images) {
+      expect(image.src).toMatch(/\/\d+-[0-9a-f]{8}\.webp$/);
+      expect(existsSync(path.join(process.cwd(), 'public', image.src)), image.src).toBe(true);
     }
   });
 
-  it('excludes the AI-generated Mamra Badam image', () => {
-    expect(JSON.stringify(manifest)).not.toContain('ChatGPT');
-    expect(manifest['kashmiri-mamra-badam' as keyof typeof manifest]).toHaveLength(3);
+  it('keeps the original of every edited photograph', () => {
+    const stock = new Set(imageCredits.map((credit) => credit.slug));
+    for (const [slug] of entries) {
+      if (stock.has(slug)) continue;
+      expect(existsSync(path.join(process.cwd(), 'assets', 'originals', slug)), slug).toBe(true);
+    }
   });
+});
 
-  it('keeps every derivative small enough for mobile', () => {
-    for (const [, images] of entries) {
-      for (const img of images) {
-        expect(img.blurDataURL.length).toBeLessThan(2000);
-      }
+describe('photograph descriptions', () => {
+  it('gives every pack photograph its own words', () => {
+    for (const product of products) {
+      const alts = product.images.map((image) => image.alt);
+      expect(new Set(alts).size, product.slug).toBe(alts.length);
+      for (const alt of alts) expect(alt, product.slug).not.toMatch(/photograph \d/);
     }
   });
 });
