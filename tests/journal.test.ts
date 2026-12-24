@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { articles, getArticle, getOtherArticles, readingMinutes } from '@/content/journal';
+import { articles, getArticle, readingMinutes } from '@/content/journal';
 import { faqGroups, faqEntries } from '@/content/faq';
 import { repo } from '@/lib/commerce/local';
 
 describe('journal', () => {
-  it('carries five articles', () => {
-    expect(articles).toHaveLength(5);
+  it('carries three articles', () => {
+    expect(articles).toHaveLength(3);
   });
 
   it('gives every article a unique slug', () => {
@@ -60,14 +60,8 @@ describe('journal', () => {
   });
 
   it('finds an article by slug, and nothing by a wrong one', () => {
-    expect(getArticle('reading-saffron-quality')?.title).toContain('Saffron');
+    expect(getArticle('reading-saffron-quality')?.title).toContain('saffron');
     expect(getArticle('nope')).toBeUndefined();
-  });
-
-  it('suggests other articles without repeating the one being read', () => {
-    const others = getOtherArticles('from-orchard-to-table');
-    expect(others).toHaveLength(3);
-    expect(others.map((article) => article.slug)).not.toContain('from-orchard-to-table');
   });
 
   it('only ever links related products that exist', () => {
@@ -94,8 +88,8 @@ describe('journal', () => {
 });
 
 describe('faq', () => {
-  it('has at least eight entries across at least three groups', () => {
-    expect(faqGroups.length).toBeGreaterThanOrEqual(3);
+  it('has at least eight entries in named groups', () => {
+    expect(faqGroups.length).toBeGreaterThanOrEqual(2);
     expect(faqEntries.length).toBeGreaterThanOrEqual(8);
   });
 
@@ -125,8 +119,9 @@ describe('faq', () => {
     expect(prose).not.toMatch(/₹\s*\d/);
   });
 
-  it('says plainly why the review sections are empty', () => {
-    const prose = faqEntries.flatMap((entry) => entry.answer).join(' ');
-    expect(prose).toMatch(/reviews we wrote ourselves/i);
+  it('says plainly that nothing is certified organic, and offers no cash on delivery', () => {
+    const organic = faqEntries.find((entry) => /organic/i.test(entry.question));
+    expect(organic?.answer[0]).toMatch(/^No\b/);
+    expect(faqEntries.flatMap((entry) => entry.answer).join(' ')).not.toMatch(/cash on delivery/i);
   });
 });

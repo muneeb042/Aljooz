@@ -1,10 +1,8 @@
 /**
  * Frequently asked questions.
  *
- * Answers stay general where the fact is not yet known — there is no confirmed
- * dispatch schedule, courier or returns window, so nothing here invents one.
- * Rates and timelines live on /shipping, which is the single place to update
- * when the real ones arrive.
+ * There is no confirmed dispatch schedule, courier or returns window, so
+ * nothing here invents one. Charges live on /shipping.
  */
 
 export interface FaqEntry {
@@ -21,44 +19,39 @@ export interface FaqGroup {
 export const faqGroups: FaqGroup[] = [
   {
     id: 'products',
-    title: 'The products',
+    title: 'Products',
     entries: [
       {
-        question: 'Is everything really from Kashmir?',
+        question: 'Is everything from Kashmir?',
         answer: [
-          'Everything grown in Kashmir is sourced in Kashmir — the walnuts, almonds, saffron, honey, kahwa and rose preparations. Where an item is not a Kashmiri crop, such as a spice blend or an attar, the product page says so rather than letting the brand name imply otherwise.',
-          'Every pack is filled and sealed at Chadoora in Budgam.',
+          'Everything that grows in Kashmir is bought in Kashmir, including the walnuts, almonds, saffron, honey and rajma. Where something is not a Kashmiri crop, such as a spice blend or a perfume oil, its product page says so. Everything is packed in Chadoora, Budgam.',
         ],
       },
       {
-        question: 'Why are your walnut kernels darker than the ones I usually buy?',
+        question: 'Why are your walnuts darker than the ones I usually buy?',
+        answer: ['They have not been bleached. The natural colour is light brown and varies a little.'],
+      },
+      {
+        question: 'My honey has turned solid. Is it still good?',
         answer: [
-          'Because they have not been bleached. Commercial kernels are often treated to a uniform pale colour; ours are left as they came out of the shell, which means a natural light-brown that varies between batches.',
+          'Yes. Raw honey sets in the cold. Stand the jar in warm water and it will loosen again.',
         ],
       },
       {
-        question: 'Why does my honey look different from the last jar?',
+        question: 'Are your products certified organic?',
         answer: [
-          'Raw honey changes with the season and with the blossom it came from, and it crystallises in the cold. Colour, thickness and flavour shifting between jars is what unheated honey does. Standing the jar in warm water will loosen it again.',
-        ],
-      },
-      {
-        question: 'Is the saffron whole or powdered?',
-        answer: [
-          'Whole stigmas, always. Powder is where saffron is most easily adulterated, and whole threads let you judge the colour and aroma yourself. There is a short guide to that in the journal.',
+          'No. Some of our labels use the word organic, but we do not hold a certificate, so this site makes no organic claim.',
         ],
       },
       {
         question: 'How should I store what I buy?',
         answer: [
-          'Every product page carries storage instructions specific to that item. As a rule: cool, dry, out of direct sunlight, and airtight once opened. Nuts and oils keep longest refrigerated.',
+          'Each product page says how. In general, keep things cool, dry, out of the sun and airtight. Nuts and oils last longest in the fridge.',
         ],
       },
       {
-        question: 'Do you sell wholesale or in bulk?',
-        answer: [
-          'Get in touch and say what you need. The range is small and packed in small batches, so larger quantities depend on the season.',
-        ],
+        question: 'Do you sell in bulk?',
+        answer: ['Contact us with what you need. What we can supply depends on the season.'],
       },
     ],
   },
@@ -67,69 +60,33 @@ export const faqGroups: FaqGroup[] = [
     title: 'Orders and delivery',
     entries: [
       {
-        question: 'Where do you deliver?',
+        question: 'Where do you deliver, and what does it cost?',
         answer: [
-          'Across India. Orders are dispatched from Chadoora, Budgam, in Kashmir.',
+          'We deliver across India for one flat charge, with a minimum order. Both are shown at the top of every page and at checkout.',
         ],
       },
       {
-        question: 'What does delivery cost, and how long does it take?',
+        question: 'How long does delivery take?',
         answer: [
-          'A flat delivery charge applies to every order, and there is a minimum order value. Both are stated in the bar at the top of every page, shown again at checkout, and set out in full on the shipping page. Delivery times vary with the destination — the valley is a long way from most of India, and winter weather can add to it.',
+          'It depends on where you are. Parcels leave from Kashmir, and winter weather can slow them down.',
         ],
       },
       {
         question: 'Can I change or cancel an order?',
         answer: [
-          'If it has not been dispatched, yes — contact us with your order reference as soon as you can. Once a parcel has left, it has to be handled as a return.',
+          'Yes, if it has not been sent yet. Contact us with your order reference as soon as you can. After that it is handled as a return.',
         ],
       },
       {
-        question: 'How is fragile packaging handled?',
+        question: 'What if something arrives damaged?',
         answer: [
-          'Glass is double-wrapped and tins are sealed before they go into the outer box. If something arrives damaged, photograph it before unpacking further and contact us.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'payments',
-    title: 'Payments and returns',
-    entries: [
-      {
-        question: 'What payment methods do you accept?',
-        answer: [
-          'UPI, cards, net banking, wallets and cash on delivery. Card and UPI details are entered on the payment provider’s own secure page — never on this site.',
+          'Take photographs before you unpack any further, then contact us with your order reference.',
         ],
       },
       {
         question: 'Can I return something?',
         answer: [
-          'Food and cosmetics that have been opened cannot be resold, so returns are limited to items that arrive damaged, wrong or unopened. The returns page sets out what applies.',
-        ],
-      },
-      {
-        question: 'Do you have a shop I can visit?',
-        answer: [
-          'AL-JOOZ packs and markets from Chadoora in Budgam. Get in touch before travelling — this is a packing address, not a shopfront.',
-        ],
-      },
-    ],
-  },
-  {
-    id: 'reviews',
-    title: 'Reviews and trust',
-    entries: [
-      {
-        question: 'Why are there no reviews on your products?',
-        answer: [
-          'Because nobody has left one yet. We would rather show an empty review section than reviews we wrote ourselves, so the section stays empty until real ones arrive.',
-        ],
-      },
-      {
-        question: 'Are your products certified organic?',
-        answer: [
-          'Some product descriptions use the word organic, because that is how AL-JOOZ describes them. We do not hold certification to put behind that claim, so you will not find an organic badge anywhere on this site. Where a claim is not verified, it is not advertised as one.',
+          'You can return items that arrive damaged, wrong or unopened. Opened food and cosmetics cannot be returned. The returns page has the details.',
         ],
       },
     ],

@@ -6,7 +6,7 @@ import { documentFor, rankBy, scoreDocument, type SearchDocument } from './match
  *
  * Built from the catalogue at build time and served as a plain JSON file, so
  * the instant-search dialog can rank locally without the catalogue — or a
- * search library — ever entering the client bundle. Eighteen products make a
+ * search library — ever entering the client bundle. Two dozen products make a
  * file small enough to fetch once on the first keystroke.
  *
  * It carries the same fields the server scores on, so the dialog and the

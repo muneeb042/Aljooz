@@ -1,17 +1,13 @@
 import type { Category } from '@/lib/commerce/types';
 
-/**
- * The AL-JOOZ range divides into a food-first "kitchen" group that leads the
- * store, and a "more" group gathered under "More from Kashmir".
- */
+/** Food first (`kitchen`), then everything that is not food (`more`). */
 export const categories: Category[] = [
   {
     id: 'dry-fruits',
     slug: 'dry-fruits',
     name: 'Dry Fruits',
-    tagline: 'Walnuts and almonds from Himalayan orchards',
-    description:
-      'Kashmir grows its walnuts and almonds slowly, at altitude, through long cold winters. The kernels come out denser and higher in oil than nuts grown on the plains. Ours are hand-shelled, unpolished and left the colour nature made them.',
+    tagline: 'Walnuts and almonds',
+    description: 'Hand-shelled walnuts and unpolished Mamra almonds.',
     group: 'kitchen',
     order: 1,
   },
@@ -19,9 +15,8 @@ export const categories: Category[] = [
     id: 'saffron',
     slug: 'saffron',
     name: 'Saffron',
-    tagline: 'Hand-harvested Kashmiri kesar',
-    description:
-      'Every autumn the saffron fields of Kashmir flower for a few short weeks, and every stigma is picked by hand at dawn. What reaches you is deep crimson, strongly aromatic, and packed whole rather than powdered.',
+    tagline: 'Whole Kashmiri kesar',
+    description: 'Whole red threads, picked by hand and never powdered.',
     group: 'kitchen',
     order: 2,
   },
@@ -29,9 +24,8 @@ export const categories: Category[] = [
     id: 'honey',
     slug: 'honey',
     name: 'Honey',
-    tagline: 'Raw honey from Kashmir’s blossoms',
-    description:
-      'Honey gathered from Kashmiri forest and orchard blossom — dark forest honey, pale acacia, and saffron-infused — filtered only enough to clear it and never heated into anonymity. Colour, thickness and flavour shift with the season, as raw honey should.',
+    tagline: 'Raw honey from Kashmir',
+    description: 'Dark forest honey, light acacia honey and honey with saffron.',
     group: 'kitchen',
     order: 3,
   },
@@ -39,9 +33,8 @@ export const categories: Category[] = [
     id: 'tea-kahwa',
     slug: 'tea-kahwa',
     name: 'Tea & Kahwa',
-    tagline: 'The valley’s afternoon ritual',
-    description:
-      'Kahwa is what Kashmir pours for a guest: green tea warmed with whole spices and finished with saffron. Ours is blended to be made in a cup, not a samovar, without losing the character of the original, and comes sweetened or sugar-free.',
+    tagline: 'Kashmiri green tea',
+    description: 'Green tea with whole spices and saffron. Sweetened or sugar free.',
     group: 'kitchen',
     order: 4,
   },
@@ -49,9 +42,8 @@ export const categories: Category[] = [
     id: 'spices',
     slug: 'spices',
     name: 'Spices',
-    tagline: 'Ground for aroma, not for volume',
-    description:
-      'Whole spices, selected by hand and ground in small batches so the oils are still in them when they reach your kitchen. Kashmiri chilli is the one to know: it lends a deep red colour with far less heat than the chillies grown on the plains. Nothing is coloured, bulked or extended.',
+    tagline: 'Chilli, hing and masala',
+    description: 'Kashmiri chilli gives a deep red colour with little heat.',
     group: 'kitchen',
     order: 5,
   },
@@ -59,9 +51,8 @@ export const categories: Category[] = [
     id: 'pulses-grains',
     slug: 'pulses-grains',
     name: 'Pulses & Grains',
-    tagline: 'Slow-grown at altitude',
-    description:
-      'Kashmiri rajma is a different bean from the one sold on the plains — smaller, thinner-skinned, and grown through a short mountain season. It cooks softer and takes on far more of what it is cooked in.',
+    tagline: 'Kashmiri rajma',
+    description: 'Small mountain rajma that cooks soft.',
     group: 'kitchen',
     order: 6,
   },
@@ -69,9 +60,8 @@ export const categories: Category[] = [
     id: 'traditional-foods',
     slug: 'traditional-foods',
     name: 'Traditional Foods',
-    tagline: 'Recipes kept the long way round',
-    description:
-      'Preparations that take time and reward it — rose petals cured slowly into gulkand, made the way they have been made for generations rather than the way that is quickest.',
+    tagline: 'Gulkand',
+    description: 'Rose petals preserved slowly in honey.',
     group: 'kitchen',
     order: 7,
   },
@@ -79,9 +69,8 @@ export const categories: Category[] = [
     id: 'natural-oils',
     slug: 'natural-oils',
     name: 'Natural Oils',
-    tagline: 'Pressed from Kashmiri kernels',
-    description:
-      'Almond, walnut and apricot oils pressed from Kashmiri kernels, plus lavender distilled from flower. Nothing is blended in, and nothing is added to make them keep longer.',
+    tagline: 'Almond, walnut, apricot, lavender',
+    description: 'Oils for skin, hair and the kitchen.',
     group: 'more',
     order: 8,
   },
@@ -89,9 +78,8 @@ export const categories: Category[] = [
     id: 'wellness',
     slug: 'wellness',
     name: 'Wellness',
-    tagline: 'From the high Himalaya',
-    description:
-      'A small, careful selection of traditional Himalayan preparations, purified and packed without fillers.',
+    tagline: 'Himalayan shilajit',
+    description: 'Shilajit resin from the high Himalaya.',
     group: 'more',
     order: 9,
   },
@@ -99,9 +87,8 @@ export const categories: Category[] = [
     id: 'beauty-care',
     slug: 'beauty-care',
     name: 'Beauty & Care',
-    tagline: 'Saffron and rose, for the skin',
-    description:
-      'Kashmir has used saffron and rose on the skin for as long as it has used them in the kitchen. These are gentle everyday formulations built around both.',
+    tagline: 'Saffron and rose skincare',
+    description: 'Face wash, cream and rose water.',
     group: 'more',
     order: 10,
   },
@@ -109,9 +96,8 @@ export const categories: Category[] = [
     id: 'fragrance',
     slug: 'fragrance',
     name: 'Fragrance',
-    tagline: 'Concentrated attar',
-    description:
-      'A concentrated perfume oil in the attar tradition — warm, deep and worn a drop at a time.',
+    tagline: 'Perfume oil',
+    description: 'A concentrated perfume oil, worn a drop at a time.',
     group: 'more',
     order: 11,
   },

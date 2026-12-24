@@ -5,8 +5,8 @@
  * PIN code and the Instagram profile. `readOffPackaging` below keeps the
  * provenance trail — including that the printed cell numbers misread.
  *
- * Still unconfirmed and therefore empty: GSTIN, Facebook, YouTube. `hours` is
- * a plausible default AL-JOOZ has not yet corrected.
+ * Still unconfirmed and therefore empty: GSTIN, opening hours, the grievance
+ * officer, Facebook and YouTube.
  *
  * These strings appear in the footer, on /contact, in Organization structured
  * data and in the order confirmation copy. Anything still unconfirmed is left
@@ -42,8 +42,17 @@ export const business = {
     facebook: '',
     youtube: '',
   },
-  /** Business hours shown on /contact. Not yet confirmed by AL-JOOZ. */
-  hours: 'Monday to Saturday, 10am – 6pm IST',
+  /**
+   * Read off six pack photographs that all agree (almond oil, honey, hing,
+   * gulkand, Masala Tikki, Mamra Badam). The kahwa tin and lavender oil labels
+   * print it one digit short. Check it against the licence before launch.
+   */
+  fssai: '21025072000262',
+  /** Everything below is empty until AL-JOOZ supplies it, and shows nowhere. */
+  gstin: '',
+  hours: '',
+  /** The E-Commerce Rules, 2020 ask for a named person with contact details. */
+  grievanceOfficer: { name: '', email: '', phone: '' },
 } as const;
 
 /**

@@ -1,5 +1,5 @@
 /**
- * The journal.
+ * The guides, served under /journal.
  *
  * Written from what is generally known about Kashmiri produce and from what
  * the packaging itself states. There are no statistics, no named growers, no

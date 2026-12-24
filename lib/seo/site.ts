@@ -22,8 +22,8 @@ export const IS_DEMO_STORE = IS_DEMO_PRICING || IS_DEMO_BUSINESS_DETAILS;
  * still answers with the demo one. A store Google can find, whose checkout then
  * says no payment will be taken, is worse than a store Google cannot find yet.
  *
- * Set this to false once RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET are configured
- * and one real test transaction has gone through. Nothing else needs changing.
+ * Razorpay keys alone are not enough. See "Required before real launch" in the
+ * README, and set this to false only when that list is done.
  */
 export const IS_PRELAUNCH = true;
 

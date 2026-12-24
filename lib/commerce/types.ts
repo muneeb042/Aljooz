@@ -42,8 +42,6 @@ export interface Variant {
 
 export interface ProductImage {
   src: string;
-  /** AVIF sibling of `src`, preferred by the browser when supported. */
-  srcAvif?: string;
   width: number;
   height: number;
   blurDataURL: string;
@@ -78,6 +76,9 @@ export interface Product {
   origin: string;
   howToUse: string[];
   storage: string;
+  ingredients?: string;
+  allergens?: string;
+  warning?: string;
   nutrition?: NutritionRow[];
   images: ProductImage[];
   variants: Variant[];

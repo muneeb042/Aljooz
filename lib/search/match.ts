@@ -24,7 +24,7 @@ const WEIGHTS = {
 const CATEGORY_QUERY_BONUS = 12;
 
 /**
- * The store is food-first by an explicit decision: the six Kashmiri Kitchen
+ * The store is food-first by an explicit decision: the food
  * categories lead, and oils, wellness, beauty and fragrance sit behind them.
  * Search has to honour that, or a bare ingredient query answers with the wrong
  * shelf — "almond" returned Almond Oil above the Mamra almonds, and "walnut"
@@ -120,8 +120,9 @@ export function scoreDocument(
     let tokenScore = 0;
     for (const [field, haystack] of Object.entries(fields) as [keyof typeof WEIGHTS, string][]) {
       if (!haystack.includes(token)) continue;
-      // A whole-word hit is worth more than a hit inside a longer word.
-      const wholeWord = new RegExp(`(^| )${token}( |$)`).test(haystack);
+      // A whole-word hit is worth more than a hit inside a longer word, and
+      // "almonds" is a whole-word hit for "almond".
+      const wholeWord = new RegExp(`(^| )${token}s?( |$)`).test(haystack);
       tokenScore += WEIGHTS[field] * (wholeWord ? 1 : 0.5);
       matchedOn.add(field);
     }
