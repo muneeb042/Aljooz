@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { GoldRule } from '@/components/brand/GoldRule';
+import { CheckoutClosed } from '@/components/checkout/CheckoutClosed';
 import { CheckoutForm } from '@/components/checkout/CheckoutForm';
-import { getPaymentProvider } from '@/lib/payments/provider';
+import { getCheckoutMode } from '@/lib/payments/provider';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 export const dynamic = 'force-dynamic';
 
 export default function CheckoutPage() {
-  const { mode } = getPaymentProvider();
+  const mode = getCheckoutMode();
 
   return (
     <Container className="py-12 sm:py-16">
@@ -30,7 +31,7 @@ export default function CheckoutPage() {
         description="Delivery details and payment. Your order is confirmed on the next page."
       />
       <GoldRule className="my-10" />
-      <CheckoutForm paymentMode={mode} />
+      {mode === 'closed' ? <CheckoutClosed /> : <CheckoutForm paymentMode={mode} />}
     </Container>
   );
 }

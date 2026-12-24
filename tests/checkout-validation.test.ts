@@ -4,6 +4,7 @@ import {
   checkoutRequestSchema,
   fieldErrors,
   INDIAN_STATES,
+  MAX_ORDER_LINES,
   PAYMENT_METHODS,
 } from '@/lib/validation/checkout';
 
@@ -30,6 +31,23 @@ describe('checkoutSchema', () => {
   it('rejects a phone number that is not ten digits', () => {
     expect(checkoutSchema.safeParse({ ...valid, phone: '98123456' }).success).toBe(false);
     expect(checkoutSchema.safeParse({ ...valid, phone: '98123456789' }).success).toBe(false);
+  });
+
+  it('accepts a mobile number the way people write it, and stores ten digits', () => {
+    for (const phone of ['98123 45678', '+91 98123-45678', '+919812345678', '09812345678', '919812345678']) {
+      const result = checkoutSchema.safeParse({ ...valid, phone });
+      expect(result.success, phone).toBe(true);
+      if (result.success) expect(result.data.phone).toBe('9812345678');
+    }
+  });
+
+  it('rejects a state that is not one, and an address no courier could print', () => {
+    expect(checkoutSchema.safeParse({ ...valid, state: 'Narnia' }).success).toBe(false);
+    expect(checkoutSchema.safeParse({ ...valid, address1: 'x'.repeat(200_000) }).success).toBe(false);
+  });
+
+  it('offers no cash on delivery, which nothing here can collect', () => {
+    expect(PAYMENT_METHODS).not.toContain('cod');
   });
 
   it('rejects a PIN code starting with zero', () => {
@@ -156,5 +174,10 @@ describe('checkoutRequestSchema', () => {
       lines: [{ ...lines[0], quantity: 1000 }],
     });
     expect(result.success).toBe(false);
+  });
+
+  it('caps the number of lines in one request', () => {
+    const many = Array.from({ length: MAX_ORDER_LINES + 1 }, () => lines[0]);
+    expect(checkoutRequestSchema.safeParse({ customer: valid, lines: many }).success).toBe(false);
   });
 });

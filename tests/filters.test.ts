@@ -122,11 +122,6 @@ describe('applyFilters — sorting', () => {
     expect(result).toEqual([...result].sort((a, b) => b - a));
   });
 
-  it('sorts newest first by creation date', () => {
-    const result = applyFilters(products, state({ sort: 'newest' })).map((p) => p.createdAt);
-    expect(result).toEqual([...result].sort((a, b) => b.localeCompare(a)));
-  });
-
   it('puts featured products first under the default sort', () => {
     const result = applyFilters(products, state());
     const featuredCount = products.filter((p) => p.featured).length;
@@ -144,7 +139,6 @@ describe('applyFilters — sorting', () => {
       'featured',
       'price-asc',
       'price-desc',
-      'newest',
     ]);
     expect(SORT_ORDERS.every((option) => option.label.length > 0)).toBe(true);
   });
@@ -179,7 +173,7 @@ describe('URL round-tripping', () => {
   });
 
   it('round-trips a partially populated state', () => {
-    const original = state({ categories: ['spices'], sort: 'newest' });
+    const original = state({ categories: ['spices'], sort: 'price-asc' });
     expect(parseFilters(serializeFilters(original))).toEqual(original);
   });
 

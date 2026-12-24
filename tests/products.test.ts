@@ -95,10 +95,4 @@ describe('product catalogue', () => {
   it('has enough bestsellers to fill the homepage grid', () => {
     expect(products.filter((p) => p.bestseller).length).toBeGreaterThanOrEqual(8);
   });
-
-  it('orders createdAt deterministically for newest-first sorting', () => {
-    const dates = products.map((p) => Date.parse(p.createdAt));
-    expect(dates.every((d) => Number.isFinite(d))).toBe(true);
-    expect(new Set(dates).size).toBe(products.length);
-  });
 });

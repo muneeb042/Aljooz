@@ -11,10 +11,10 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import type { CartLine, CartLineView, CartTotals, Coupon, Product } from '@/lib/commerce/types';
+import type { CartLine, CartLineView, CartProduct, CartTotals, Coupon } from '@/lib/commerce/types';
 import { cartReducer, lineKey } from './reducer';
 import { computeTotals, couponDiscount } from './totals';
-import { loadCart, saveCart } from './storage';
+import { loadCart, saveCart, subscribeToCart } from './storage';
 import { resolveCartLines } from './resolve';
 
 interface CartContextValue {
@@ -27,6 +27,8 @@ interface CartContextValue {
   isOpen: boolean;
   /** Announced politely to screen readers after the last cart change. */
   announcement: string;
+  /** Set when a saved line was dropped because the product is no longer sold. */
+  notice: string | null;
   add: (productId: string, variantId: string, quantity?: number) => void;
   setQuantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
@@ -53,18 +55,35 @@ export function CartProvider({
 }: {
   children: React.ReactNode;
   /** Passed from the server layout so the client bundle carries no catalogue import. */
-  products: Product[];
+  products: CartProduct[];
 }) {
   const [lines, dispatch] = useReducer(cartReducer, []);
   const hydrated = useSyncExternalStore(noopSubscribe, clientSnapshot, serverSnapshot);
   const [isOpen, setIsOpen] = useState(false);
   const [coupon, setCoupon] = useState<Coupon | null>(null);
   const [announcement, setAnnouncement] = useState('');
+  const [notice, setNotice] = useState<string | null>(null);
   const firstRender = useRef(true);
+  const catalogue = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
   useEffect(() => {
-    dispatch({ type: 'hydrate', lines: loadCart() });
-  }, []);
+    const known = (line: CartLine) =>
+      catalogue.get(line.productId)?.variants.some((v) => v.id === line.variantId) ?? false;
+
+    function hydrate() {
+      const stored = loadCart();
+      const lines = stored.filter(known);
+      if (lines.length < stored.length) {
+        setNotice('Something you added earlier is no longer sold, so it has left your cart.');
+      }
+      dispatch({ type: 'hydrate', lines });
+    }
+
+    hydrate();
+    // Another tab changed the cart. Take its version, so this tab's next save
+    // does not overwrite what was just added there.
+    return subscribeToCart(hydrate);
+  }, [catalogue]);
 
   useEffect(() => {
     // Skip the initial render so an empty cart never overwrites stored lines
@@ -75,8 +94,6 @@ export function CartProvider({
     }
     saveCart(lines);
   }, [lines]);
-
-  const catalogue = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 
   // Shared with the checkout route, so the cart the customer sees and the order
   // the server prices are computed by exactly the same code.
@@ -89,9 +106,9 @@ export function CartProvider({
 
   const add = useCallback(
     (productId: string, variantId: string, quantity = 1) => {
-      dispatch({ type: 'add', productId, variantId, quantity });
       const product = catalogue.get(productId);
       const variant = product?.variants.find((v) => v.id === variantId);
+      dispatch({ type: 'add', productId, variantId, quantity, max: variant?.inventory });
       setAnnouncement(
         product && variant
           ? `${product.name}, ${variant.label}, added to your cart.`
@@ -126,6 +143,7 @@ export function CartProvider({
       hydrated,
       isOpen,
       announcement,
+      notice,
       add,
       setQuantity,
       remove,
@@ -134,7 +152,7 @@ export function CartProvider({
       open: () => setIsOpen(true),
       close: () => setIsOpen(false),
     }),
-    [lines, view, totals, coupon, hydrated, isOpen, announcement, add, setQuantity, remove, clear],
+    [lines, view, totals, coupon, hydrated, isOpen, announcement, notice, add, setQuantity, remove, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

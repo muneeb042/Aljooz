@@ -24,6 +24,9 @@ export function generateStaticParams() {
   return repo.getCategories().map((category) => ({ category: category.slug }));
 }
 
+// Every address is known at build time, so any other one is a real 404.
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { category: slug } = await params;
   const category = repo.getCategory(slug);

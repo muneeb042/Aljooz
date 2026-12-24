@@ -22,6 +22,12 @@ describe('search', () => {
     expect(repo.search('gulab jal').map((r) => r.product.slug)).toContain('rose-water');
   });
 
+  it('matches Hindi written in Devanagari', () => {
+    expect(repo.search('केसर')[0].product.slug).toBe('kashmiri-saffron');
+    expect(repo.search('अखरोट')[0].product.slug).toBe('kashmiri-walnut-kernels');
+    expect(repo.search('गुलाब जल').map((r) => r.product.slug)).toContain('rose-water');
+  });
+
   it('leads with the exact product on a multi-word query', () => {
     expect(repo.search('walnut oil')[0].product.slug).toBe('walnut-oil');
     expect(repo.search('saffron cream')[0].product.slug).toBe('kashmiri-saffron-cream');

@@ -21,14 +21,13 @@ export const INDIAN_PHONE = /^[6-9]\d{9}$/;
 /** Six digits; no Indian PIN code begins with zero. */
 export const INDIAN_PINCODE = /^[1-9]\d{5}$/;
 
-export const PAYMENT_METHODS = ['upi', 'card', 'netbanking', 'wallet', 'cod'] as const;
+export const PAYMENT_METHODS = ['upi', 'card', 'netbanking', 'wallet'] as const;
 
 export const PAYMENT_METHOD_LABELS: Record<(typeof PAYMENT_METHODS)[number], string> = {
   upi: 'UPI',
   card: 'Card',
   netbanking: 'Net banking',
   wallet: 'Wallet',
-  cod: 'Cash on delivery',
 };
 
 /** States and union territories, for the address select. */
@@ -71,8 +70,29 @@ export const INDIAN_STATES = [
   'West Bengal',
 ] as const;
 
+/** Longest an address line or city may be. Real ones are far shorter. */
+const MAX_LINE = 120;
+
+/** One request can hold every pack in the range and still sit below this. */
+export const MAX_ORDER_LINES = 50;
+
 const required = (label: string) =>
-  z.string().check(z.trim(), z.minLength(1, `${label} is required.`));
+  z
+    .string()
+    .check(
+      z.trim(),
+      z.minLength(1, `${label} is required.`),
+      z.maxLength(MAX_LINE, `Keep ${label.toLowerCase()} to ${MAX_LINE} characters.`),
+    );
+
+/**
+ * People type their number the way they say it: "98123 45678", "+91 98123-45678",
+ * "098123 45678". All three are the same ten digits.
+ */
+export function normalisePhone(value: string): string {
+  const digits = value.replace(/[\s().-]/g, '');
+  return digits.replace(/^(?:\+91|0091|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+}
 
 export const checkoutSchema = z.object({
   fullName: z
@@ -84,14 +104,17 @@ export const checkoutSchema = z.object({
     ),
   phone: z
     .string()
-    .check(z.trim(), z.regex(INDIAN_PHONE, 'Enter a 10-digit Indian mobile number.')),
-  email: z.pipe(z.string().check(z.trim()), z.email('Enter a valid email address.')),
+    .check(z.overwrite(normalisePhone), z.regex(INDIAN_PHONE, 'Enter a 10-digit Indian mobile number.')),
+  email: z.pipe(
+    z.string().check(z.trim(), z.maxLength(254, 'Enter a valid email address.')),
+    z.email('Enter a valid email address.'),
+  ),
   address1: required('Address'),
   address2: z.optional(
     z.string().check(z.trim(), z.maxLength(120, 'Keep this line to 120 characters.')),
   ),
   city: required('City'),
-  state: required('State'),
+  state: z.enum(INDIAN_STATES, 'Select a state.'),
   pincode: z
     .string()
     .check(z.trim(), z.regex(INDIAN_PINCODE, 'Enter a valid 6-digit PIN code.')),
@@ -126,7 +149,15 @@ export const checkoutRequestSchema = z.object({
           ),
       }),
     )
-    .check(z.minLength(1, 'Your cart is empty.')),
+    .check(
+      z.minLength(1, 'Your cart is empty.'),
+      z.maxLength(MAX_ORDER_LINES, 'That is more items than one order can hold.'),
+    ),
+  /**
+   * One key per attempt to order, made by the browser. Sending the same key
+   * again returns the first order instead of creating a second.
+   */
+  idempotencyKey: z.optional(z.string().check(z.regex(/^[\w-]{8,64}$/))),
 });
 
 export type CheckoutRequest = z.infer<typeof checkoutRequestSchema>;

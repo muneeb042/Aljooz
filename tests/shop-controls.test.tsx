@@ -212,9 +212,9 @@ describe('SortSelect', () => {
     const onChange = vi.fn();
     render(<SortSelect value="featured" onChange={onChange} />);
 
-    await userEvent.selectOptions(screen.getByLabelText('Sort'), 'newest');
+    await userEvent.selectOptions(screen.getByLabelText('Sort'), 'price-desc');
 
-    expect(onChange).toHaveBeenCalledWith('newest');
+    expect(onChange).toHaveBeenCalledWith('price-desc');
   });
 });
 

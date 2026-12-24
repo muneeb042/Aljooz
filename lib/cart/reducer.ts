@@ -9,7 +9,8 @@ export function lineKey(productId: string, variantId: string): string {
 }
 
 export type CartAction =
-  | { type: 'add'; productId: string; variantId: string; quantity: number }
+  /** `max` is the most of this pack one order may hold, when the caller knows it. */
+  | { type: 'add'; productId: string; variantId: string; quantity: number; max?: number }
   | { type: 'setQuantity'; key: string; quantity: number }
   | { type: 'remove'; key: string }
   | { type: 'clear' }
@@ -18,15 +19,15 @@ export type CartAction =
 /** Guards against a stale tab or a hand-edited localStorage value. */
 export const MAX_QUANTITY_PER_LINE = 99;
 
-function clamp(quantity: number): number {
+function clamp(quantity: number, max = MAX_QUANTITY_PER_LINE): number {
   if (!Number.isFinite(quantity)) return 0;
-  return Math.min(Math.max(Math.trunc(quantity), 0), MAX_QUANTITY_PER_LINE);
+  return Math.min(Math.max(Math.trunc(quantity), 0), max, MAX_QUANTITY_PER_LINE);
 }
 
 export function cartReducer(state: CartLine[], action: CartAction): CartLine[] {
   switch (action.type) {
     case 'add': {
-      const quantity = clamp(action.quantity);
+      const quantity = clamp(action.quantity, action.max);
       if (quantity === 0) return state;
 
       const key = lineKey(action.productId, action.variantId);
@@ -35,7 +36,7 @@ export function cartReducer(state: CartLine[], action: CartAction): CartLine[] {
         return [...state, { key, productId: action.productId, variantId: action.variantId, quantity }];
       }
       return state.map((line) =>
-        line.key === key ? { ...line, quantity: clamp(line.quantity + quantity) } : line,
+        line.key === key ? { ...line, quantity: clamp(line.quantity + quantity, action.max) } : line,
       );
     }
 

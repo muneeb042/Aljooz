@@ -13,13 +13,12 @@ import { formatINR } from '@/lib/utils/format';
  * "4 stars & up" control would be a filter that can never match anything.
  */
 
-export type SortOrder = 'featured' | 'price-asc' | 'price-desc' | 'newest';
+export type SortOrder = 'featured' | 'price-asc' | 'price-desc';
 
 export const SORT_ORDERS: ReadonlyArray<{ value: SortOrder; label: string }> = [
   { value: 'featured', label: 'Featured' },
   { value: 'price-asc', label: 'Price: low to high' },
   { value: 'price-desc', label: 'Price: high to low' },
-  { value: 'newest', label: 'Newest first' },
 ];
 
 export interface FilterState {
@@ -94,8 +93,6 @@ function sortProducts(products: Product[], sort: SortOrder): Product[] {
       return products.sort((a, b) => cheapestPrice(a) - cheapestPrice(b));
     case 'price-desc':
       return products.sort((a, b) => cheapestPrice(b) - cheapestPrice(a));
-    case 'newest':
-      return products.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     case 'featured':
     default:
       return products.sort((a, b) => featuredRank(a) - featuredRank(b));

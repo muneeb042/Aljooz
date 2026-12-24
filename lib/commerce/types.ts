@@ -87,7 +87,6 @@ export interface Product {
   bestseller: boolean;
   /** True where AL-JOOZ has not yet supplied or approved this copy. */
   copyNeedsApproval: boolean;
-  createdAt: string;
 }
 
 export type Rating = 1 | 2 | 3 | 4 | 5;
@@ -118,8 +117,14 @@ export interface CartLine {
   quantity: number;
 }
 
+/**
+ * What the cart needs to know about a product. The provider wraps every page,
+ * so whatever is in here is sent with every page.
+ */
+export type CartProduct = Pick<Product, 'id' | 'slug' | 'name' | 'images' | 'variants'>;
+
 export interface CartLineView extends CartLine {
-  product: Product;
+  product: CartProduct;
   variant: Variant;
   lineTotal: number;
 }
@@ -157,7 +162,7 @@ export interface Address {
   pincode: string;
 }
 
-export type PaymentMethod = 'upi' | 'card' | 'netbanking' | 'wallet' | 'cod';
+export type PaymentMethod = 'upi' | 'card' | 'netbanking' | 'wallet';
 
 export interface Order {
   id: string;
@@ -165,6 +170,7 @@ export interface Order {
   totals: CartTotals;
   address: Address;
   paymentMethod: PaymentMethod;
+  notes?: string;
   /** 'demo' when no payment provider credentials are configured. */
   mode: 'live' | 'demo';
   createdAt: string;

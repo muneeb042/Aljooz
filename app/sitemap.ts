@@ -12,8 +12,8 @@ import { absoluteUrl } from '@/lib/seo/site';
  * they are absent here and disallowed in `app/robots.ts` — the two files have
  * to agree, or Search Console reports the contradiction as an error.
  *
- * `lastModified` is the build time for everything except products and
- * articles, which carry a real date. Inventing per-page dates would be a lie
+ * `lastModified` is the build time, except for articles, which carry a real
+ * date, and products, which have none recorded and so state none. Inventing per-page dates would be a lie
  * a crawler acts on.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -50,7 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...repo.getProducts().map((product) => ({
       url: absoluteUrl(`/product/${product.slug}`),
-      lastModified: new Date(product.createdAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),

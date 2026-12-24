@@ -2,11 +2,27 @@ import { NextResponse } from 'next/server';
 import { repo } from '@/lib/commerce/local';
 import { resolveCartLines } from '@/lib/cart/resolve';
 import { computeTotals, meetsMinimumOrder, MINIMUM_ORDER_VALUE } from '@/lib/cart/totals';
-import { checkoutRequestSchema, fieldErrors } from '@/lib/validation/checkout';
-import { getPaymentProvider } from '@/lib/payments/provider';
+import { checkoutRequestSchema, fieldErrors, type CheckoutRequest } from '@/lib/validation/checkout';
+import { getCheckoutMode, getPaymentProvider } from '@/lib/payments/provider';
 import { lineKey } from '@/lib/cart/reducer';
 import { formatINR } from '@/lib/utils/format';
-import type { Order } from '@/lib/commerce/types';
+import { rateLimit } from '@/lib/server/rate-limit';
+import { onceForKey } from '@/lib/server/recent-orders';
+import type { CartLine, Order } from '@/lib/commerce/types';
+
+const REQUESTS_PER_MINUTE = 10;
+
+/** Repeated lines for one pack are one line, so no limit can be split around. */
+function mergeLines(lines: CheckoutRequest['lines']): CartLine[] {
+  const merged = new Map<string, CartLine>();
+  for (const line of lines) {
+    const key = lineKey(line.productId, line.variantId);
+    const existing = merged.get(key);
+    if (existing) existing.quantity += line.quantity;
+    else merged.set(key, { ...line, key });
+  }
+  return [...merged.values()];
+}
 
 /**
  * Order creation.
@@ -16,9 +32,20 @@ import type { Order } from '@/lib/commerce/types';
  *
  * Without Razorpay credentials the demo provider answers, and the response
  * says `mode: 'demo'` so the confirmation page can say plainly that no payment
- * was taken and nothing will be dispatched.
+ * was taken and nothing will be dispatched. With them, the route refuses until
+ * payment can be verified; see `LIVE_PAYMENTS_READY`.
  */
 export async function POST(request: Request) {
+  const limited = rateLimit(request, 'checkout', REQUESTS_PER_MINUTE);
+  if (limited) return limited;
+
+  if (getCheckoutMode() === 'closed') {
+    return NextResponse.json(
+      { error: 'Online ordering is not open yet. Nothing has been charged.' },
+      { status: 503 },
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -39,27 +66,36 @@ export async function POST(request: Request) {
     );
   }
 
-  const { customer, lines } = parsed.data;
+  const { customer, idempotencyKey } = parsed.data;
+  const lines = mergeLines(parsed.data.lines);
+  const resolved = resolveCartLines(repo.getProducts(), lines);
 
-  const resolved = resolveCartLines(
-    repo.getProducts(),
-    lines.map((line) => ({ ...line, key: lineKey(line.productId, line.variantId) })),
-  );
-
-  // Everything sent was unknown to the catalogue — a stale tab, or a cart from
-  // before a product was withdrawn.
-  if (resolved.length === 0) {
+  // Something sent is no longer in the catalogue: a stale tab, or a cart from
+  // before a product was withdrawn. Never place a shorter order than was asked.
+  if (resolved.length < lines.length) {
+    const found = new Set(resolved.map((line) => line.key));
     return NextResponse.json(
-      { error: 'None of the items in your cart are available any more.' },
+      {
+        error: 'An item in your cart is no longer sold. Please remove it and try again.',
+        missing: lines
+          .filter((line) => !found.has(line.key))
+          .map(({ productId, variantId }) => ({ productId, variantId })),
+      },
       { status: 409 },
     );
   }
 
   const unavailable = resolved.filter((line) => line.variant.inventory < line.quantity);
   if (unavailable.length > 0) {
+    const named = unavailable.map((line) => {
+      const pack = `${line.product.name} (${line.variant.label})`;
+      return line.variant.inventory > 0
+        ? `${pack}: up to ${line.variant.inventory} per order`
+        : `${pack}: sold out`;
+    });
     return NextResponse.json(
       {
-        error: 'Some items are no longer available in that quantity.',
+        error: `Please change these in your cart. ${named.join('. ')}.`,
         unavailable: unavailable.map((line) => ({
           productId: line.productId,
           variantId: line.variantId,
@@ -81,48 +117,45 @@ export async function POST(request: Request) {
     );
   }
 
-  const receipt = `AJ-${Date.now().toString(36).toUpperCase()}`;
-  const provider = getPaymentProvider();
-
-  let payment;
   try {
-    payment = await provider.createOrder({
-      amount: totals.total,
-      currency: 'INR',
-      receipt,
+    const placed = await onceForKey(idempotencyKey, async () => {
+      const receipt = `AJ-${Date.now().toString(36).toUpperCase()}`;
+      const payment = await getPaymentProvider().createOrder({
+        amount: totals.total,
+        currency: 'INR',
+        receipt,
+      });
+
+      const order: Order = {
+        id: payment.orderId,
+        lines,
+        totals,
+        address: {
+          fullName: customer.fullName,
+          phone: customer.phone,
+          email: customer.email,
+          address1: customer.address1,
+          address2: customer.address2,
+          city: customer.city,
+          state: customer.state,
+          pincode: customer.pincode,
+        },
+        paymentMethod: customer.paymentMethod,
+        notes: customer.notes,
+        mode: payment.mode,
+        createdAt: new Date().toISOString(),
+      };
+      return { order, receipt };
     });
-  } catch {
-    // Deliberately vague to the customer, because the detail is a provider
-    // error they can do nothing with.
+
+    return NextResponse.json({ ok: true, ...placed });
+  } catch (error) {
+    // Deliberately vague to the customer, who can do nothing with a provider
+    // error, and logged in full for whoever has to fix it. No customer details.
+    console.error('[checkout] payment provider failed', error);
     return NextResponse.json(
       { error: 'We could not start the payment. Please try again in a moment.' },
       { status: 502 },
     );
   }
-
-  const order: Order = {
-    id: payment.orderId,
-    lines: resolved.map(({ key, productId, variantId, quantity }) => ({
-      key,
-      productId,
-      variantId,
-      quantity,
-    })),
-    totals,
-    address: {
-      fullName: customer.fullName,
-      phone: customer.phone,
-      email: customer.email,
-      address1: customer.address1,
-      address2: customer.address2,
-      city: customer.city,
-      state: customer.state,
-      pincode: customer.pincode,
-    },
-    paymentMethod: customer.paymentMethod,
-    mode: payment.mode,
-    createdAt: new Date().toISOString(),
-  };
-
-  return NextResponse.json({ ok: true, order, receipt });
 }

@@ -57,6 +57,16 @@ describe('CartDrawer', () => {
     expect(dialog).toHaveTextContent(walnut.variants[0].label);
   });
 
+  it('leaves focus on the plus button when a quantity changes', async () => {
+    renderDrawer();
+    await userEvent.click(screen.getByText('add walnut'));
+    const plus = await screen.findByRole('button', { name: /^increase/i });
+    plus.focus();
+    await userEvent.keyboard('{Enter}{Enter}');
+    expect(plus).toHaveFocus();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
   it('offers the checkout link once the order minimum is met', async () => {
     renderDrawer();
     await userEvent.click(screen.getByText('fill cart'));

@@ -1,7 +1,7 @@
 import type { Category, CategoryGroup, Product, SearchResult } from '@/lib/commerce/types';
 
 /**
- * Deliberately small keyword search. 18 products do not justify a search
+ * Deliberately small keyword search. A range this small does not justify a search
  * library, and shipping one would cost more bytes than the catalogue itself.
  *
  * Scoring is weighted by where the match lands, so a product named "Kashmiri
@@ -39,7 +39,9 @@ export function normalise(value: string): string {
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
+    // Any script's letters, with the vowel signs that belong to them, so a
+    // search in Devanagari or Urdu is not reduced to an empty string.
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

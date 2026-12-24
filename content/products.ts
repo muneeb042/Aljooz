@@ -73,7 +73,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep in a cool, dry place away from direct sunlight. Once opened, transfer to an airtight container; refrigeration keeps the kernels fresher for longer.',
     tags: ['bestseller', 'nuts', 'omega-3'],
-    keywords: ['walnut', 'walnuts', 'kernels', 'akhrot', 'dry fruit', 'nuts'],
+    keywords: ['अखरोट', 'walnut', 'walnuts', 'kernels', 'akhrot', 'dry fruit', 'nuts'],
     featured: true,
     bestseller: true,
     heroAlt:
@@ -108,7 +108,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Store in a cool, dry place in an airtight container. Keep away from moisture and strong odours.',
     tags: ['bestseller', 'nuts', 'mamra'],
-    keywords: ['almond', 'almonds', 'badam', 'mamra', 'dry fruit', 'nuts'],
+    keywords: ['बादाम', 'ममरा बादाम', 'almond', 'almonds', 'badam', 'mamra', 'dry fruit', 'nuts'],
     featured: true,
     bestseller: true,
     heroAlt: 'AL-JOOZ Kashmiri Mamra Badam packaging with unpolished almonds spilling from a bowl',
@@ -144,7 +144,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep in the airtight container it arrives in, away from light, heat and moisture. Stored properly, saffron holds its colour and aroma for a long time.',
     tags: ['bestseller', 'kesar', 'premium'],
-    keywords: ['saffron', 'kesar', 'zafran', 'kashmiri saffron', 'spice'],
+    keywords: ['केसर', 'saffron', 'kesar', 'zafran', 'kashmiri saffron', 'spice'],
     featured: true,
     bestseller: true,
     heroAlt: 'A jar of AL-JOOZ Kashmiri Saffron with deep crimson strands and saffron flowers',
@@ -178,7 +178,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Store at room temperature with the lid closed. Do not refrigerate. Crystallisation is natural in raw honey — warm the jar gently to reverse it. Not suitable for children under one year.',
     tags: ['honey', 'raw'],
-    keywords: ['honey', 'black forest honey', 'raw honey', 'shahad', 'kashmiri honey'],
+    keywords: ['शहद', 'honey', 'black forest honey', 'raw honey', 'shahad', 'kashmiri honey'],
     featured: true,
     bestseller: true,
     heroAlt: 'A 500 g jar of AL-JOOZ Black Forest Honey with a honey dipper and honeycomb',
@@ -211,7 +211,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
     tags: ['honey', 'raw'],
-    keywords: ['acacia honey', 'raw honey', 'kashmiri honey', 'mild honey', 'natural sweetener'],
+    keywords: ['शहद', 'acacia honey', 'raw honey', 'kashmiri honey', 'mild honey', 'natural sweetener'],
     heroAlt: 'AL-JOOZ Acacia Honey — product photography coming soon',
     packNoun: 'Acacia Honey jar',
   },
@@ -244,7 +244,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep the jar closed at room temperature, away from direct sunlight. Do not refrigerate.',
     tags: ['honey', 'saffron', 'gifting'],
-    keywords: ['saffron honey', 'kesar honey', 'raw honey', 'kashmiri saffron', 'infused honey'],
+    keywords: ['शहद', 'केसर शहद', 'saffron honey', 'kesar honey', 'raw honey', 'kashmiri saffron', 'infused honey'],
     heroAlt: 'AL-JOOZ Saffron Honey — product photography coming soon',
     packNoun: 'Saffron Honey jar',
   },
@@ -279,7 +279,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep the tin closed in a cool, dry place away from sunlight and strong smells. Use a dry spoon each time.',
     tags: ['bestseller', 'kahwa', 'saffron'],
-    keywords: ['kahwa', 'kehwa', 'kahva', 'tea', 'green tea', 'saffron tea', 'shahi'],
+    keywords: ['कहवा', 'kahwa', 'kehwa', 'kahva', 'tea', 'green tea', 'saffron tea', 'shahi'],
     featured: true,
     bestseller: true,
     heroAlt:
@@ -315,7 +315,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep the pack closed in a cool, dry place away from direct sunlight.',
     tags: ['kahwa', 'tea', 'sugar-free'],
-    keywords: ['kahwa', 'sugar free kahwa', 'kashmiri tea', 'green tea', 'saffron tea', 'kehwa'],
+    keywords: ['कहवा', 'kahwa', 'sugar free kahwa', 'kashmiri tea', 'green tea', 'saffron tea', 'kehwa'],
     heroAlt: 'AL-JOOZ Kashmiri Shahi Kahwa Sugar Free — product photography coming soon',
     packNoun: 'Shahi Kahwa Sugar Free pack',
   },
@@ -348,7 +348,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep tightly closed in a cool, dry place. Hing is strongly aromatic — store it away from other spices so it does not scent them.',
     tags: ['spice', 'tadka'],
-    keywords: ['hing', 'heing', 'asafoetida', 'spice', 'tadka', 'masala'],
+    keywords: ['हींग', 'hing', 'heing', 'asafoetida', 'spice', 'tadka', 'masala'],
     heroAlt: 'A container of AL-JOOZ Hing asafoetida beside whole spices',
     packNoun: 'Hing container',
   },
@@ -379,7 +379,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Store in a cool, dry place with the lid closed. Use a dry spoon to keep it free-flowing.',
     tags: ['spice', 'blend'],
-    keywords: ['masala', 'tikki', 'spice blend', 'chaat', 'kebab', 'curry'],
+    keywords: ['मसाला', 'masala', 'tikki', 'spice blend', 'chaat', 'kebab', 'curry'],
     heroAlt: 'A pack of AL-JOOZ Masala Tikki spice blend with whole spices around it',
     packNoun: 'Masala Tikki pack',
   },
@@ -412,7 +412,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
     tags: ['spices', 'chilli'],
-    keywords: ['kashmiri chilli', 'whole chilli', 'dried red chilli', 'lal mirch', 'degi mirch'],
+    keywords: ['लाल मिर्च', 'kashmiri chilli', 'whole chilli', 'dried red chilli', 'lal mirch', 'degi mirch'],
     heroAlt: 'AL-JOOZ Kashmiri Whole Chilli — product photography coming soon',
     packNoun: 'Kashmiri Whole Chilli pack',
   },
@@ -444,7 +444,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep in an airtight container in a cool, dry place away from sunlight.',
     tags: ['spices', 'chilli'],
-    keywords: ['kashmiri chilli powder', 'lal mirch powder', 'degi mirch', 'red chilli powder'],
+    keywords: ['लाल मिर्च', 'kashmiri chilli powder', 'lal mirch powder', 'degi mirch', 'red chilli powder'],
     heroAlt: 'AL-JOOZ Kashmiri Chilli Powder — product photography coming soon',
     packNoun: 'Kashmiri Chilli Powder pack',
   },
@@ -478,7 +478,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep in an airtight container in a cool, dry place.',
     tags: ['pulses', 'staples'],
-    keywords: ['rajma', 'kashmiri rajma', 'kidney beans', 'pulses', 'rajma chawal', 'lal rajma'],
+    keywords: ['राजमा', 'rajma', 'kashmiri rajma', 'kidney beans', 'pulses', 'rajma chawal', 'lal rajma'],
     heroAlt: 'AL-JOOZ Kashmiri Rajma — product photography coming soon',
     packNoun: 'Kashmiri Rajma pack',
   },
@@ -512,7 +512,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep the jar closed in a cool, dry place and always use a clean, dry spoon. Refrigerate after opening in hot weather.',
     tags: ['bestseller', 'rose', 'traditional'],
-    keywords: ['gulkand', 'rose', 'rose petal', 'preserve', 'paan', 'sweet'],
+    keywords: ['गुलकंद', 'gulkand', 'rose', 'rose petal', 'preserve', 'paan', 'sweet'],
     bestseller: true,
     heroAlt: 'A jar of AL-JOOZ Gulkand rose petal preserve with fresh rose petals',
     packNoun: 'Gulkand jar',
@@ -548,7 +548,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep the bottle closed in a cool, dark place. Avoid direct sunlight, which shortens the life of any cold-pressed oil.',
     tags: ['bestseller', 'oil', 'skincare'],
-    keywords: ['almond oil', 'badam oil', 'badam rogan', 'oil', 'hair oil', 'massage'],
+    keywords: ['बादाम तेल', 'almond oil', 'badam oil', 'badam rogan', 'oil', 'hair oil', 'massage'],
     bestseller: true,
     heroAlt: 'A bottle of AL-JOOZ Almond Oil beside whole almonds',
     packNoun: 'Almond Oil bottle',
@@ -614,7 +614,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep the bottle closed in a cool, dark place. Walnut oil is delicate — refrigerate after opening if you use it in the kitchen.',
     tags: ['oil', 'culinary'],
-    keywords: ['walnut', 'walnut oil', 'akhrot', 'akhrot oil', 'oil', 'omega', 'salad', 'cooking'],
+    keywords: ['अखरोट तेल', 'walnut', 'walnut oil', 'akhrot', 'akhrot oil', 'oil', 'omega', 'salad', 'cooking'],
     heroAlt: 'A bottle of AL-JOOZ Walnut Oil beside shelled walnuts',
     packNoun: 'Walnut Oil bottle',
   },
@@ -679,7 +679,7 @@ const seeds: ProductSeed[] = [
     storage:
       'Keep the jar closed at room temperature. Resin softens in warmth and firms in cold — both are normal. Use a clean, dry spoon.',
     tags: ['bestseller', 'wellness', 'ayurveda'],
-    keywords: ['shilajit', 'salajeet', 'resin', 'fulvic', 'himalayan', 'wellness'],
+    keywords: ['शिलाजीत', 'shilajit', 'salajeet', 'resin', 'fulvic', 'himalayan', 'wellness'],
     bestseller: true,
     heroAlt: 'A jar of AL-JOOZ Pure Himalayan Shilajit resin',
     packNoun: 'Himalayan Shilajit jar',
@@ -780,7 +780,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep the bottle closed in a cool place away from sunlight. Refrigerating it makes the mist more cooling.',
     tags: ['skincare', 'rose'],
-    keywords: ['rose water', 'gulab jal', 'toner', 'mist', 'skincare', 'rose'],
+    keywords: ['गुलाब जल', 'rose water', 'gulab jal', 'toner', 'mist', 'skincare', 'rose'],
     heroAlt: 'AL-JOOZ Rose Water — product photography coming soon',
     packNoun: 'Rose Water bottle',
   },
@@ -813,7 +813,7 @@ const seeds: ProductSeed[] = [
     ],
     storage: 'Keep the bottle upright and closed, away from heat and direct sunlight.',
     tags: ['fragrance', 'attar', 'gifting'],
-    keywords: ['perfume', 'attar', 'fragrance', 'sabaya', 'oud', 'oriental', 'itr'],
+    keywords: ['इत्र', 'perfume', 'attar', 'fragrance', 'sabaya', 'oud', 'oriental', 'itr'],
     featured: true,
     heroAlt: 'A bottle of AL-JOOZ Royal Sabaya concentrated perfume oil',
     packNoun: 'Royal Sabaya bottle',
@@ -883,7 +883,7 @@ function imagesFor(seed: ProductSeed): ProductImage[] {
   }));
 }
 
-export const products: Product[] = seeds.map((seed, index) => ({
+export const products: Product[] = seeds.map((seed) => ({
   id: seed.slug,
   slug: seed.slug,
   name: seed.name,
@@ -902,6 +902,4 @@ export const products: Product[] = seeds.map((seed, index) => ({
   featured: seed.featured ?? false,
   bestseller: seed.bestseller ?? false,
   copyNeedsApproval: seed.copyNeedsApproval ?? false,
-  // Stable, ordered dates so "newest" sorting is deterministic across builds.
-  createdAt: new Date(Date.UTC(2026, 0, 1 + index)).toISOString(),
 }));

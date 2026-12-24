@@ -7,13 +7,14 @@ import { products } from '@/content/products';
 const walnut = products.find((p) => p.slug === 'kashmiri-walnut-kernels')!;
 
 function Probe() {
-  const { view, totals, add, setQuantity, clear, hydrated } = useCart();
+  const { view, totals, add, setQuantity, clear, hydrated, notice } = useCart();
   return (
     <div>
       <span data-testid="hydrated">{String(hydrated)}</span>
       <span data-testid="count">{totals.itemCount}</span>
       <span data-testid="subtotal">{totals.subtotal}</span>
       <span data-testid="lines">{view.length}</span>
+      <p>{notice}</p>
       <button onClick={() => add(walnut.id, walnut.variants[0].id, 2)}>add small</button>
       <button onClick={() => add(walnut.id, walnut.variants[1].id, 1)}>add large</button>
       <button onClick={() => view[0] && setQuantity(view[0].key, 0)}>zero first</button>
@@ -78,6 +79,30 @@ describe('CartProvider', () => {
     renderCart();
     expect(await screen.findByTestId('hydrated')).toHaveTextContent('true');
     expect(screen.getByTestId('lines')).toHaveTextContent('0');
+  });
+
+  it('says so when a saved item is no longer sold', async () => {
+    window.localStorage.setItem(
+      'aljooz.cart.v1',
+      JSON.stringify([{ key: 'x', productId: 'discontinued', variantId: 'v1', quantity: 3 }]),
+    );
+    renderCart();
+    expect(await screen.findByText(/no longer sold/i)).toBeInTheDocument();
+  });
+
+  it('takes up a change made in another tab instead of overwriting it', async () => {
+    renderCart();
+    await userEvent.click(screen.getByText('add small'));
+
+    const theirs = JSON.parse(window.localStorage.getItem('aljooz.cart.v1')!);
+    theirs.push({ key: 'k', productId: walnut.id, variantId: walnut.variants[1].id, quantity: 1 });
+    window.localStorage.setItem('aljooz.cart.v1', JSON.stringify(theirs));
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: 'aljooz.cart.v1' }));
+    });
+
+    expect(screen.getByTestId('lines')).toHaveTextContent('2');
+    expect(JSON.parse(window.localStorage.getItem('aljooz.cart.v1')!)).toHaveLength(2);
   });
 
   it('survives corrupt stored data', async () => {

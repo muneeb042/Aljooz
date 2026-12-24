@@ -40,9 +40,13 @@ describe('sitemap', () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it('gives every entry an absolute URL and a real date', () => {
+  it('gives every entry an absolute URL, and no product an invented date', () => {
     for (const entry of entries) {
       expect(entry.url).toMatch(/^https?:\/\//);
+      if (entry.url.includes('/product/')) {
+        expect(entry.lastModified).toBeUndefined();
+        continue;
+      }
       expect(new Date(entry.lastModified as Date).toString()).not.toBe('Invalid Date');
     }
   });

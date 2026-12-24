@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { CartLineView } from '@/lib/commerce/types';
 import { formatINR } from '@/lib/utils/format';
 import { QuantitySelector } from '@/components/products/QuantitySelector';
+import { MAX_QUANTITY_PER_LINE } from '@/lib/cart/reducer';
 
 export function CartItem({
   line,
@@ -33,8 +34,6 @@ export function CartItem({
           alt=""
           fill
           sizes="96px"
-          placeholder="blur"
-          blurDataURL={image.blurDataURL}
           className="object-cover"
         />
       </Link>
@@ -60,6 +59,7 @@ export function CartItem({
             size="sm"
             value={line.quantity}
             onChange={onQuantityChange}
+            max={Math.min(MAX_QUANTITY_PER_LINE, Math.max(1, line.variant.inventory))}
             label={`Quantity of ${line.product.name}, ${line.variant.label}`}
           />
           <button

@@ -17,7 +17,7 @@ import { meetsMinimumOrder } from '@/lib/cart/totals';
  * is worse than a moment of grey.
  */
 export function CartView() {
-  const { view, totals, setQuantity, remove, hydrated } = useCart();
+  const { view, totals, setQuantity, remove, hydrated, notice } = useCart();
   const canCheckout = meetsMinimumOrder(totals);
   const provisionalPricing = view.some((line) => line.variant.isDemoPricing);
 
@@ -48,9 +48,7 @@ export function CartView() {
     return (
       <div className="border border-line bg-paper-deep/40 px-6 py-20 text-center">
         <h2 className="font-display text-2xl text-ink">Your cart is empty</h2>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-          Nothing here yet. The walnuts, saffron and kahwa are through that way.
-        </p>
+        {notice ? <p className="mx-auto mt-3 max-w-md text-sm text-muted">{notice}</p> : null}
         <Button href="/shop" size="lg" className="mt-7">
           Continue shopping
         </Button>
@@ -62,6 +60,11 @@ export function CartView() {
     <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">
       <div>
         <h2 className="sr-only">Items in your cart</h2>
+        {notice ? (
+          <p role="status" className="mb-4 border border-line px-4 py-3 text-sm text-ink">
+            {notice}
+          </p>
+        ) : null}
         <ul className="divide-y divide-line border-y border-line">
           {view.map((line) => (
             <CartItem

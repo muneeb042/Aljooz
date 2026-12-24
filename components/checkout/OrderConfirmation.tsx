@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import type { Order, Product } from '@/lib/commerce/types';
+import type { CartProduct, Order } from '@/lib/commerce/types';
 import { getLastOrderSnapshot } from '@/lib/checkout/last-order';
 import { resolveCartLines } from '@/lib/cart/resolve';
 import { DemoModeNotice } from './DemoModeNotice';
@@ -19,7 +19,7 @@ import { business } from '@/content/business';
  * database yet. Reached without one — a fresh tab, a shared link, a cleared
  * session — it says so instead of inventing an order.
  */
-export function OrderConfirmation({ products }: { products: Product[] }) {
+export function OrderConfirmation({ products }: { products: CartProduct[] }) {
   // The order is browser-only state. Read through a store rather than mirrored
   // into an effect, which Next 16's lint rules forbid.
   const mounted = useSyncExternalStore(subscribe, onClient, onServer);
@@ -41,7 +41,7 @@ export function OrderConfirmation({ products }: { products: Product[] }) {
       <p className="mt-4 max-w-xl text-[0.95rem] leading-relaxed text-muted">
         {order.mode === 'demo'
           ? 'Your order has been recorded in this browser. Nothing has been charged and nothing will arrive.'
-          : `A confirmation is on its way to ${order.address.email}.`}
+          : 'Keep the order reference below. You will need it if you contact us.'}
       </p>
 
       {order.mode === 'demo' ? <DemoModeNotice placed className="mt-8" /> : null}
@@ -165,8 +165,7 @@ function NoOrder() {
       <h1 className="font-display text-2xl text-ink">We can&apos;t find that order</h1>
       <p className="mx-auto mt-3 text-sm leading-relaxed text-muted">
         Order details are held only in the browser tab that placed the order, so a new tab or a
-        cleared session will not have them. If you placed an order, the confirmation email is the
-        record.
+        cleared session will not have them. If you need help with an order, contact us.
       </p>
       <Button href="/shop" size="lg" className="mt-7">
         Back to the shop

@@ -61,16 +61,20 @@ const EMPTY: Values = {
  */
 export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) {
   const router = useRouter();
-  const { view, totals, lines, clear, hydrated } = useCart();
+  const { view, totals, clear, hydrated } = useCart();
 
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  // Kept across a dropped connection, so pressing the button again returns the
+  // order that may already exist. Any edit or answer from the server retires it.
+  const attemptKey = useRef<string | null>(null);
   const paymentGroup = useId();
 
   function set<K extends keyof Values>(field: K, value: Values[K]) {
+    attemptKey.current = null;
     setValues((current) => ({ ...current, [field]: value }));
     // Clear the message as soon as the customer starts fixing the field.
     if (errors[field as string]) {
@@ -110,14 +114,16 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
     }
 
     setSubmitting(true);
+    attemptKey.current ??= newAttemptKey();
     try {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           customer: parsed.data,
+          idempotencyKey: attemptKey.current,
           // Ids and quantities only — the server prices the order itself.
-          lines: lines.map(({ productId, variantId, quantity }) => ({
+          lines: view.map(({ productId, variantId, quantity }) => ({
             productId,
             variantId,
             quantity,
@@ -127,6 +133,8 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
 
       const payload: { ok?: boolean; order?: Order; error?: string; fields?: Record<string, string> } =
         await response.json().catch(() => ({}));
+
+      attemptKey.current = null;
 
       if (!response.ok || !payload.order) {
         if (payload.fields) {
@@ -245,10 +253,10 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
               label="Mobile"
               name="phone"
               type="tel"
-              inputMode="numeric"
-              autoComplete="tel-national"
+              inputMode="tel"
+              autoComplete="tel"
               required
-              hint="10 digits, no country code."
+              hint="10-digit Indian number."
               value={values.phone}
               error={errors.phone}
               onChange={(event) => set('phone', event.target.value)}
@@ -417,6 +425,14 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
       </CartSummary>
     </div>
   );
+}
+
+function newAttemptKey(): string {
+  // `randomUUID` exists only on https and localhost.
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
 }
 
 /** Puts the cursor on the first thing that needs correcting. */

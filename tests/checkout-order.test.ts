@@ -1,7 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { resolveCartLines } from '@/lib/cart/resolve';
 import { computeTotals } from '@/lib/cart/totals';
-import { getPaymentProvider } from '@/lib/payments/provider';
+import { getCheckoutMode, getPaymentProvider } from '@/lib/payments/provider';
 import { demoProvider } from '@/lib/payments/demo';
 import { products } from '@/content/products';
 import { lineKey } from '@/lib/cart/reducer';
@@ -67,6 +67,16 @@ describe('payment provider', () => {
 
     delete process.env.RAZORPAY_KEY_ID;
     delete process.env.RAZORPAY_KEY_SECRET;
+  });
+
+  it('closes checkout when keys are set but payment cannot be verified', () => {
+    vi.stubEnv('RAZORPAY_KEY_ID', '');
+    vi.stubEnv('RAZORPAY_KEY_SECRET', '');
+    expect(getCheckoutMode()).toBe('demo');
+    vi.stubEnv('RAZORPAY_KEY_ID', 'rzp_test_x');
+    vi.stubEnv('RAZORPAY_KEY_SECRET', 'secret');
+    expect(getCheckoutMode()).toBe('closed');
+    vi.unstubAllEnvs();
   });
 
   it('marks a demo order id unmistakably, so it can never read as a real one', async () => {

@@ -35,3 +35,13 @@ export function saveCart(lines: CartLine[]): void {
     // Quota or disabled storage: the cart still works for this session.
   }
 }
+
+/** Calls back when another tab changes the cart. Returns the unsubscribe. */
+export function subscribeToCart(onChange: () => void): () => void {
+  function onStorage(event: StorageEvent) {
+    // A null key means the whole store was cleared.
+    if (event.key === STORAGE_KEY || event.key === null) onChange();
+  }
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}

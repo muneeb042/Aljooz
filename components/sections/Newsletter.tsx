@@ -6,8 +6,8 @@ import { Button } from '@/components/ui/Button';
 
 /**
  * Newsletter signup. No popup, no interstitial — it lives quietly at the foot
- * of the page. Without NEWSLETTER_ENDPOINT configured it acknowledges locally
- * rather than pretending a subscription was created.
+ * of the page. The footer leaves it out until NEWSLETTER_ENDPOINT is set, so it
+ * never thanks anyone for joining a list that does not exist.
  */
 export function Newsletter() {
   const [email, setEmail] = useState('');

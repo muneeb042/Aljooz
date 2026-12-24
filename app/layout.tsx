@@ -51,7 +51,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Read once on the server; the client bundle never imports the catalogue.
   const categories = repo.getCategories();
-  const products = repo.getProducts();
+  // Everything passed to the provider is sent with every page, so it gets the
+  // five fields a cart row needs and not the full catalogue.
+  const cartProducts = repo.getProducts().map(({ id, slug, name, images, variants }) => ({
+    id,
+    slug,
+    name,
+    images: images.slice(0, 1).map((image) => ({ ...image, blurDataURL: '' })),
+    variants,
+  }));
 
   return (
     <html lang="en-IN" className={`${cormorant.variable} ${inter.variable}`}>
@@ -59,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Who AL-JOOZ is and what this site is, on every page — the two nodes
             every other page's structured data references by @id. */}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
-        <CartProvider products={products}>
+        <CartProvider products={cartProducts}>
           <SkipLink />
           <AnnouncementBar />
           <Header categories={categories} />

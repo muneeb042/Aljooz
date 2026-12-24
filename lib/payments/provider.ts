@@ -19,6 +19,24 @@ export interface PaymentProvider {
 }
 
 /**
+ * False until the browser half of Razorpay exists: its checkout window, a
+ * server-side signature check, a webhook, and somewhere to save the order.
+ *
+ * Creating a Razorpay order is not taking a payment. Without those pieces the
+ * keys alone would show "Order placed" to someone who was never charged, so
+ * while this is false a store with keys configured refuses to check out.
+ */
+export const LIVE_PAYMENTS_READY: boolean = false;
+
+/** 'closed' means keys are configured but payment cannot be verified yet. */
+export type CheckoutMode = 'demo' | 'live' | 'closed';
+
+export function getCheckoutMode(): CheckoutMode {
+  const { mode } = getPaymentProvider();
+  return mode === 'live' && !LIVE_PAYMENTS_READY ? 'closed' : mode;
+}
+
+/**
  * Razorpay when both keys are configured, the demo provider otherwise.
  *
  * Read at call time rather than at module load, so the mode follows the

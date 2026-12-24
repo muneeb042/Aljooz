@@ -23,6 +23,9 @@ export function generateStaticParams() {
   return repo.getProducts().map((product) => ({ slug: product.slug }));
 }
 
+// Every address is known at build time, so any other one is a real 404.
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const product = repo.getProduct(slug);

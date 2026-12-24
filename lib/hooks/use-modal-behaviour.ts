@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -23,11 +23,20 @@ export function useModalBehaviour({
   onClose: () => void;
   panelRef: RefObject<HTMLElement | null>;
 }) {
+  // Callers pass a new `onClose` on most renders. Reading it through a ref keeps
+  // it out of the effect below, which must run when the surface opens or closes
+  // and at no other time: re-running it moved focus back to the first control
+  // every time a quantity or a filter changed inside the panel.
+  const latestOnClose = useRef(onClose);
+  useEffect(() => {
+    latestOnClose.current = onClose;
+  }, [onClose]);
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        latestOnClose.current();
         return;
       }
       if (event.key !== 'Tab' || !panelRef.current) return;
@@ -49,7 +58,7 @@ export function useModalBehaviour({
         first.focus();
       }
     },
-    [onClose, panelRef],
+    [panelRef],
   );
 
   useEffect(() => {
