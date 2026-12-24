@@ -4,7 +4,6 @@ import { repo } from '@/lib/commerce/local';
 import { business } from '@/content/business';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ArchFrame } from '@/components/brand/Arch';
 import { Button } from '@/components/ui/Button';
 import { buildMetadata } from '@/lib/seo/metadata';
 
@@ -55,16 +54,16 @@ export default function AboutPage() {
         </div>
 
         {photo ? (
-          <ArchFrame className="mx-auto w-full max-w-md">
+          <div className="relative aspect-4/3 overflow-hidden rounded-md bg-paper-deep">
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
               priority
               sizes="(min-width: 1024px) 46vw, 100vw"
-              className="object-cover"
+              className="object-cover object-[50%_72%]"
             />
-          </ArchFrame>
+          </div>
         ) : null}
       </div>
 

@@ -100,13 +100,6 @@ To give a product new photographs, put 4:5 JPEGs in `assets/studio/<slug>/`, one
 in that product's `imageAlts`, delete its stock file and credit if it had one, and run
 `npm run images`.
 
-### Ornament
-
-`public/brand` holds the artwork, all drawn for this shop: the emblem and the header lettering are
-traced from the Saffron Cream lid, the arch from the kahwa tin, the border is a row of butas as on
-the end of a Kashmiri shawl, and the background is a lattice in the style of a khatamband ceiling. Use it on
-backgrounds and frames only, never behind small text at more than a faint tint.
-
 ---
 
 ## Architecture

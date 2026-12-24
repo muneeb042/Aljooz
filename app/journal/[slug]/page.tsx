@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
         </nav>
 
         <header className="mt-4">
-          <h1 className="font-title text-4xl leading-tight text-ink sm:text-5xl">
+          <h1 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
             {article.title}
           </h1>
           <p className="mt-2 text-sm text-muted">

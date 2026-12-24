@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Category } from '@/lib/commerce/types';
 import { business } from '@/content/business';
-import { BadamBorder } from '@/components/brand/BadamBorder';
 import { Container } from '@/components/ui/Container';
 import { Newsletter } from '@/components/sections/Newsletter';
 
@@ -44,17 +43,15 @@ export function Footer({ categories }: { categories: Category[] }) {
   const shopLinks = categories.map((c) => ({ href: `/shop/${c.slug}`, label: c.name }));
 
   return (
-    <footer className="khatamband-ink bg-ink pb-20 text-paper lg:pb-0">
-      <BadamBorder />
+    <footer className="bg-ink pb-20 text-paper lg:pb-0">
       {/* Read when the site is built: set it on the host, then deploy again. */}
       {process.env.NEWSLETTER_ENDPOINT ? <Newsletter /> : null}
 
       <Container className="py-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.5fr_1.6fr_1fr_1fr]">
           <div className="col-span-2 lg:col-span-1">
-            {/* eslint-disable-next-line @next/next/no-img-element -- a vector file, with nothing to optimise */}
-            <img src="/brand/emblem.svg" alt={business.name} width={176} height={176} loading="lazy" />
-            <address className="mt-5 not-italic leading-relaxed">
+            <p className="text-2xl font-bold tracking-[0.02em]">AL-JOOZ</p>
+            <address className="mt-3 not-italic leading-relaxed">
               {address.line1}, {address.line2}
               <br />
               {address.state} {address.pincode}

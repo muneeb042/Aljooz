@@ -16,8 +16,8 @@ export function SectionHeading({
     <div className={cn(Heading === 'h1' && 'mb-8', className)}>
       <Heading
         className={cn(
-          'font-title leading-[1.1] text-ink',
-          Heading === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl',
+          'font-display leading-[1.1] text-ink',
+          Heading === 'h1' ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl',
         )}
       >
         {title}
