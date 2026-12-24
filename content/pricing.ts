@@ -18,8 +18,9 @@ import type { Variant } from '@/lib/commerce/types';
  *  product page and cart flag it without branding the catalogue a demo.
  *
  *  Inventory counts below are NOT real stock figures. No stock data was
- *  supplied; they exist so the "only N left" and out-of-stock paths have
- *  something to read. Wire them to real stock before launch.
+ *  supplied. They act as a per-order ceiling and drive the sold-out state, and
+ *  nothing on the site presents them as units left. Wire them to real stock
+ *  before launch.
  * ========================================================================= */
 
 /** True only while some price in this file is still a placeholder. */
@@ -115,7 +116,9 @@ const seeds: Record<string, VariantSeed[]> = {
     { label: '200 ml', value: 200, unit: 'ml', price: 499, compareAtPrice: 599, inventory: 30 },
   ],
   'apricot-oil': [
-    { label: '180 ml', value: 180, unit: 'ml', price: 399, compareAtPrice: 550, inventory: 26 },
+    // Set by AL-JOOZ on 2026-12-24 to match the MRP printed on the bottle, so
+    // there is no higher price left to strike through.
+    { label: '180 ml', value: 180, unit: 'ml', price: 350, inventory: 26 },
   ],
   'walnut-oil': [
     { label: '200 ml', value: 200, unit: 'ml', price: 399, compareAtPrice: 499, inventory: 20 },
