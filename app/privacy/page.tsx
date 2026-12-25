@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <PolicyPage
       title="Privacy"
       lede="What this site collects, why it needs it, and what it does not do."
-      updatedAt="2026-08-22"
+      updatedAt="2026-12-25"
       sections={[
         {
           heading: 'What we collect',
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           heading: 'What is stored in your browser',
           list: [
             'Your cart, in localStorage, so it survives closing the tab',
-            'The order you have just placed, in sessionStorage, so the confirmation page can show it — this is cleared when the tab closes',
+            'A cookie that remembers an unpaid order for an hour, so that ordering again frees the packs it was holding',
           ],
           paragraphs: [
             'Neither is shared with any third party. Clearing your browser data removes both.',
@@ -48,7 +48,8 @@ export default function PrivacyPage() {
           list: [
             'The courier that delivers the parcel, which needs your address and phone number',
             'The payment provider that processes the transaction',
-            'The hosting provider that runs this site',
+            'The hosting and database providers that run this site and store its orders',
+            'The email service that sends your order emails',
           ],
           paragraphs: [
             'Each is given only what it needs to do its part of the job.',

@@ -13,7 +13,7 @@ export default function ReturnsPage() {
     <PolicyPage
       title="Returns"
       lede="Food and cosmetics that have been opened cannot be resold, so returns here are narrower than for most things you buy online."
-      updatedAt="2026-08-22"
+      updatedAt="2026-12-25"
       sections={[
         {
           heading: 'What we will always take back',
@@ -21,7 +21,7 @@ export default function ReturnsPage() {
             'Anything that arrives damaged, leaking or broken',
             'Anything that is not what you ordered',
             'Anything that is past, or close to, the date on the pack when it reaches you',
-            'Unopened items with their seal intact, raised with us shortly after delivery',
+            'Unopened items with their seal intact, if you tell us within 5 days of delivery',
           ],
         },
         {

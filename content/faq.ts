@@ -1,8 +1,8 @@
 /**
  * Frequently asked questions.
  *
- * There is no confirmed dispatch schedule, courier or returns window, so
- * nothing here invents one. Charges live on /shipping.
+ * There is no confirmed dispatch schedule or courier, so nothing
+ * here invents one. Charges live on /shipping, and the returns window on /returns.
  */
 
 export interface FaqEntry {
@@ -86,7 +86,7 @@ export const faqGroups: FaqGroup[] = [
       {
         question: 'Can I return something?',
         answer: [
-          'You can return items that arrive damaged, wrong or unopened. Opened food and cosmetics cannot be returned. The returns page has the details.',
+          'You can return items that arrive damaged or wrong, and unopened items for a few days after delivery. Opened food and cosmetics cannot be returned. The returns page has the details.',
         ],
       },
     ],
