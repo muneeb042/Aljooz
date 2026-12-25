@@ -30,7 +30,7 @@ export function DemoModeNotice({
   );
 }
 
-/** On a trial copy, where orders are saved and payment is pretended. */
+/** On a trial copy, where orders are saved and no payment is real. */
 export function TestModeNotice({ className }: { className?: string }) {
   return (
     <div role="note" className={cn('rounded-md bg-tint px-5 py-4', className)}>

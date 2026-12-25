@@ -73,8 +73,8 @@ degrades to a documented, visible fallback rather than crashing.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | **Yes** | On Vercel, the project's own production address is used. Anywhere else, canonical URLs, the sitemap and structured data point at `http://localhost:3000`, which is wrong. |
 | `RAZORPAY_KEY_ID` | **Yes** | Checkout runs in demo mode: order ids are prefixed `demo_` and an unmissable notice says no payment will be taken. |
-| `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes** instead of taking orders nobody can pay for. |
-| `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes, once that part is built | The browser-side key for the Razorpay checkout widget. |
+| `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set on the public site and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes**. A trial copy takes test keys only. |
+| `RAZORPAY_WEBHOOK_SECRET` | **Yes** | Razorpay's messages are refused. A payment is then noticed only when the customer's browser reports it or someone opens the orders page. |
 | `DATABASE_URL` | **Yes** | Orders are not saved and `/orders` answers 404. Run `db/schema.sql` on a new database first. |
 | `PAYMENTS_MODE` | No | `test` saves orders and pretends to pay for them, for a trial copy with its own database. Ignored when `VERCEL_ENV` is `production`. |
 | `ORDER_ADMIN_EMAILS` | **Yes** | Nobody can sign in to `/orders`. Comma-separated. Keep it out of this public repository. |
@@ -83,8 +83,8 @@ degrades to a documented, visible fallback rather than crashing.
 | `ORDER_EMAIL_FROM` | No | Emails come from `orders@aljooz.com`, which must be verified in Resend. |
 | `NEWSLETTER_ENDPOINT` | No | The sign-up form is hidden. Read at build time, so deploy again after setting it. |
 
-`lib/payments/razorpay.ts` is written to Razorpay's documented REST contract but **has
-never run against the live API**. Treat the first real transaction as a test.
+The Razorpay part is written to its documented contract and tested against a stand-in. It has
+**never run against Razorpay itself**. Try it with test keys on a trial copy first.
 
 ---
 
@@ -93,10 +93,12 @@ never run against the live API**. Treat the first real transaction as a test.
 | Where | What |
 | --- | --- |
 | `db/schema.sql` | The tables. Safe to run again. |
-| `lib/orders/store.ts` | Every change to an order or its stock. `recordPaid`, `recordPaymentFailed` and `recordRefund` are what a Razorpay webhook will call; each is safe to repeat. |
+| `lib/orders/store.ts` | Every change to an order or its stock. Each is safe to repeat. |
+| `lib/payments/sync.ts` | What Razorpay says, written to the order. The webhook, the customer's browser and a look-up all end here. |
+| `app/api/razorpay/webhook/` | Where Razorpay sends its messages. Subscribe it to `payment.captured`, `payment.failed`, `payment.authorized` and `refund.processed`. |
 | `lib/email/` | The four order emails, and the list they are sent from. |
 | `app/orders/` | The seller's page, opened with a code sent by email. |
-| `app/checkout/order/[token]/` | The customer's order. On a trial copy it has buttons that stand in for Razorpay. |
+| `app/checkout/order/[token]/` | The customer's order. On a trial copy without Razorpay test keys it has buttons that stand in for Razorpay. |
 
 An unpaid order holds its packs for 30 minutes. The product pages still read the counts in
 `content/pricing.ts`; checkout is what checks the counted stock.
@@ -298,13 +300,11 @@ placeholder in the meantime:
       hours and a named grievance officer.** Each shows on the site once filled in in
       `content/business.ts`. Check the FSSAI number there against the licence too: it was read
       off the packs, and two labels print it one digit short.
-- [ ] **Razorpay credentials**, then a real test transaction. Note the integration is
-      **only half-built**: `lib/payments/razorpay.ts` creates an order server-side, but there
-      is no browser half — no `checkout.razorpay.com` modal, no signature verification, no
-      webhook — so with keys alone a customer still would not be charged.
-- [ ] **Somewhere to keep orders.** There is no database and no order email, and repeat-order and
-      rate limits are held in memory, so they reset whenever the server restarts.
-- [ ] **Real stock counts** in `content/pricing.ts`.
+- [ ] **Razorpay**: a full run with test keys, then the live keys, the webhook and its secret, and
+      `LIVE_PAYMENTS_READY` and `IS_PRELAUNCH` switched over.
+- [ ] **A clean database for real orders**, a verified mail domain in Resend, and the addresses that
+      may open `/orders`. Rate limits are still held in memory, for each server separately.
+- [ ] **Real stock counts**, typed in on `/orders/stock`.
 - [ ] **Ingredients** for Hing, Saffron Cream, Rose Water and Royal Sabaya, from the packs.
 - [ ] **A new photograph of the walnut kernels.** The label in the current one shows a wrong web
       address and phone number.

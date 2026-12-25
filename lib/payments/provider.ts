@@ -1,59 +1,27 @@
-import { isTestMode } from '@/lib/orders/config';
-import { demoProvider } from './demo';
-import { createRazorpayProvider } from './razorpay';
-
-export interface CreateOrderInput {
-  /** Whole rupees. Converted to paise at the provider boundary. */
-  amount: number;
-  currency: 'INR';
-  receipt: string;
-}
-
-export interface PaymentOrder {
-  orderId: string;
-  mode: 'live' | 'demo';
-}
-
-export interface PaymentProvider {
-  readonly mode: 'live' | 'demo';
-  createOrder(input: CreateOrderInput): Promise<PaymentOrder>;
-}
+import { hasDatabase, isTestMode } from '@/lib/orders/config';
+import { razorpayKeys } from './razorpay';
 
 /**
- * False until the browser half of Razorpay exists: its checkout window, a
- * server-side signature check, a webhook, and somewhere to save the order.
- *
- * Creating a Razorpay order is not taking a payment. Without those pieces the
- * keys alone would show "Order placed" to someone who was never charged, so
- * while this is false a store with keys configured refuses to check out.
+ * False until the store may take real money: Razorpay tried with test keys, a
+ * mail service, real stock counts and the rest of "Required before real launch"
+ * in the README. While it is false, live keys close the checkout.
  */
 export const LIVE_PAYMENTS_READY: boolean = false;
 
 /**
- * 'closed' means keys are configured but payment cannot be verified yet.
- * 'test' saves orders and pretends to pay for them; see `isTestMode`.
+ * - 'demo': no keys. Nothing is saved and nothing is charged.
+ * - 'test': a trial copy. Orders are saved, and paid with Razorpay's test keys
+ *   or, without them, a stand-in.
+ * - 'live': orders are saved and customers are charged.
+ * - 'closed': keys are set, but a payment could not be honoured.
  */
 export type CheckoutMode = 'demo' | 'test' | 'live' | 'closed';
 
 export function getCheckoutMode(): CheckoutMode {
-  if (isTestMode()) return 'test';
-  const { mode } = getPaymentProvider();
-  return mode === 'live' && !LIVE_PAYMENTS_READY ? 'closed' : mode;
-}
-
-/**
- * Razorpay when both keys are configured, the demo provider otherwise.
- *
- * Read at call time rather than at module load, so the mode follows the
- * environment the request actually runs in.
- */
-export function getPaymentProvider(): PaymentProvider {
-  const keyId = process.env.RAZORPAY_KEY_ID;
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
-
-  // Half-configured is not configured: one key without the other would fail at
-  // the provider, after the customer had been told their order was placed.
-  if (keyId && keySecret) return createRazorpayProvider(keyId, keySecret);
-
-  return demoProvider;
+  const keys = razorpayKeys();
+  // A live key on a trial copy would charge someone for a pretend order.
+  if (isTestMode()) return !keys || keys.test ? 'test' : 'closed';
+  if (!keys) return 'demo';
+  // A test key on the real store would hand out goods for pretend money.
+  return LIVE_PAYMENTS_READY && !keys.test && hasDatabase() ? 'live' : 'closed';
 }

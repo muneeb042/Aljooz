@@ -6,6 +6,7 @@ import { deliverEmails } from '@/lib/email/outbox';
 import { formatWhen } from '@/lib/orders/format';
 import { currentAdmin } from '@/lib/orders/session';
 import { countToDo, listOrders, ORDER_VIEWS, PAGE_SIZE, type OrderView } from '@/lib/orders/store';
+import { syncUnsettled } from '@/lib/payments/sync';
 import { cn } from '@/lib/utils/cn';
 import { formatINR } from '@/lib/utils/format';
 
@@ -38,7 +39,8 @@ export default async function OrdersPage({
     asked.show && Object.hasOwn(ORDER_VIEWS, asked.show) ? (asked.show as OrderView) : 'pack';
   const page = Math.min(1000, Math.max(1, Math.floor(Number(asked.page)) || 1));
 
-  // Opening this page also picks up any email that could not be sent earlier.
+  // Opening this page also picks up any payment or email that was missed.
+  await syncUnsettled(db);
   const [rows, toDo] = await Promise.all([listOrders(db, view, page), countToDo(db), deliverEmails(db)]);
   const orders = rows.slice(0, PAGE_SIZE);
   const now = new Date();

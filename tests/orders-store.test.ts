@@ -32,8 +32,13 @@ const after = (minutes: number) => new Date(T0.getTime() + minutes * 60_000);
 
 const pay = (order: SavedOrder, now = after(5), paymentId = `pay_${order.number}`) =>
   recordPaid(db, { providerOrderId: order.provider_order_id!, paymentId, amount: order.total, now });
-const refund = (order: SavedOrder, refundedTotal = order.total) =>
-  recordRefund(db, { providerOrderId: order.provider_order_id!, refundedTotal, now: after(60) });
+const refund = (order: SavedOrder, refundedTotal = order.total, paymentId = `pay_${order.number}`) =>
+  recordRefund(db, {
+    providerOrderId: order.provider_order_id!,
+    paymentId,
+    refundedTotal,
+    now: after(60),
+  });
 const fresh = async (order: SavedOrder) => (await getOrder(db, 'id', order.id))!;
 const kinds = async (order: SavedOrder) => (await listEmails(db, order.id)).map((email) => email.kind);
 
@@ -175,9 +180,11 @@ describe('payments', () => {
     await stockUp(db, 3);
     const order = await place(db, 3, { now: T0 });
     expect(await renewHold(db, order.token, after(40))).toBe(true);
+    // Nearly run out counts as run out: paying takes a few minutes.
+    expect(await renewHold(db, order.token, after(65))).toBe(true);
     expect((await placeOrder(db, orderInput(3, { now: after(41) }))).ok).toBe(false);
-    await place(db, 3, { now: after(80) });
-    expect(await renewHold(db, order.token, after(81))).toBe(false);
+    await place(db, 3, { now: after(100) });
+    expect(await renewHold(db, order.token, after(101))).toBe(false);
   });
 });
 
@@ -221,6 +228,17 @@ describe('refunds', () => {
     expect((await fresh(order)).status).toBe('refunded');
     expect(await onHand(db)).toBe(10);
     expect(await kinds(order)).toEqual(['customer_refunded']);
+  });
+});
+
+describe('a double payment', () => {
+  it('stands as one paid order once the second payment is given back', async () => {
+    const order = await place(db, 3, { now: T0 });
+    await pay(order);
+    await pay(order, after(6), 'pay_second');
+    await refund(order, order.total, 'pay_second');
+    expect(await fresh(order)).toMatchObject({ status: 'paid', refunded_amount: 0, attention: null });
+    expect(await kinds(order)).toEqual(['customer_paid', 'shop_paid']);
   });
 });
 

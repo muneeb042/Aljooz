@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ClearCartOnce } from '@/components/checkout/ClearCartOnce';
 import { TestModeNotice } from '@/components/checkout/DemoModeNotice';
+import { RazorpayPayment } from '@/components/checkout/RazorpayPayment';
 import { TestPayment } from '@/components/checkout/TestPayment';
 import { OrderLines } from '@/components/orders/OrderLines';
 import { Button } from '@/components/ui/Button';
@@ -11,6 +12,8 @@ import { getDb } from '@/lib/db';
 import { isTestMode } from '@/lib/orders/config';
 import { addressLines } from '@/lib/orders/format';
 import { getOrder } from '@/lib/orders/store';
+import { trySync } from '@/lib/payments/sync';
+import { paymentWindow } from '@/lib/payments/window';
 import type { SavedOrder } from '@/lib/orders/types';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { formatINR } from '@/lib/utils/format';
@@ -66,12 +69,19 @@ function message(order: SavedOrder, expired: boolean): { title: string; body: st
 
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
   const db = getDb();
-  const order = db ? await getOrder(db, 'token', (await params).token) : null;
-  if (!order) notFound();
+  const { token } = await params;
+  let order = db ? await getOrder(db, 'token', token) : null;
+  if (!db || !order) notFound();
+  if (order.status === 'awaiting') {
+    // Someone who paid and reloaded must not be asked to pay again.
+    await trySync(db, order);
+    order = (await getOrder(db, 'token', token)) ?? order;
+  }
 
   const expired = order.hold_expires_at <= new Date();
   const { title, body } = message(order, expired);
   const testing = isTestMode() && order.mode === 'test';
+  const payWith = order.status === 'awaiting' ? paymentWindow(order) : null;
 
   return (
     <Container size="narrow" className="py-10 sm:py-16">
@@ -80,7 +90,10 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
       <h1 className="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl">{title}</h1>
       <p className="mt-3 text-base text-muted">{body}</p>
       {testing ? <TestModeNotice className="mt-6" /> : null}
-      {testing && order.status === 'awaiting' ? (
+      {payWith === 'razorpay' ? (
+        <RazorpayPayment token={order.token} total={formatINR(order.total)} testing={testing} />
+      ) : null}
+      {payWith === 'stand-in' ? (
         <TestPayment token={order.token} total={formatINR(order.total)} expired={expired} />
       ) : null}
 

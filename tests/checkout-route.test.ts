@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/app/api/checkout/route';
 import { POST as subscribe } from '@/app/api/newsletter/route';
 import { resetRateLimits } from '@/lib/server/rate-limit';
-import { demoProvider } from '@/lib/payments/demo';
 import { products } from '@/content/products';
 import { DELIVERY_CHARGE } from '@/content/pricing';
 
@@ -96,15 +95,6 @@ describe('POST /api/checkout', () => {
     for (let i = 0; i < 12; i += 1) statuses.push((await send('{}')).status);
     expect(statuses.filter((status) => status === 429)).toHaveLength(2);
     expect((await send('{}', POST, '198.51.100.9')).status).toBe(400);
-  });
-
-  it('logs a provider failure and tells the customer only that it failed', async () => {
-    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.spyOn(demoProvider, 'createOrder').mockRejectedValue(new Error('provider detail'));
-    const response = await send({ customer, lines: [line(3)] });
-    expect(response.status).toBe(502);
-    expect(JSON.stringify(await response.json())).not.toContain('provider detail');
-    expect(log).toHaveBeenCalledOnce();
   });
 });
 

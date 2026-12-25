@@ -1,8 +1,8 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveCartLines } from '@/lib/cart/resolve';
 import { computeTotals } from '@/lib/cart/totals';
-import { getCheckoutMode, getPaymentProvider } from '@/lib/payments/provider';
-import { demoProvider } from '@/lib/payments/demo';
+import { getCheckoutMode } from '@/lib/payments/provider';
+import { demoOrderId } from '@/lib/payments/demo';
 import { products } from '@/content/products';
 import { lineKey } from '@/lib/cart/reducer';
 
@@ -51,50 +51,46 @@ describe('resolveCartLines', () => {
   });
 });
 
-describe('payment provider', () => {
-  it('falls back to the demo provider when no Razorpay keys are configured', () => {
-    delete process.env.RAZORPAY_KEY_ID;
-    delete process.env.RAZORPAY_KEY_SECRET;
-    expect(getPaymentProvider().mode).toBe('demo');
+describe('checkout mode', () => {
+  const set = (keyId: string, secret = 'secret') => {
+    vi.stubEnv('RAZORPAY_KEY_ID', keyId);
+    vi.stubEnv('RAZORPAY_KEY_SECRET', secret);
+  };
+  const trial = () => {
+    vi.stubEnv('PAYMENTS_MODE', 'test');
+    vi.stubEnv('DATABASE_URL', 'postgres://unused');
+    vi.stubEnv('VERCEL_ENV', 'preview');
+  };
+  beforeEach(() => {
+    set('', '');
+    vi.stubEnv('PAYMENTS_MODE', '');
   });
+  afterEach(() => vi.unstubAllEnvs());
 
-  it('selects the live provider only when both keys are present', () => {
-    process.env.RAZORPAY_KEY_ID = 'rzp_test_x';
-    expect(getPaymentProvider().mode).toBe('demo');
-
-    process.env.RAZORPAY_KEY_SECRET = 'secret';
-    expect(getPaymentProvider().mode).toBe('live');
-
-    delete process.env.RAZORPAY_KEY_ID;
-    delete process.env.RAZORPAY_KEY_SECRET;
-  });
-
-  it('closes checkout when keys are set but payment cannot be verified', () => {
-    vi.stubEnv('RAZORPAY_KEY_ID', '');
-    vi.stubEnv('RAZORPAY_KEY_SECRET', '');
+  it('is a demo until both keys are present', () => {
     expect(getCheckoutMode()).toBe('demo');
-    vi.stubEnv('RAZORPAY_KEY_ID', 'rzp_test_x');
-    vi.stubEnv('RAZORPAY_KEY_SECRET', 'secret');
+    set('rzp_test_x', '');
+    expect(getCheckoutMode()).toBe('demo');
+  });
+
+  it('closes a public store that has keys before it is ready for them', () => {
+    set('rzp_live_x');
     expect(getCheckoutMode()).toBe('closed');
-    vi.unstubAllEnvs();
+    set('rzp_test_x');
+    expect(getCheckoutMode()).toBe('closed');
   });
 
-  it('marks a demo order id unmistakably, so it can never read as a real one', async () => {
-    const order = await demoProvider.createOrder({
-      amount: 1000,
-      currency: 'INR',
-      receipt: 'AJ-TEST',
-    });
-    expect(order.mode).toBe('demo');
-    expect(order.orderId).toMatch(/^demo_/i);
+  it('takes test keys on a trial copy, and refuses a key that moves money', () => {
+    trial();
+    expect(getCheckoutMode()).toBe('test');
+    set('rzp_test_x');
+    expect(getCheckoutMode()).toBe('test');
+    set('rzp_live_x');
+    expect(getCheckoutMode()).toBe('closed');
   });
 
-  it('gives two orders different ids', async () => {
-    const input = { amount: 1000, currency: 'INR' as const, receipt: 'AJ-TEST' };
-    const [a, b] = await Promise.all([
-      demoProvider.createOrder(input),
-      demoProvider.createOrder(input),
-    ]);
-    expect(a.orderId).not.toBe(b.orderId);
+  it('marks a demo order unmistakably, and never gives two the same id', () => {
+    expect(demoOrderId()).toMatch(/^demo_/);
+    expect(demoOrderId()).not.toBe(demoOrderId());
   });
 });

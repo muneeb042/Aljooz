@@ -10,6 +10,7 @@ import { canSendEmail } from '@/lib/email/send';
 import { isTestMode } from '@/lib/orders/config';
 import { addressLines, formatWhen } from '@/lib/orders/format';
 import { requireAdmin } from '@/lib/orders/session';
+import { trySync } from '@/lib/payments/sync';
 import { getOrder, listEmails } from '@/lib/orders/store';
 import type { SavedEmail } from '@/lib/orders/types';
 import { formatINR } from '@/lib/utils/format';
@@ -23,8 +24,12 @@ function emailState(email: SavedEmail): string {
 
 export default async function OrderDetailPage({ params }: { params: Promise<{ number: string }> }) {
   const db = await requireAdmin();
-  const order = await getOrder(db, 'number', (await params).number);
-  if (!order) notFound();
+  const { number } = await params;
+  const saved = await getOrder(db, 'number', number);
+  if (!saved) notFound();
+  // Shows a refund made in Razorpay a moment ago, whether or not its message came.
+  await trySync(db, saved);
+  const order = (await getOrder(db, 'number', number)) ?? saved;
   const emails = await listEmails(db, order.id);
 
   const history: [string, Date | null][] = [
@@ -39,6 +44,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ nu
     ...history.map(([name, at]): [string, string | null] => [name, at && formatWhen(at)]),
     ['Pays by', PAYMENT_METHOD_LABELS[order.payment_method]],
     ['Razorpay payment', order.payment_id],
+    ['Razorpay order', order.payment_id ? order.provider_order_id : null],
     ['Refunded so far', order.refunded_amount > 0 ? formatINR(order.refunded_amount) : null],
     ['Courier', order.courier],
     ['Tracking number', order.tracking_number],
@@ -70,8 +76,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ nu
         needsSettling={Boolean(order.attention)}
         canTestRefund={
           isTestMode() &&
-          order.mode === 'test' &&
-          Boolean(order.payment_id) &&
+          Boolean(order.payment_id?.startsWith('testpay_')) &&
           order.status !== 'refunded'
         }
         emailsFailed={emails.some((email) => email.status === 'failed')}

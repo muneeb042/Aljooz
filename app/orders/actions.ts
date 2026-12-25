@@ -118,9 +118,10 @@ export async function orderAction(_: FormState, form: FormData): Promise<FormSta
       await retryEmails(db, order.id);
       break;
     case 'test-refund':
-      if (isTestMode() && order.mode === 'test' && order.provider_order_id && order.payment_id) {
+      if (isTestMode() && order.payment_id?.startsWith('testpay_') && order.provider_order_id) {
         await recordRefund(db, {
           providerOrderId: order.provider_order_id,
+          paymentId: order.payment_id,
           refundedTotal: order.total,
         });
       }

@@ -143,7 +143,9 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' | '
       attemptKey.current = null;
 
       if (response.ok && payload.next) {
-        router.push(payload.next);
+        // A full load, not a page swap: only that page's own headers let
+        // Razorpay's window open.
+        window.location.assign(payload.next);
         return;
       }
 

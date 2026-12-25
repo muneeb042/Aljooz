@@ -52,7 +52,6 @@ it('saves the order at the catalogue price and says where to pay', async () => {
   const { next } = await (await send(3)).json();
   const order = await getOrder(db, 'token', next.split('/').pop());
   expect(order).toMatchObject({ status: 'awaiting', subtotal: pack.price * 3, mode: 'test' });
-  expect(order?.provider_order_id).toBeTruthy();
 });
 
 it('checks counted stock, and names what ran out', async () => {

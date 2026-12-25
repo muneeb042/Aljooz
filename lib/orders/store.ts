@@ -211,16 +211,29 @@ export async function placeOrder(db: Db, input: PlaceOrderInput): Promise<PlaceO
   }
 }
 
-export async function setProviderOrder(db: Queryable, id: string, providerOrderId: string) {
-  await db.query('update orders set provider_order_id = $2 where id = $1', [id, providerOrderId]);
+/** Never replaces one: a payment against the old one could then not be matched. */
+export async function setProviderOrder(
+  db: Queryable,
+  id: string,
+  providerOrderId: string,
+): Promise<boolean> {
+  const rows = await db.query(
+    `update orders set provider_order_id = $2
+      where id = $1 and provider_order_id is null returning id`,
+    [id, providerOrderId],
+  );
+  return rows.length > 0;
 }
 
-/** Before paying again: puts the hold back if the packs are still there. */
+/**
+ * Before a payment starts: makes sure the packs are held for long enough to pay,
+ * taking them again if the hold has run out and they are still there.
+ */
 export async function renewHold(db: Db, token: string, now = new Date()): Promise<boolean> {
   return db.tx(async (q) => {
     const order = await find(q, 'token', token, true);
     if (!order || order.status !== 'awaiting') return false;
-    if (order.hold_expires_at > now) return true;
+    if (order.hold_expires_at.getTime() - now.getTime() > (HOLD_MINUTES / 2) * 60_000) return true;
     if ((await findShortages(q, order.lines, now, order.id)).length > 0) return false;
     await q.query('update orders set hold_expires_at = $2 where id = $1', [order.id, holdUntil(now)]);
     return true;
@@ -292,7 +305,8 @@ export async function recordPaid(
 /** A failed try changes nothing: the packs stay held so the customer can try again. */
 export async function recordPaymentFailed(db: Queryable, providerOrderId: string, now = new Date()) {
   await db.query(
-    `update orders set payment_failed_at = $2 where provider_order_id = $1 and status = 'awaiting'`,
+    `update orders set payment_failed_at = coalesce(payment_failed_at, $2)
+      where provider_order_id = $1 and status = 'awaiting'`,
     [providerOrderId, now],
   );
 }
@@ -303,12 +317,20 @@ export async function recordPaymentFailed(db: Queryable, providerOrderId: string
  */
 export async function recordRefund(
   db: Db,
-  refund: { providerOrderId: string; refundedTotal: number; now?: Date },
+  refund: { providerOrderId: string; paymentId: string; refundedTotal: number; now?: Date },
 ): Promise<boolean> {
   const now = refund.now ?? new Date();
   return db.tx(async (q) => {
     const order = await find(q, 'provider_order_id', refund.providerOrderId, true);
     if (!order || refund.refundedTotal <= order.refunded_amount) return false;
+
+    if (order.payment_id && order.payment_id !== refund.paymentId) {
+      // The second of two payments going back. The order itself still stands.
+      if (order.attention?.includes(refund.paymentId)) {
+        await q.query('update orders set attention = null where id = $1', [order.id]);
+      }
+      return false;
+    }
 
     const full = refund.refundedTotal >= order.total;
     // Packs that never left go back on the shelf.
@@ -396,6 +418,16 @@ export const ORDER_VIEWS = {
   unpaid: { label: 'Not paid', where: "status = 'awaiting'" },
   all: { label: 'All', where: 'true' },
 } as const;
+
+/** Recent unpaid orders that someone may have paid without the store hearing. */
+export async function listUnsettled(db: Queryable, now = new Date()): Promise<SavedOrder[]> {
+  const rows = await db.query<Omit<SavedOrder, 'lines'>>(
+    `select * from orders where status = 'awaiting' and provider_order_id is not null
+        and created_at > $1 order by created_at desc limit 8`,
+    [new Date(now.getTime() - 3 * 24 * 60 * 60_000)],
+  );
+  return withLines(db, rows);
+}
 
 export type OrderView = keyof typeof ORDER_VIEWS;
 export const PAGE_SIZE = 50;
