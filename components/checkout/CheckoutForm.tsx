@@ -14,7 +14,7 @@ import {
 } from '@/lib/validation/checkout';
 import { saveLastOrder } from '@/lib/checkout/last-order';
 import { CartSummary } from '@/components/cart/CartSummary';
-import { DemoModeNotice } from './DemoModeNotice';
+import { DemoModeNotice, TestModeNotice } from './DemoModeNotice';
 import { Input, Select, Textarea } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -59,7 +59,7 @@ const EMPTY: Values = {
  * details are collected — in live mode Razorpay's own hosted checkout takes
  * them, and in demo mode there is nothing to take.
  */
-export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) {
+export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' | 'test' }) {
   const router = useRouter();
   const { view, totals, clear, hydrated } = useCart();
 
@@ -131,10 +131,21 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
         }),
       });
 
-      const payload: { ok?: boolean; order?: Order; error?: string; fields?: Record<string, string> } =
-        await response.json().catch(() => ({}));
+      const payload: {
+        ok?: boolean;
+        order?: Order;
+        /** Where a saved order is paid for. The cart is kept until it is. */
+        next?: string;
+        error?: string;
+        fields?: Record<string, string>;
+      } = await response.json().catch(() => ({}));
 
       attemptKey.current = null;
+
+      if (response.ok && payload.next) {
+        router.push(payload.next);
+        return;
+      }
 
       if (!response.ok || !payload.order) {
         if (payload.fields) {
@@ -222,6 +233,7 @@ export function CheckoutForm({ paymentMode }: { paymentMode: 'live' | 'demo' }) 
         className="space-y-10"
       >
         {paymentMode === 'demo' ? <DemoModeNotice /> : null}
+        {paymentMode === 'test' ? <TestModeNotice /> : null}
 
         <fieldset>
           <legend className="font-display text-xl text-ink">Contact</legend>

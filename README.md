@@ -75,10 +75,34 @@ degrades to a documented, visible fallback rather than crashing.
 | `RAZORPAY_KEY_ID` | **Yes** | Checkout runs in demo mode: order ids are prefixed `demo_` and an unmissable notice says no payment will be taken. |
 | `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes** instead of taking orders nobody can pay for. |
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Yes, once that part is built | The browser-side key for the Razorpay checkout widget. |
+| `DATABASE_URL` | **Yes** | Orders are not saved and `/orders` answers 404. Run `db/schema.sql` on a new database first. |
+| `PAYMENTS_MODE` | No | `test` saves orders and pretends to pay for them, for a trial copy with its own database. Ignored when `VERCEL_ENV` is `production`. |
+| `ORDER_ADMIN_EMAILS` | **Yes** | Nobody can sign in to `/orders`. Comma-separated. Keep it out of this public repository. |
+| `ORDER_NOTIFY_EMAILS` | No | New-order emails go to `ORDER_ADMIN_EMAILS`. |
+| `RESEND_API_KEY` | **Yes** | Order emails wait in the database, and sign-in codes cannot be sent. A trial copy shows the code on the page. |
+| `ORDER_EMAIL_FROM` | No | Emails come from `orders@aljooz.com`, which must be verified in Resend. |
 | `NEWSLETTER_ENDPOINT` | No | The sign-up form is hidden. Read at build time, so deploy again after setting it. |
 
 `lib/payments/razorpay.ts` is written to Razorpay's documented REST contract but **has
 never run against the live API**. Treat the first real transaction as a test.
+
+---
+
+## Saved orders
+
+| Where | What |
+| --- | --- |
+| `db/schema.sql` | The tables. Safe to run again. |
+| `lib/orders/store.ts` | Every change to an order or its stock. `recordPaid`, `recordPaymentFailed` and `recordRefund` are what a Razorpay webhook will call; each is safe to repeat. |
+| `lib/email/` | The four order emails, and the list they are sent from. |
+| `app/orders/` | The seller's page, opened with a code sent by email. |
+| `app/checkout/order/[token]/` | The customer's order. On a trial copy it has buttons that stand in for Razorpay. |
+
+An unpaid order holds its packs for 30 minutes. The product pages still read the counts in
+`content/pricing.ts`; checkout is what checks the counted stock.
+
+The order tests run on an in-process Postgres. Set `TEST_DATABASE_URL` to an **empty,
+throwaway** database to run them on a real server, one file at a time: they wipe its tables.
 
 ---
 

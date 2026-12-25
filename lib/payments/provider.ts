@@ -1,3 +1,4 @@
+import { isTestMode } from '@/lib/orders/config';
 import { demoProvider } from './demo';
 import { createRazorpayProvider } from './razorpay';
 
@@ -28,10 +29,14 @@ export interface PaymentProvider {
  */
 export const LIVE_PAYMENTS_READY: boolean = false;
 
-/** 'closed' means keys are configured but payment cannot be verified yet. */
-export type CheckoutMode = 'demo' | 'live' | 'closed';
+/**
+ * 'closed' means keys are configured but payment cannot be verified yet.
+ * 'test' saves orders and pretends to pay for them; see `isTestMode`.
+ */
+export type CheckoutMode = 'demo' | 'test' | 'live' | 'closed';
 
 export function getCheckoutMode(): CheckoutMode {
+  if (isTestMode()) return 'test';
   const { mode } = getPaymentProvider();
   return mode === 'live' && !LIVE_PAYMENTS_READY ? 'closed' : mode;
 }

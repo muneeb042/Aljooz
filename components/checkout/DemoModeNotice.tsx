@@ -29,3 +29,16 @@ export function DemoModeNotice({
     </div>
   );
 }
+
+/** On a trial copy, where orders are saved and payment is pretended. */
+export function TestModeNotice({ className }: { className?: string }) {
+  return (
+    <div role="note" className={cn('rounded-md bg-tint px-5 py-4', className)}>
+      <p className="font-semibold text-ink">Trial copy</p>
+      <p className="mt-1 text-text">
+        Orders here are saved for testing. No money moves and nothing is sent, so use made-up
+        details.
+      </p>
+    </div>
+  );
+}

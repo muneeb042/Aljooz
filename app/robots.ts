@@ -23,7 +23,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         // Per-visitor pages and thin query results. Kept in step with
         // `app/sitemap.ts`, which lists none of them.
-        disallow: ['/api/', '/cart', '/checkout', '/search'],
+        disallow: ['/api/', '/cart', '/checkout', '/orders', '/search'],
       },
     ],
     sitemap: absoluteUrl('/sitemap.xml'),
