@@ -38,7 +38,9 @@ export async function deliverEmails(db: Db, orderId: string | null = null, now =
         try {
           const order = await getOrder(db, 'id', email.order_id);
           if (!order) return;
-          const to = email.kind === 'shop_paid' ? notifyEmails() : [order.email];
+          // A test order's address is made up, and may well be a stranger's.
+          const toShop = email.kind === 'shop_paid' || order.mode === 'test';
+          const to = toShop ? notifyEmails() : [order.email];
           if (to.length === 0) throw new Error('nobody is set to hear about new orders');
           await sendEmail(
             { to, ...renderOrderEmail(email.kind, order, email.amount) },

@@ -58,7 +58,7 @@ async function paidOrder(extra: Parameters<typeof place>[2] = {}) {
 
 describe('sending order emails', () => {
   it('waits when no mail service is set up, then sends each once', async () => {
-    const order = await paidOrder();
+    const order = await paidOrder({ mode: 'live' });
     await deliverEmails(db, order.id);
     expect(sent).toHaveLength(0);
 
@@ -70,6 +70,13 @@ describe('sending order emails', () => {
     ]);
     expect(new Set(sent.map((mail) => mail.key)).size).toBe(2);
     expect((await listEmails(db, order.id)).every((email) => email.status === 'sent')).toBe(true);
+  });
+
+  it('never writes to the address on a test order', async () => {
+    vi.stubEnv('RESEND_API_KEY', 'test');
+    await deliverEmails(db, (await paidOrder()).id);
+    expect(sent).toHaveLength(2);
+    expect(JSON.stringify(sent.map((mail) => mail.body.to))).not.toContain(customer.email);
   });
 
   it('tries a failed email again, gives up after five, and can be told to retry', async () => {
