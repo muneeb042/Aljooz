@@ -305,9 +305,8 @@ placeholder in the meantime:
 - [ ] **Ingredients** for Hing, Saffron Cream, Rose Water and Royal Sabaya, from the packs.
 - [ ] **A new photograph of the walnut kernels.** The label in the current one shows a wrong web
       address and phone number.
-- [ ] **Legal review of the policy pages and the label claims.** `/shipping`, `/returns`, `/privacy` and `/terms`
-      are reasonable defaults carrying a visible "Draft policy" notice. Remove the
-      `provisional` flag on `PolicyPage` once reviewed.
+- [~] **Policy pages.** AL-JOOZ's terms as of 2026-12-25; the draft notice is off. A lawyer has not
+      reviewed them or the label claims.
 
 Also outstanding, and each a decision rather than a task:
 
