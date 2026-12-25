@@ -33,6 +33,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The site alone, without the tests, whose packages a host may not install.
+  typescript: { tsconfigPath: 'tsconfig.build.json' },
   images: {
     // scripts/prepare-images.mjs writes one large WebP per photograph. Every
     // width, and AVIF, is made from it on request.

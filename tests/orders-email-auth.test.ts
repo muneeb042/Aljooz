@@ -202,7 +202,12 @@ describe('test mode', () => {
     vi.stubEnv('VERCEL_ENV', 'production');
     expect(isTestMode()).toBe(false);
     expect(getCheckoutMode()).not.toBe('test');
-    vi.stubEnv('VERCEL_ENV', 'preview');
+    // On any other host the public store is known by its address.
+    vi.stubEnv('VERCEL_ENV', '');
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://aljooz.com');
+    expect(isTestMode()).toBe(false);
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://trial.example.com');
+    expect(isTestMode()).toBe(true);
     vi.stubEnv('DATABASE_URL', '');
     expect(isTestMode()).toBe(false);
   });

@@ -76,7 +76,7 @@ degrades to a documented, visible fallback rather than crashing.
 | `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set on the public site before `PAYMENTS_MODE` is `live`, checkout **closes**. A trial copy takes test keys only. |
 | `RAZORPAY_WEBHOOK_SECRET` | **Yes** | Razorpay's messages are refused. A payment is then noticed only when the customer's browser reports it or someone opens the orders page. |
 | `DATABASE_URL` | **Yes** | Orders are not saved and `/orders` answers 404. Run `db/schema.sql` on a new database first. |
-| `PAYMENTS_MODE` | **Yes** | The switch for the store. `live` opens the public store for real payments, once every setting marked for launch is there; remove it and deploy again to close it. `test` saves orders without real money, for a trial copy with its own database, and is ignored when `VERCEL_ENV` is `production`. |
+| `PAYMENTS_MODE` | **Yes** | The switch for the store. `live` opens the public store for real payments, once every setting marked for launch is there; remove it and deploy again to close it. `test` saves orders without real money, for a trial copy with its own database, and is ignored on the public store: when `VERCEL_ENV` is `production` or `NEXT_PUBLIC_SITE_URL` is aljooz.com. |
 | `ORDER_ADMIN_EMAILS` | **Yes** | Nobody can sign in to `/orders`. Comma-separated. Keep it out of this public repository. |
 | `ORDER_NOTIFY_EMAILS` | No | New-order emails go to `ORDER_ADMIN_EMAILS`. |
 | `RESEND_API_KEY` | **Yes** | Order emails wait in the database, and sign-in codes cannot be sent. A trial copy shows the code on the page. |
@@ -262,16 +262,25 @@ ranking, cart persistence across a reload, the 404, and the demo banner.
 
 ## Deploying
 
-The site builds to a standard Next.js production output and runs anywhere Next 16 runs;
-Vercel needs no configuration beyond the environment variables above.
+A standard Next.js server build that runs on any host with Node 20 or newer. Orders are in
+Postgres and email goes through Resend, so neither moves with the site. A clean clone builds as it is.
 
-Before the first deploy:
+| Host | Needs |
+| --- | --- |
+| Netlify | Connect the repository. `netlify.toml` holds the build settings. |
+| A Node host or server | `npm ci`, `npm run build`, `npm start`. `PORT` is respected. |
+| Vercel | `vercel.json` holds the build settings. |
 
-1. Off Vercel, set `NEXT_PUBLIC_SITE_URL` to the real origin. Canonicals, the sitemap, structured data
-   and the social cards all resolve against it.
-2. Decide whether the store is still in demo mode. If it is, the `noindex` and the banner
-   are correct and should stay.
-3. A clean clone builds as it is.
+### Moving to another host
+
+1. Add every setting marked for launch under [Environment](#environment), for the build **and** the
+   running site. `NEXT_PUBLIC_SITE_URL` is `https://aljooz.com`. Leave `PAYMENTS_MODE` out.
+2. Deploy, and check `/shop`, `/checkout` (it says ordering is not open yet) and a sign-in on
+   `/orders` at the host's own address.
+3. Point the domain's DNS records at the new host and wait for its certificate. The Razorpay webhook
+   and the Resend domain stay as they are, because the address does not change. Keep Resend's DNS records.
+4. Set `PAYMENTS_MODE=live` and deploy again to open the store. It is read during the build. Then
+   place one small real order, refund it, and see both on `/orders`.
 
 ---
 

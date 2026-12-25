@@ -5,6 +5,12 @@ export const HOLD_MINUTES = 30;
 /** Whether there is anywhere to save an order. */
 export const hasDatabase = () => Boolean(process.env.DATABASE_URL);
 
+/** Whether this is the public store, on whichever host it runs. */
+function isPublicStore(): boolean {
+  if (process.env.VERCEL_ENV === 'production') return true;
+  return /^https:\/\/(www\.)?aljooz\.com\/?$/i.test(process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? '');
+}
+
 /**
  * Test mode: orders are saved, and no payment for them is real.
  *
@@ -14,7 +20,7 @@ export const hasDatabase = () => Boolean(process.env.DATABASE_URL);
 export function isTestMode(): boolean {
   return (
     process.env.PAYMENTS_MODE === 'test' &&
-    process.env.VERCEL_ENV !== 'production' &&
+    !isPublicStore() &&
     hasDatabase()
   );
 }
