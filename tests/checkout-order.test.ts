@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveCartLines } from '@/lib/cart/resolve';
 import { computeTotals } from '@/lib/cart/totals';
-import { getCheckoutMode } from '@/lib/payments/provider';
+import { getCheckoutMode, missingForLive } from '@/lib/payments/provider';
 import { demoOrderId } from '@/lib/payments/demo';
 import { products } from '@/content/products';
 import { lineKey } from '@/lib/cart/reducer';
@@ -87,6 +87,44 @@ describe('checkout mode', () => {
     expect(getCheckoutMode()).toBe('test');
     set('rzp_live_x');
     expect(getCheckoutMode()).toBe('closed');
+  });
+
+  const readyForLive = () => {
+    set('rzp_live_x');
+    vi.stubEnv('PAYMENTS_MODE', 'live');
+    vi.stubEnv('VERCEL_ENV', 'production');
+    vi.stubEnv('DATABASE_URL', 'postgres://unused');
+    vi.stubEnv('RAZORPAY_WEBHOOK_SECRET', 'secret');
+    vi.stubEnv('RESEND_API_KEY', 'key');
+    vi.stubEnv('ORDER_ADMIN_EMAILS', 'shop@example.com');
+  };
+
+  it('takes real money only once it is opened, with live keys', () => {
+    readyForLive();
+    expect(getCheckoutMode()).toBe('live');
+    vi.stubEnv('PAYMENTS_MODE', '');
+    expect(getCheckoutMode()).toBe('closed');
+    vi.stubEnv('PAYMENTS_MODE', 'live');
+    set('rzp_test_x');
+    expect(getCheckoutMode()).toBe('closed');
+  });
+
+  it.each(['DATABASE_URL', 'RAZORPAY_WEBHOOK_SECRET', 'RESEND_API_KEY', 'ORDER_ADMIN_EMAILS'])(
+    'stays closed without %s, which a paid order needs',
+    (name) => {
+      readyForLive();
+      vi.stubEnv(name, '');
+      expect(getCheckoutMode()).toBe('closed');
+      expect(missingForLive()).toEqual([name]);
+    },
+  );
+
+  it('shows the site to search engines only while it takes real money', async () => {
+    vi.resetModules();
+    expect((await import('@/lib/seo/site')).IS_INDEXABLE).toBe(false);
+    readyForLive();
+    vi.resetModules();
+    expect((await import('@/lib/seo/site')).IS_INDEXABLE).toBe(true);
   });
 
   it('marks a demo order unmistakably, and never gives two the same id', () => {

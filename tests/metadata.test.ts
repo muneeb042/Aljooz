@@ -24,9 +24,8 @@ describe('buildMetadata', () => {
   });
 
   it('keeps every page out of the index until the store can take money', () => {
-    // Prices and contact details are real; the checkout is not yet. Clearing
-    // IS_PRELAUNCH in lib/seo/site.ts is what opens the site to crawlers, and
-    // this assertion is the reminder that it has not been cleared.
+    // Prices and contact details are real; the checkout is not yet. Opening
+    // the checkout is what opens the site to crawlers; see checkout-order.test.ts.
     expect(IS_INDEXABLE).toBe(false);
     const meta = buildMetadata({ title: 'Shop', description: 'Everything.', path: '/shop' });
     expect(meta.robots).toMatchObject({ index: false });

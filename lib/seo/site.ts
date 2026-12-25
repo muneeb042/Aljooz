@@ -1,4 +1,5 @@
 import { IS_DEMO_PRICING } from '@/content/pricing';
+import { getCheckoutMode } from '@/lib/payments/provider';
 import { IS_DEMO_BUSINESS_DETAILS, siteUrl } from '@/content/business';
 
 export { siteUrl };
@@ -15,17 +16,12 @@ export { siteUrl };
 export const IS_DEMO_STORE = IS_DEMO_PRICING || IS_DEMO_BUSINESS_DETAILS;
 
 /**
- * True until AL-JOOZ can actually take money.
+ * True until the checkout charges real money. It follows the checkout, so the
+ * notice, the search engines and the payments all change together.
  *
- * Prices and contact details are real as of 2026-09-02, so `IS_DEMO_STORE` is
- * false — but no payment provider is connected, and `getPaymentProvider()`
- * still answers with the demo one. A store Google can find, whose checkout then
- * says no payment will be taken, is worse than a store Google cannot find yet.
- *
- * Razorpay keys alone are not enough. See "Required before real launch" in the
- * README, and set this to false only when that list is done.
+ * Read when the site is built: deploy again after changing `PAYMENTS_MODE`.
  */
-export const IS_PRELAUNCH = true;
+export const IS_PRELAUNCH = getCheckoutMode() !== 'live';
 
 /** The one gate on search-engine visibility: real content AND a live checkout. */
 export const IS_INDEXABLE = !IS_DEMO_STORE && !IS_PRELAUNCH;

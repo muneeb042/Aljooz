@@ -73,18 +73,18 @@ degrades to a documented, visible fallback rather than crashing.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | **Yes** | On Vercel, the project's own production address is used. Anywhere else, canonical URLs, the sitemap and structured data point at `http://localhost:3000`, which is wrong. |
 | `RAZORPAY_KEY_ID` | **Yes** | Checkout runs in demo mode: order ids are prefixed `demo_` and an unmissable notice says no payment will be taken. |
-| `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set on the public site and `LIVE_PAYMENTS_READY` still `false` in `lib/payments/provider.ts`, checkout **closes**. A trial copy takes test keys only. |
+| `RAZORPAY_KEY_SECRET` | **Yes** | As above. With both set on the public site before `PAYMENTS_MODE` is `live`, checkout **closes**. A trial copy takes test keys only. |
 | `RAZORPAY_WEBHOOK_SECRET` | **Yes** | Razorpay's messages are refused. A payment is then noticed only when the customer's browser reports it or someone opens the orders page. |
 | `DATABASE_URL` | **Yes** | Orders are not saved and `/orders` answers 404. Run `db/schema.sql` on a new database first. |
-| `PAYMENTS_MODE` | No | `test` saves orders and pretends to pay for them, for a trial copy with its own database. Ignored when `VERCEL_ENV` is `production`. |
+| `PAYMENTS_MODE` | **Yes** | The switch for the store. `live` opens the public store for real payments, once every setting marked for launch is there; remove it and deploy again to close it. `test` saves orders without real money, for a trial copy with its own database, and is ignored when `VERCEL_ENV` is `production`. |
 | `ORDER_ADMIN_EMAILS` | **Yes** | Nobody can sign in to `/orders`. Comma-separated. Keep it out of this public repository. |
 | `ORDER_NOTIFY_EMAILS` | No | New-order emails go to `ORDER_ADMIN_EMAILS`. |
 | `RESEND_API_KEY` | **Yes** | Order emails wait in the database, and sign-in codes cannot be sent. A trial copy shows the code on the page. |
 | `ORDER_EMAIL_FROM` | No | Emails come from `orders@aljooz.com`, which must be verified in Resend. |
 | `NEWSLETTER_ENDPOINT` | No | The sign-up form is hidden. Read at build time, so deploy again after setting it. |
 
-The Razorpay part is written to its documented contract and tested against a stand-in. It has
-**never run against Razorpay itself**. Try it with test keys on a trial copy first.
+The Razorpay part has taken test payments on a trial copy. Its webhook has only been tested
+against a stand-in, because a trial copy sits behind Vercel's login.
 
 ---
 
@@ -151,8 +151,8 @@ Things worth knowing before changing them:
 - **The checkout never sends an amount.** The browser posts product ids, variant ids and
   quantities; `app/api/checkout/route.ts` reprices from the catalogue through
   `lib/cart/resolve.ts`. A tampered total buys nothing. Keep it that way.
-- **There is no order database.** The confirmation page reads the placed order from
-  `sessionStorage`, so a fresh tab honestly says it cannot find the order.
+- **A demo order is saved nowhere.** Its confirmation page reads `sessionStorage`, so a fresh tab
+  honestly says it cannot find the order. Real and trial orders are in the database.
 - **Filter state lives entirely in the query string.** The server page parses it and
   passes results down as `children`, so the catalogue never enters the client bundle.
   `/shop` and `/shop/[category]` therefore render on demand rather than statically.
@@ -177,14 +177,12 @@ longer decides indexing:
 
 | Flag | File | While true |
 | --- | --- | --- |
-| `IS_PRELAUNCH` | `lib/seo/site.ts` | **`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** Still `true`. |
+| `IS_PRELAUNCH` | `lib/seo/site.ts` | **`robots.txt` is a blanket `Disallow: /` and every page carries `noindex`.** Follows the checkout: `true` until it takes real money. |
 
 `IS_INDEXABLE` is `!IS_DEMO_STORE && !IS_PRELAUNCH`, and `app/robots.ts` and
-`buildMetadata` both read it. The split exists because the content became real before the
-checkout did: no payment provider is connected, so `getPaymentProvider()` still answers
-with the demo one, and a search result leading to a checkout that cannot charge anyone is
-a worse outcome than a site that is briefly invisible. **Clear `IS_PRELAUNCH` only after
-everything under [Required before real launch](#required-before-real-launch) is done.**
+`buildMetadata` both read it. A search result leading to a checkout that cannot charge anyone is
+worse than a site that is briefly invisible. **Set `PAYMENTS_MODE=live` only after everything
+under [Required before real launch](#required-before-real-launch) is done.**
 
 The announcement bar carries the two terms that decide whether a cart can be checked out at
 all — the order minimum and the delivery charge — then whatever is not yet real: the
@@ -300,8 +298,8 @@ placeholder in the meantime:
       hours and a named grievance officer.** Each shows on the site once filled in in
       `content/business.ts`. Check the FSSAI number there against the licence too: it was read
       off the packs, and two labels print it one digit short.
-- [ ] **Razorpay**: a full run with test keys, then the live keys, the webhook and its secret, and
-      `LIVE_PAYMENTS_READY` and `IS_PRELAUNCH` switched over.
+- [ ] **Razorpay**: the live keys, the webhook to `/api/razorpay/webhook` and its secret, then
+      `PAYMENTS_MODE=live` and a new deployment.
 - [ ] **A clean database for real orders**, a verified mail domain in Resend, and the addresses that
       may open `/orders`. Rate limits are still held in memory, for each server separately.
 - [ ] **Real stock counts**, typed in on `/orders/stock`.
