@@ -18,7 +18,7 @@ export default function TermsPage() {
         {
           heading: 'Who you are buying from',
           paragraphs: [
-            'Goods on this site are packed and marketed by AL-JOOZ, Briar Gund, Chadoora, Budgam, Jammu and Kashmir, India.',
+            'Goods on this site are packed and marketed by AL-JOOZ, Brari Gund, Chadoora, Budgam, Jammu and Kashmir, India.',
           ],
         },
         {

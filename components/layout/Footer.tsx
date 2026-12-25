@@ -100,7 +100,7 @@ export function Footer({ categories }: { categories: Category[] }) {
 
         <p className="mt-10 border-t border-paper/20 pt-5 text-sm">
           © {new Date().getFullYear()} {business.name}
-          {business.fssai ? `. FSSAI licence ${business.fssai}` : ''}
+          {business.fssai ? `. FSSAI number ${business.fssai}` : ''}
           {business.gstin ? `. GSTIN ${business.gstin}` : ''}
         </p>
       </Container>

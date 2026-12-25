@@ -293,11 +293,10 @@ placeholder in the meantime:
 - [ ] **Confirm Saffron Honey is sold by volume.** The supplied list gives it as 500 ml where
       every other honey is by weight. Recorded verbatim; change the unit if it was a slip.
 - [~] **Real business contact details** — confirmed and published 2026-09-02:
-      `aljoozkashmir@gmail.com`, +91 95961 92989 (also WhatsApp), Briar Gund, Chadoora,
-      Budgam 191113, and the Instagram profile. **Still missing: GSTIN, opening
-      hours and a named grievance officer.** Each shows on the site once filled in in
-      `content/business.ts`. Check the FSSAI number there against the licence too: it was read
-      off the packs, and two labels print it one digit short.
+      `aljoozkashmir@gmail.com`, +91 95961 92989 (also WhatsApp), Brari Gund, Chadoora,
+      Budgam 191113, and the Instagram profile. Address spelling and FSSAI number
+      confirmed 2026-12-25. Left out on AL-JOOZ's side: GSTIN. **Still missing: opening hours and a
+      named grievance officer**; complaints go to the phone and email until then.
 - [ ] **Razorpay**: the live keys, the webhook to `/api/razorpay/webhook` and its secret, then
       `PAYMENTS_MODE=live` and a new deployment.
 - [ ] **A clean database for real orders**, a verified mail domain in Resend, and the addresses that

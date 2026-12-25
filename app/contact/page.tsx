@@ -84,6 +84,11 @@ export default function ContactPage() {
         .filter(Boolean)
         .join(', '),
     });
+  } else if (business.phone && business.email) {
+    rows.push({
+      title: 'Complaints',
+      content: `Call ${business.phone} or email ${business.email}, with your order number.`,
+    });
   }
 
   return (

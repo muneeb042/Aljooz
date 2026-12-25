@@ -27,9 +27,9 @@ export const business = {
   /** Confirmed 2026-09-02: the same line takes WhatsApp. */
   whatsapp: '+91 95961 92989',
   address: {
-    // Printed on the pack: "Packed & Marketed By AL-JOOZ, Briar Gund Chadoora
-    // Budgam Kashmir". PIN code confirmed 2026-09-02.
-    line1: 'Briar Gund, Chadoora',
+    // Spelling confirmed 2026-12-25. Labels differ: one prints "Briar Gund",
+    // another "Brah Gund". PIN code confirmed 2026-09-02.
+    line1: 'Brari Gund, Chadoora',
     line2: 'Budgam',
     state: 'Jammu and Kashmir',
     pincode: '191113',
@@ -45,7 +45,7 @@ export const business = {
   /**
    * Read off six pack photographs that all agree (almond oil, honey, hing,
    * gulkand, Masala Tikki, Mamra Badam). The kahwa tin and lavender oil labels
-   * print it one digit short. Check it against the licence before launch.
+   * print it one digit short. Confirmed 2026-12-25.
    */
   fssai: '21025072000262',
   /** Everything below is empty until AL-JOOZ supplies it, and shows nowhere. */
