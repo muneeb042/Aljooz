@@ -165,9 +165,9 @@ describe('signing in to the orders page', () => {
     expect(await signIn(db, SELLER, next, after(13))).toBeNull();
   });
 
-  it('stops sending codes after three in a quarter of an hour', async () => {
-    const codes = await Promise.all([1, 2, 3, 4, 5].map(() => codeFor(SELLER)));
-    expect(codes.filter(Boolean)).toHaveLength(3);
+  it('stops sending codes after five in a quarter of an hour', async () => {
+    const codes = await Promise.all([1, 2, 3, 4, 5, 6, 7].map(() => codeFor(SELLER)));
+    expect(codes.filter(Boolean)).toHaveLength(5);
     expect(await codeFor(SELLER, after(16))).toBeDefined();
   });
 

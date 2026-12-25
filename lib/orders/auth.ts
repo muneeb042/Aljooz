@@ -14,7 +14,7 @@ import { adminEmails, isTestMode } from './config';
 
 const CODE_MINUTES = 10;
 const CODE_GUESSES = 5;
-const CODES_PER_WINDOW = 3;
+const CODES_PER_WINDOW = 5;
 const WINDOW_MINUTES = 15;
 export const SESSION_DAYS = 14;
 

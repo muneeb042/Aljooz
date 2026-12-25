@@ -52,7 +52,7 @@ export async function signInAction(state: SignInState, form: FormData): Promise<
         step: 'email',
         email,
         error:
-          'No code for this address. It must be in ORDER_ADMIN_EMAILS, and can have 3 codes in 15 minutes.',
+          'No code for this address. It must be in ORDER_ADMIN_EMAILS, and can have 5 codes in 15 minutes.',
       };
     }
     return { step: 'code', email, shownCode };
