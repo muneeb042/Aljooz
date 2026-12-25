@@ -5,6 +5,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getDb } from '@/lib/db';
 import { deliverEmails, retryEmails } from '@/lib/email/outbox';
+import { canSendEmail } from '@/lib/email/send';
 import { requestCode, SESSION_DAYS, signIn, signOut } from '@/lib/orders/auth';
 import { isTestMode } from '@/lib/orders/config';
 import { requireAdmin, SESSION_COOKIE } from '@/lib/orders/session';
@@ -43,7 +44,18 @@ export async function signInAction(state: SignInState, form: FormData): Promise<
     if (!/^\S+@\S+\.\S+$/.test(email)) {
       return { step: 'email', email, error: 'Enter an email address.' };
     }
-    return { step: 'code', email, ...(await requestCode(db, email)) };
+    const { shownCode } = await requestCode(db, email);
+    if (!shownCode && isTestMode() && !canSendEmail()) {
+      // Waiting for an email that cannot come would be a dead end. Only a
+      // private trial copy says this much about who may sign in.
+      return {
+        step: 'email',
+        email,
+        error:
+          'No code for this address. It must be in ORDER_ADMIN_EMAILS, and can have 3 codes in 15 minutes.',
+      };
+    }
+    return { step: 'code', email, shownCode };
   }
 
   const token = await signIn(db, state.email, text(form, 'code', 20));

@@ -32,14 +32,19 @@ export function SignIn() {
 
   return (
     <div className="mt-6 space-y-5">
-      <p role="status" className="text-muted">
-        If {state.email} may open this page, a 6-digit code is on its way. It works for 10 minutes.
-      </p>
       {state.shownCode ? (
-        <p className="bg-tint px-5 py-4 text-text">
-          Trial copy, no email set up yet. Your code is <strong>{state.shownCode}</strong>.
+        <p role="status" className="bg-tint px-5 py-4 text-text">
+          Your code is <strong className="text-2xl tabular-nums">{state.shownCode}</strong>
+          <span className="mt-1 block">
+            This trial copy sends no emails, so type it in below. It works for 10 minutes.
+          </span>
         </p>
-      ) : null}
+      ) : (
+        <p role="status" className="text-muted">
+          If {state.email} may open this page, a 6-digit code is on its way. It works for 10
+          minutes.
+        </p>
+      )}
       <form action={action} noValidate className="space-y-5">
         <Input
           key="code"
